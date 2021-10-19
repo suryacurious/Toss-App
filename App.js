@@ -1,21 +1,43 @@
-import { StatusBar } from 'expo-status-bar';
-import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useState } from "react";
+import { NavigationContainer } from "@react-navigation/native";
+import { AppLoading } from "expo";
+
+import navigationTheme from "./app/navigation/navigationTheme";
+import AppNavigator from "./app/navigation/AppNavigator";
+import OfflineNotice from "./app/components/OfflineNotice";
+import AuthNavigator from "./app/navigation/AuthNavigator";
+import AuthContext from "./app/auth/context";
+import authStorage from "./app/auth/storage";
 
 export default function App() {
+  const [userId, setUserId] = useState();
+  const [authCode, setAuthCode] = useState();
+  const [isReady, setIsReady] = useState(false);
+
+  const restoreUser = async () => {
+    const user = await authStorage.getUserId();
+    const code = await authStorage.getToken();
+    if (user && code) {
+      setUserId(user);
+      setAuthCode(code);
+    }
+  };
+
+  useEffect(() => {
+    restoreUser();
+  }, []);
+
+  // if (!isReady)
+  //   return (
+  //     <AppLoading startAsync={restoreUser} onFinish={() => setIsReady(true)} />
+  //   );
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <AuthContext.Provider value={{ userId, setUserId, authCode, setAuthCode }}>
+      <OfflineNotice />
+      <NavigationContainer theme={navigationTheme}>
+        {userId && authCode ? <AppNavigator /> : <AuthNavigator />}
+      </NavigationContainer>
+    </AuthContext.Provider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});

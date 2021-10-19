@@ -1,0 +1,246 @@
+import React, { useContext, useEffect } from "react";
+import { StyleSheet, View, FlatList, ScrollView } from "react-native";
+import { MaterialIcons } from "@expo/vector-icons";
+import { List } from "react-native-paper";
+
+import { ListItem, ListItemSeparator } from "../components/lists";
+import colors from "../config/colors";
+import Icon from "../components/Icon";
+import routes from "../navigation/routes";
+import Screen from "../components/Screen";
+import AuthContext from "../auth/context";
+import storage from "../auth/storage";
+import userApi from "../api/users";
+import useApi from "../hooks/useApi";
+import useAuth from "../auth/useAuth";
+import ActivityIndicator from "../components/ActivityIndicator";
+import OfflineNotice from "../components/OfflineNotice";
+import AccordionList from "../components/AccordionList";
+import defaultStyles from "../config/styles";
+
+const menuItems = [
+  {
+    title: "Microsoft Teams",
+    desc: "Support for special users to remote reset and protect passsword",
+    icon: {
+      name: "microsoft-teams",
+    },
+    contents: [
+      {
+        name: "Reset Password",
+        icon: {
+          name: "lock-reset",
+        },
+        action: () => console.log("Reset Password"),
+      },
+      {
+        name: "Protect Password",
+        icon: {
+          name: "safe",
+        },
+        action: () => console.log("Test 2"),
+      },
+    ],
+    open: true,
+  },
+  {
+    title: "Projects",
+    desc: "Handle all your project related tasls here",
+    icon: {
+      name: "flask",
+      backgroundColor: colors.secondary,
+    },
+    contents: [
+      {
+        name: "Create Project",
+        icon: {
+          name: "flask-empty-plus",
+        },
+        action: () => console.log("Test 3"),
+      },
+      {
+        name: "View Project",
+        icon: {
+          name: "flask",
+        },
+        action: () => console.log("Test 4"),
+      },
+      {
+        name: "Add Progress",
+        icon: {
+          name: "progress-clock",
+        },
+        action: () => console.log("Test 4"),
+      },
+    ],
+  },
+  {
+    title: "Testimonials",
+    desc: "Share your opinions here",
+    icon: {
+      name: "ab-testing",
+      backgroundColor: colors.secondary,
+    },
+    contents: [],
+    action: () => console.log("Test 2"),
+  },
+  {
+    title: "Orger's Zone",
+    desc: "Dedicated place for all org actions",
+    icon: {
+      name: "fencing",
+    },
+    contents: [
+      {
+        name: "Download Attendence",
+        icon: {
+          name: "cloud-download",
+        },
+        action: () => console.log("Test 4"),
+      },
+      {
+        title: "Purchases",
+        desc: "Make a track of all the expenses happening here",
+        nested: true,
+        icon: {
+          name: "cart",
+          backgroundColor: colors.secondary,
+        },
+        contents: [
+          {
+            name: "Add Purchase",
+            icon: {
+              name: "cart-arrow-down",
+            },
+            action: () => console.log("Test 3"),
+          },
+          {
+            name: "View Purchase",
+            icon: {
+              name: "cart-outline",
+            },
+            action: () => console.log("Test 4"),
+          },
+        ],
+      },
+      {
+        title: "Inventory",
+        desc: "Manage the equipments repository here",
+        nested: true,
+        icon: {
+          name: "store",
+          backgroundColor: colors.secondary,
+        },
+        contents: [
+          {
+            name: "View Equipments",
+            icon: {
+              name: "hammer-screwdriver",
+            },
+            action: () => console.log("Test 4"),
+          },
+          {
+            name: "Equipments Usage",
+            icon: {
+              name: "hammer-screwdriver",
+            },
+            action: () => console.log("Test 4"),
+          },
+          {
+            name: "Assign Equipments",
+            icon: {
+              name: "hammer-screwdriver",
+            },
+            action: () => console.log("Test 3"),
+          },
+          {
+            name: "Returned Equipments",
+            icon: {
+              name: "hammer-screwdriver",
+            },
+            action: () => console.log("Test 4"),
+          },
+        ],
+      },
+    ],
+  },
+  {
+    title: "Admin Panel",
+    desc: "Admin zone to access internal settings",
+    icon: {
+      name: "controller-classic",
+    },
+    contents: [
+      {
+        name: "Manage Users",
+        icon: {
+          name: "account-multiple",
+        },
+        action: () => console.log("Test 4"),
+      },
+      {
+        name: "Control Panel",
+        icon: {
+          name: "microsoft-xbox-controller",
+        },
+        action: () => console.log("Test 4"),
+      },
+      {
+        name: "Bulk User Upload",
+        icon: {
+          name: "upload-multiple",
+        },
+        action: () => console.log("Test 4"),
+      },
+    ],
+  },
+];
+
+function AccountScreen({ navigation }) {
+  const { logOut } = useAuth();
+
+  const getMyData = useApi(userApi.myData);
+
+  useEffect(() => {
+    getMyData.request();
+  }, []);
+
+  return (
+    <Screen style={styles.screen}>
+      {getMyData.error ? <OfflineNotice message={"An Error Occoured"} /> : null}
+      <ActivityIndicator visible={getMyData.loading} />
+      <View style={styles.container}>
+        <ListItem
+          title={getMyData.data?.name}
+          subTitle={getMyData.data?.email}
+          smallTitle={`${getMyData.data?.role}@URIIC`}
+          image={{ uri: getMyData.data?.profilePic }}
+        />
+      </View>
+      <ScrollView style={styles.container} >
+        <AccordionList menuItems={menuItems} />
+        <List.Item
+          title="Report"
+          style={{ paddingLeft: 20 }}
+          left={(props) => <List.Icon {...props} icon={"alert"} />}
+          onPress={logOut}
+        />
+        <List.Item
+          title="Log Out"
+          style={{ paddingLeft: 20 }}
+          left={(props) => <List.Icon {...props} icon={"logout"} />}
+          onPress={logOut}
+        />
+      </ScrollView>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: {
+    backgroundColor: colors.light,
+  },
+  container: {},
+});
+
+export default AccountScreen;
