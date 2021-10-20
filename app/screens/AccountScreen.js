@@ -8,6 +8,7 @@ import colors from "../config/colors";
 import Icon from "../components/Icon";
 import routes from "../navigation/routes";
 import Screen from "../components/Screen";
+import { Card } from "react-native-paper";
 import AuthContext from "../auth/context";
 import storage from "../auth/storage";
 import userApi from "../api/users";
@@ -222,17 +223,17 @@ function AccountScreen({ navigation }) {
   }, []);
 
   return (
-    <Screen style={styles.screen}>
+    <Screen style={[styles.screen]}>
       {getMyData.error ? <OfflineNotice message={"An Error Occoured"} /> : null}
       <ActivityIndicator visible={getMyData.loading} />
-      <View style={styles.container}>
+      <Card style={styles.user}>
         <ListItem
           title={getMyData.data?.name}
           subTitle={getMyData.data?.email}
           smallTitle={`${getMyData.data?.role}@URIIC`}
           image={{ uri: getMyData.data?.profilePic }}
         />
-      </View>
+      </Card>
       <ScrollView style={styles.container}>
         <AccordionList menuItems={menuItems} navigation={navigation} />
         <List.Item
@@ -255,8 +256,25 @@ function AccountScreen({ navigation }) {
 const styles = StyleSheet.create({
   screen: {
     backgroundColor: colors.light,
+    paddingTop: 5,
   },
-  container: {},
+  container: {
+    backgroundColor: colors.light,
+  },
+  user: {
+    backgroundColor: colors.light,
+    flexDirection: "row",
+    shadowColor: "#470000",
+    overflow:'hidden',
+    shadowOffset: {
+      width: 0,
+      height: 5,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 4.84,
+    borderRadius: 25,
+    elevation: 6,
+  },
 });
 
 export default AccountScreen;

@@ -18,7 +18,6 @@ function AccordionList({
   const [expanded, setExpanded] = React.useState(true);
 
   const handlePress = () => setExpanded(!expanded);
-  console.log("abcd", navigation);
   return (
     <>
       <FlatList

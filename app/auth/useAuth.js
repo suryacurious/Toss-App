@@ -15,8 +15,8 @@ export default useAuth = () => {
   };
 
   const logOut = () => {
-    authStorage.removeToken();
     authApi.logOut(authStorage.getUserId(), authStorage.getToken());
+    authStorage.removeToken();
     setUserId(null);
     setAuthCode(null);
   };
