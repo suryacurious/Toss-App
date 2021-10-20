@@ -31,14 +31,16 @@ const menuItems = [
         icon: {
           name: "lock-reset",
         },
-        action: () => console.log("Reset Password"),
+        action: "TeamsResetPassword",
+        navigate: true,
       },
       {
         name: "Protect Password",
         icon: {
           name: "safe",
         },
-        action: () => console.log("Test 2"),
+        action: () => console.log("Pressed"),
+        navigate: false,
       },
     ],
     open: true,
@@ -56,21 +58,24 @@ const menuItems = [
         icon: {
           name: "flask-empty-plus",
         },
-        action: () => console.log("Test 3"),
+        action: () => console.log("Pressed"),
+        navigate: false,
       },
       {
         name: "View Project",
         icon: {
           name: "flask",
         },
-        action: () => console.log("Test 4"),
+        action: () => console.log("Pressed"),
+        navigate: false,
       },
       {
         name: "Add Progress",
         icon: {
           name: "progress-clock",
         },
-        action: () => console.log("Test 4"),
+        action: () => console.log("Pressed"),
+        navigate: false,
       },
     ],
   },
@@ -82,7 +87,8 @@ const menuItems = [
       backgroundColor: colors.secondary,
     },
     contents: [],
-    action: () => console.log("Test 2"),
+    action: () => console.log("Pressed"),
+    navigate: false,
   },
   {
     title: "Orger's Zone",
@@ -96,7 +102,8 @@ const menuItems = [
         icon: {
           name: "cloud-download",
         },
-        action: () => console.log("Test 4"),
+        action: () => console.log("Pressed"),
+        navigate: false,
       },
       {
         title: "Purchases",
@@ -112,14 +119,16 @@ const menuItems = [
             icon: {
               name: "cart-arrow-down",
             },
-            action: () => console.log("Test 3"),
+            action: () => console.log("Pressed"),
+            navigate: false,
           },
           {
             name: "View Purchase",
             icon: {
               name: "cart-outline",
             },
-            action: () => console.log("Test 4"),
+            action: () => console.log("Pressed"),
+            navigate: false,
           },
         ],
       },
@@ -137,28 +146,32 @@ const menuItems = [
             icon: {
               name: "hammer-screwdriver",
             },
-            action: () => console.log("Test 4"),
+            action: () => console.log("Pressed"),
+            navigate: false,
           },
           {
             name: "Equipments Usage",
             icon: {
               name: "hammer-screwdriver",
             },
-            action: () => console.log("Test 4"),
+            action: () => console.log("Pressed"),
+            navigate: false,
           },
           {
             name: "Assign Equipments",
             icon: {
               name: "hammer-screwdriver",
             },
-            action: () => console.log("Test 3"),
+            action: () => console.log("Pressed"),
+            navigate: false,
           },
           {
             name: "Returned Equipments",
             icon: {
               name: "hammer-screwdriver",
             },
-            action: () => console.log("Test 4"),
+            action: () => console.log("Pressed"),
+            navigate: false,
           },
         ],
       },
@@ -176,21 +189,24 @@ const menuItems = [
         icon: {
           name: "account-multiple",
         },
-        action: () => console.log("Test 4"),
+        action: () => console.log("Pressed"),
+        navigate: false,
       },
       {
         name: "Control Panel",
         icon: {
           name: "microsoft-xbox-controller",
         },
-        action: () => console.log("Test 4"),
+        action: () => console.log("Pressed"),
+        navigate: false,
       },
       {
         name: "Bulk User Upload",
         icon: {
           name: "upload-multiple",
         },
-        action: () => console.log("Test 4"),
+        action: () => console.log("Pressed"),
+        navigate: false,
       },
     ],
   },
@@ -217,8 +233,8 @@ function AccountScreen({ navigation }) {
           image={{ uri: getMyData.data?.profilePic }}
         />
       </View>
-      <ScrollView style={styles.container} >
-        <AccordionList menuItems={menuItems} />
+      <ScrollView style={styles.container}>
+        <AccordionList menuItems={menuItems} navigation={navigation} />
         <List.Item
           title="Report"
           style={{ paddingLeft: 20 }}

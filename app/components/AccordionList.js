@@ -6,13 +6,19 @@ import Icon from "./Icon";
 import colors from "../config/colors";
 import routes from "../navigation/routes";
 import defaultStyles from "../config/styles";
-import Accordion from "./Accordion";
+import rootNavigation from "../navigation/rootNavigation";
 
-function AccordionList({ menuItems, OtherComponents, props }) {
+function AccordionList({
+  menuItems,
+  nested = false,
+  navigation,
+  OtherComponents,
+  props,
+}) {
   const [expanded, setExpanded] = React.useState(true);
 
   const handlePress = () => setExpanded(!expanded);
-
+  console.log("abcd", navigation);
   return (
     <>
       <FlatList
@@ -28,13 +34,25 @@ function AccordionList({ menuItems, OtherComponents, props }) {
               id={idx}
               description={item.desc}
               title={item.title}
-              style={defaultStyles.Section}
-              onPress={item.action}
+              style={nested === false ? defaultStyles.Section : styles.nested}
+              onPress={
+                item.navigate === true
+                  ? () => {
+                      navigation.navigate(`${item.action}`, {
+                        initial: false,
+                      });
+                    }
+                  : item.action
+              }
               left={(props) => <List.Icon {...props} icon={item.icon.name} />}
             >
               {item.contents.flatMap((subItem, idx) =>
                 subItem.nested === true ? (
-                  <Accordion menuItems={[subItem]} nested={true} />
+                  <AccordionList
+                    menuItems={[subItem]}
+                    nested={true}
+                    navigation={navigation}
+                  />
                 ) : (
                   <List.AccordionGroup key={idx}>
                     <List.Item
@@ -45,7 +63,15 @@ function AccordionList({ menuItems, OtherComponents, props }) {
                       left={(props) => (
                         <List.Icon {...props} icon={subItem.icon.name} />
                       )}
-                      onPress={subItem.action}
+                      onPress={
+                        subItem.navigate === true
+                          ? () => {
+                              navigation.navigate(`${subItem.action}`, {
+                                initial: false,
+                              });
+                            }
+                          : subItem.action
+                      }
                     />
                   </List.AccordionGroup>
                 )
@@ -57,5 +83,12 @@ function AccordionList({ menuItems, OtherComponents, props }) {
     </>
   );
 }
+
+const styles = StyleSheet.create({
+  nested: {
+    paddingLeft: 20,
+    backgroundColor: "transparent",
+  },
+});
 
 export default AccordionList;
