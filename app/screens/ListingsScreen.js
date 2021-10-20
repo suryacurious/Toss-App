@@ -1,52 +1,240 @@
 import React, { useEffect } from "react";
-import { FlatList, StyleSheet } from "react-native";
+import { FlatList, StyleSheet, View, ScrollView, Text } from "react-native";
+import { Avatar, Card, IconButton } from "react-native-paper";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { Rating, AirbnbRating } from "react-native-ratings";
+import { LineChart, XAxis, Grid, YAxis } from "react-native-svg-charts";
+import { AreaChart, BarChart } from "react-native-svg-charts";
+import * as shape from "d3-shape";
+import { ProgressCircle } from "react-native-svg-charts";
+
+import dayjs from "dayjs";
 
 import ActivityIndicator from "../components/ActivityIndicator";
 import Button from "../components/Button";
-import Card from "../components/Card";
 import colors from "../config/colors";
-import listingsApi from "../api/listings";
+import usersApi from "../api/users";
 import routes from "../navigation/routes";
 import Screen from "../components/Screen";
 import AppText from "../components/Text";
 import useApi from "../hooks/useApi";
 
 function ListingsScreen({ navigation }) {
-  const getListingsApi = useApi(listingsApi.getListings);
+  const myDataAPI = useApi(usersApi.myData);
+
+  const punchInAPI = useApi(usersApi.punchIn);
+  const punchOutAPI = useApi(usersApi.punchOut);
+
+  const myProjectsAPI = useApi(usersApi.myProjects);
+
+  const tasks = [];
+  const tasksPer = [];
+
+  const loadOnInit = async () => {
+    myDataAPI.request();
+    myProjectsAPI.request();
+  };
+
+  const addPunchIn = () => {
+    punchInAPI.request();
+    loadOnInit();
+  };
+
+  const addPunchOut = () => {
+    punchOutAPI.request();
+    loadOnInit();
+  };
 
   useEffect(() => {
-    getListingsApi.request();
+    myDataAPI.request();
+    myProjectsAPI.request();
   }, []);
 
   return (
-    <Screen style={styles.screen}>
-      {getListingsApi.error && (
-        <>
-          <AppText>Couldn't retrieve the listings.</AppText>
-          <Button title="Retry" onPress={getListingsApi.request} />
-        </>
-      )}
-      <ActivityIndicator visible={getListingsApi.loading} />
-      <FlatList
-        data={getListingsApi.data}
-        keyExtractor={(listing) => listing.id.toString()}
-        renderItem={({ item }) => (
-          <Card
-            title={item.title}
-            subTitle={"$" + item.price}
-            imageUrl={item.images[0].url}
-            onPress={() => navigation.navigate(routes.LISTING_DETAILS, item)}
-          />
-        )}
-      />
-    </Screen>
+    <ScrollView style={styles.container}>
+      <ActivityIndicator visible={myDataAPI.loading || myProjectsAPI.loading} />
+      <React.Fragment>
+        <React.Fragment key="Punch">
+          <Screen style={styles.screen}>
+            <View style={styles.punchContainer}>
+              <Card style={styles.punchIn} onPress={addPunchIn}>
+                <Card.Title
+                  title="Punch In"
+                  subtitle={
+                    myDataAPI.data.punchin
+                      ? dayjs(myDataAPI.data.punchin).format(
+                          "MMM D, YYYY h:mm a"
+                        )
+                      : "Not Punched In Today"
+                  }
+                />
+              </Card>
+              <View style={{ flex: 0.2 }} />
+              <Card style={styles.punchOut} onPress={addPunchOut}>
+                <Card.Title
+                  title="Punch Out"
+                  subtitle={
+                    myDataAPI.data.punchout
+                      ? dayjs(myDataAPI.data.punchout).format(
+                          "MMM D, YYYY h:mm a"
+                        )
+                      : "Not Punched In Today"
+                  }
+                />
+              </Card>
+            </View>
+          </Screen>
+        </React.Fragment>
+
+        <React.Fragment key="Projects">
+          <Card style={styles.projectContainer}>
+            <Card.Title title="Projects Involved" />
+            {myProjectsAPI.data ? (
+              myProjectsAPI.data.map((project) => (
+                <View style={styles.projectItem}>
+                  <MaterialCommunityIcons
+                    name={`alpha-${project.name
+                      .charAt(0)
+                      .toLowerCase()}-circle`}
+                    size={24}
+                    color="black"
+                  />
+
+                  <Text style={styles.projectName}>{project.name}</Text>
+                  <Text
+                    style={styles.projectPer}
+                  >{`${project.total_progress[0].percentage} %`}</Text>
+                </View>
+              ))
+            ) : (
+              <Text>No Projects data !" </Text>
+            )}
+          </Card>
+        </React.Fragment>
+
+        <React.Fragment key="Traits">
+          <Card style={styles.projectContainer}>
+            <Card.Title title="Traits" />
+            {myDataAPI.data.ratings
+              ? myDataAPI.data.ratings?.map((rating) => (
+                  <>
+                    <View style={styles.projectItem}>
+                      <MaterialCommunityIcons
+                        name="professional-hexagon"
+                        size={24}
+                        color="black"
+                      />
+                      <Text style={styles.projectName}>{rating.trait}</Text>
+                      <Rating
+                        ratingCount={5}
+                        startingValue={rating.level}
+                        imageSize={20}
+                        readonly
+                      />
+                    </View>
+                    <Text style={styles.traitDesc}>{rating.desc}</Text>
+                  </>
+                ))
+              : null}
+          </Card>
+        </React.Fragment>
+
+        <React.Fragment key="Tasks Progress">
+          <Card style={styles.projectContainer}>
+            <Card.Title title="Tasks Progress" style={styles.graphHead} />
+            {myProjectsAPI.data
+              ? myProjectsAPI.data.forEach((project) => {
+                  project.progress.forEach((item) => {
+                    tasks.push(item.taskname);
+                    tasksPer.push(item.percentage);
+                  });
+                  console.log("per", tasksPer);
+                  console.log("tasks", tasks);
+                })
+              : console.log(myProjectsAPI.data)}
+            {tasksPer ? (
+              <View style={{ height: 200, padding: 20 }}>
+                <LineChart
+                  style={{ flex: 1 }}
+                  data={tasksPer}
+                  gridMin={0}
+                  contentInset={{ top: 10, bottom: 10 }}
+                  svg={{ stroke: "rgb(134, 65, 244)" }}
+                >
+                  <Grid />
+                </LineChart>
+                <XAxis
+                  style={{ marginHorizontal: -10 }}
+                  data={tasksPer}
+                  formatLabel={(value, index) => tasks[index]}
+                  contentInset={{ left: 10, right: 10 }}
+                  svg={{ fontSize: 4, fill: "black" }}
+                />
+              </View>
+            ) : null}
+          </Card>
+        </React.Fragment>
+      </React.Fragment>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   screen: {
-    padding: 20,
     backgroundColor: colors.light,
+  },
+  graphHead: {
+    paddingBottom: 0,
+    flexDirection: "row",
+  },
+  graph: {
+    paddingVertical: 10,
+    paddingBottom: 5,
+    marginTop: 0,
+    height: 200,
+  },
+  punchContainer: {
+    flexDirection: "row",
+    padding: 15,
+  },
+  projectContainer: {
+    margin: 8,
+    borderRadius: 15,
+    overflow: "hidden",
+    padding: 8,
+    paddingBottom: 10,
+  },
+  traitDesc: {
+    color: colors.grey,
+    marginLeft: 45,
+    marginRight: 10,
+  },
+  projectItem: {
+    flexDirection: "row",
+    marginLeft: 10,
+    padding: 5,
+  },
+  projectName: {
+    flex: 1,
+    flexDirection: "row",
+    paddingLeft: 10,
+  },
+  projectPer: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "flex-end",
+    alignContent: "flex-end",
+    alignSelf: "flex-end",
+    marginRight: 10,
+    textAlign: "right",
+  },
+  punchIn: {
+    flex: 1,
+    borderRadius: 15,
+  },
+  punchOut: {
+    flex: 1,
+    borderRadius: 15,
   },
 });
 

@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "DoneWithIt",
-    "slug": "DoneWithIt",
+    "name": "Toss",
+    "slug": "Toss",
     "platforms": ["ios", "android", "web"],
     "version": "1.0.0",
     "orientation": "portrait",
@@ -16,9 +16,15 @@
     },
     "assetBundlePatterns": ["**/*"],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.surya.toss",
+      "buildNumber": "1.0.0"
     },
-    "description": "A marketplace for selling the stuff you don't need anymore.",
+    "android": {
+      "package": "com.surya.toss",
+      "versionCode": 1
+    },
+    "description": "Operations application for URIIC",
     "notification": {
       "iosDisplayInForeground": true
     }
