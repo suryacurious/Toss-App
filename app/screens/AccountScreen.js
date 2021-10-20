@@ -1,6 +1,6 @@
 import React, { useContext, useEffect } from "react";
 import { StyleSheet, View, FlatList, ScrollView } from "react-native";
-import { MaterialIcons } from "@expo/vector-icons";
+import { Feather } from "@expo/vector-icons";
 import { List } from "react-native-paper";
 
 import { ListItem, ListItemSeparator } from "../components/lists";
@@ -228,10 +228,16 @@ function AccountScreen({ navigation }) {
       <ActivityIndicator visible={getMyData.loading} />
       <Card style={styles.user}>
         <ListItem
-          title={getMyData.data?.name}
-          subTitle={getMyData.data?.email}
-          smallTitle={`${getMyData.data?.role}@URIIC`}
-          image={{ uri: getMyData.data?.profilePic }}
+          title={getMyData.loading ? "Loading.." : getMyData.data?.name}
+          subTitle={getMyData.loading ? "Loading.." : getMyData.data?.email}
+          smallTitle={
+            getMyData.loading ? "Loading.." : `${getMyData.data?.role}@URIIC`
+          }
+          image={
+            getMyData.loading
+              ? "Loading.."
+              : { uri: getMyData.data?.profilePic }
+          }
         />
       </Card>
       <ScrollView style={styles.container}>
@@ -265,7 +271,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.light,
     flexDirection: "row",
     shadowColor: "#470000",
-    overflow:'hidden',
+    overflow: "hidden",
     shadowOffset: {
       width: 0,
       height: 5,

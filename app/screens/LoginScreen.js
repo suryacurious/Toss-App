@@ -12,6 +12,7 @@ import {
 } from "../components/forms";
 import AuthContext from "../auth/context";
 import useAuth from "../auth/useAuth";
+import colors from "../config/colors";
 
 const validationSchema = Yup.object().shape({
   email: Yup.string().required().email().label("Email"),
@@ -96,6 +97,7 @@ function LoginScreen(props) {
 const styles = StyleSheet.create({
   container: {
     padding: 10,
+    backgroundColor: colors.white,
   },
   logo: {
     width: 80,

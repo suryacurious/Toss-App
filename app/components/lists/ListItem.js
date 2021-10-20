@@ -1,4 +1,5 @@
 import React from "react";
+import { Feather } from "@expo/vector-icons";
 import { View, StyleSheet, Image, TouchableHighlight } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import Swipeable from "react-native-gesture-handler/Swipeable";
@@ -20,7 +21,11 @@ function ListItem({
       <TouchableHighlight underlayColor={colors.light} onPress={onPress}>
         <View style={styles.container}>
           {IconComponent}
-          {image && <Image style={styles.image} source={image} />}
+          {image && image === "Loading.." ? (
+            <Feather name="loader" size={50} color="black" />
+          ) : (
+            image && <Image style={styles.image} source={image} />
+          )}
           <View style={styles.detailsContainer}>
             <Text style={styles.title} numberOfLines={1}>
               {title}
@@ -71,7 +76,7 @@ const styles = StyleSheet.create({
   smallTitle: {
     color: colors.medium,
     fontSize: 13,
-    textTransform: 'uppercase'
+    textTransform: "uppercase",
   },
   title: {
     fontWeight: "500",
