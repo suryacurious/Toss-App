@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { NavigationContainer } from "@react-navigation/native";
+import { DarkTheme } from "@react-navigation/native";
 import { AppLoading } from "expo";
+import { AppearanceProvider, useColorScheme } from "react-native-appearance";
 
 import navigationTheme from "./app/navigation/navigationTheme";
 import AppNavigator from "./app/navigation/AppNavigator";
@@ -31,11 +33,14 @@ export default function App() {
   //   return (
   //     <AppLoading startAsync={restoreUser} onFinish={() => setIsReady(true)} />
   //   );
-
+  const scheme = useColorScheme();
+  console.log("Theme" , scheme);
   return (
     <AuthContext.Provider value={{ userId, setUserId, authCode, setAuthCode }}>
       <OfflineNotice />
-      <NavigationContainer theme={navigationTheme}>
+      <NavigationContainer
+        theme={scheme === "dark" ? DarkTheme : navigationTheme}
+      >
         {userId && authCode ? <AppNavigator /> : <AuthNavigator />}
       </NavigationContainer>
     </AuthContext.Provider>
