@@ -16,6 +16,8 @@ import useAuth from "../auth/useAuth";
 import colors from "../config/colors";
 import usersApi from "../api/users";
 import ActivityIndicator from "../components/ActivityIndicator";
+import useApi from "../hooks/useApi";
+import client from "../api/client";
 
 const validationSchema = Yup.object().shape({
   subjectEmail: Yup.string().required().email().label("Email"),
@@ -38,24 +40,21 @@ function TeamsResetPasswordScreen(props) {
   };
 
   const handleSubmit = async ({ subjectEmail }) => {
-    if (!subjectEmail.length > 0) {
-      return;
-    }
-
     console.log(subjectEmail);
     setProgress(0);
-    const result = useApi(usersApi.resetPassword(subjectEmail));
-    result.request(true);
 
-    if (result) {
-      setProgress(100);
-    }
-
-    if (result.status === 400 || result.status === 403) {
-      setLoginFailedMsg(result.data?.message);
-    }
-    setLoginFailed(true);
-    setLoginFailedMsg(result.data?.nextActions);
+    const result = await client.put(
+      "/support/setPassword",
+      {},
+      {
+        headers: {
+          subjectEmail,
+        },
+      }
+    );
+    setLoginFailedMsg(result.data?.message || result.data?.nextActions);
+    setProgress(100);
+    loadOnInit();
   };
 
   useEffect(() => {

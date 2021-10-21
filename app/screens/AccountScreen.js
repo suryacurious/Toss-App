@@ -40,8 +40,8 @@ const menuItems = [
         icon: {
           name: "safe",
         },
-        action: () => console.log("Pressed"),
-        navigate: false,
+        action: "TeamsProtectPassword",
+        navigate: true,
       },
     ],
     open: true,
@@ -225,7 +225,7 @@ function AccountScreen({ navigation }) {
   return (
     <Screen style={[styles.screen]}>
       {getMyData.error ? <OfflineNotice message={"An Error Occoured"} /> : null}
-      <ActivityIndicator visible={getMyData.loading} />
+      {/* <ActivityIndicator visible={getMyData.loading} /> */}
       <Card style={styles.user}>
         <ListItem
           title={getMyData.loading ? "Loading.." : getMyData.data?.name}

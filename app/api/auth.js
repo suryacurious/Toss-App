@@ -38,7 +38,7 @@ const register = async (name, email, password) => {
 };
 
 const logOut = async (userId, Authorization) => {
-  console.log("calling Logout Mathod", userId);
+  // console.log("calling Logout Mathod", userId);
   const response = await api.post("/auth/logout", {
     headers: {
       Authorization,

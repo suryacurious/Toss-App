@@ -25,6 +25,7 @@ import routes from "../navigation/routes";
 import Screen from "../components/Screen";
 import AppText from "../components/Text";
 import useApi from "../hooks/useApi";
+import client from "../api/client";
 
 function ListingsScreen({ navigation }) {
   const [refreshing, setRefreshing] = React.useState(false);
@@ -56,22 +57,6 @@ function ListingsScreen({ navigation }) {
   const addPunchIn = () => {
     punchInAPI.request();
     loadOnInit();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
   };
 
   const addPunchOut = () => {
@@ -82,6 +67,7 @@ function ListingsScreen({ navigation }) {
   const onRefresh = React.useCallback(async () => {
     try {
       await loadOnInit();
+      setRefreshing(false);
     } catch (e) {
       console.log(e);
     }

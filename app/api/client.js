@@ -28,7 +28,7 @@ apiClient.get = async (
   notifySuccess = true
 ) => {
   const response = await get(url, params, axiosConfig);
-  console.log("reached client", response);
+  // console.log("reached client", response);
   if (logOutSeries.includes(response.status)) {
     // TODO , Need to add logout call
   }

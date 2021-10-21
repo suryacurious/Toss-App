@@ -10,6 +10,7 @@ import OfflineNotice from "./app/components/OfflineNotice";
 import AuthNavigator from "./app/navigation/AuthNavigator";
 import AuthContext from "./app/auth/context";
 import authStorage from "./app/auth/storage";
+import TeamsProtectPasswordScreen from "./app/screens/TeamsProtectPasswordScreen";
 
 export default function App() {
   const [userId, setUserId] = useState();
@@ -30,7 +31,7 @@ export default function App() {
   }, []);
 
   const scheme = useColorScheme();
-  console.log("Theme", scheme);
+  // console.log("Theme", scheme);
   return (
     <AuthContext.Provider value={{ userId, setUserId, authCode, setAuthCode }}>
       <OfflineNotice />
