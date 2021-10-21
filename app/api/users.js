@@ -8,4 +8,17 @@ const punchOut = () => client.put("/user/punchout");
 // Projects
 const myProjects = () => client.get("/project/myProjects");
 
-export default { myData, punchIn, punchOut, myProjects };
+// Teams
+const resetPassword = (subjectEmail) => {
+  return client.put(
+    "/support/setPassword",
+    {},
+    {
+      headers: {
+        subjectEmail,
+      },
+    }
+  );
+};
+
+export default { myData, punchIn, punchOut, myProjects, resetPassword };

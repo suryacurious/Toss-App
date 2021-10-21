@@ -13,7 +13,7 @@ export default useApi = (apiFunc) => {
   const logOutSeries = [401, 500];
   const { logOut } = useAuth();
 
-  const request = async (...args) => {
+  const request = async (notify = true, ...args) => {
     console.log("reached request");
 
     setLoading(true);
@@ -30,11 +30,19 @@ export default useApi = (apiFunc) => {
       if (response.data?.nextActions) {
         setNextActions(response.data?.nextActions);
         setError(true);
-        ToastAndroid.show(response.data?.nextActions, ToastAndroid.LONG);
+        if (notify) {
+          ToastAndroid.show(response.data?.nextActions, ToastAndroid.LONG);
+        }
       }
       setData(response.data);
       console.log("Toast", error, message, nextActions);
       return setError(true);
+    }
+
+    if (notify) {
+      if (response.data?.message) {
+        ToastAndroid.show(response.data?.message, ToastAndroid.LONG);
+      }
     }
 
     setError(false);

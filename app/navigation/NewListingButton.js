@@ -23,12 +23,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: colors.primary,
     borderColor: colors.white,
-    borderRadius: 40,
-    borderWidth: 8,
-    bottom: 30,
-    height: 80,
+    borderRadius: 30,
+    borderWidth: 5,
+    // bottom: 20,
+    // height: 80,
     justifyContent: "center",
-    width: 80,
+    // width: 40,
   },
 });
 

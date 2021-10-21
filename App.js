@@ -29,12 +29,8 @@ export default function App() {
     restoreUser();
   }, []);
 
-  // if (!isReady)
-  //   return (
-  //     <AppLoading startAsync={restoreUser} onFinish={() => setIsReady(true)} />
-  //   );
   const scheme = useColorScheme();
-  console.log("Theme" , scheme);
+  console.log("Theme", scheme);
   return (
     <AuthContext.Provider value={{ userId, setUserId, authCode, setAuthCode }}>
       <OfflineNotice />

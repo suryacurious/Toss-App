@@ -3,10 +3,16 @@ import { StyleSheet, Text, TouchableOpacity } from "react-native";
 
 import colors from "../config/colors";
 
-function AppButton({ title, onPress, color = "primary" }) {
+function AppButton({ title, disabled = false, onPress, color = "primary" }) {
   return (
     <TouchableOpacity
-      style={[styles.button, { backgroundColor: colors[color] }]}
+      disabled={disabled}
+      style={[
+        styles.button,
+        disabled
+          ? { backgroundColor: colors.grey }
+          : { backgroundColor: colors[color] },
+      ]}
       onPress={onPress}
     >
       <Text style={styles.text}>{title}</Text>

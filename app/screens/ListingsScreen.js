@@ -56,6 +56,22 @@ function ListingsScreen({ navigation }) {
   const addPunchIn = () => {
     punchInAPI.request();
     loadOnInit();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
   };
 
   const addPunchOut = () => {
@@ -65,7 +81,7 @@ function ListingsScreen({ navigation }) {
 
   const onRefresh = React.useCallback(async () => {
     try {
-      loadOnInit();
+      await loadOnInit();
     } catch (e) {
       console.log(e);
     }
@@ -85,143 +101,149 @@ function ListingsScreen({ navigation }) {
       }
     >
       <ActivityIndicator visible={myDataAPI.loading || myProjectsAPI.loading} />
-      <React.Fragment>
-        <React.Fragment key="Punch">
-          <Screen style={styles.screen}>
-            <View style={styles.punchContainer}>
-              <Card style={styles.punchIn} onPress={addPunchIn}>
-                {console.log("type", typeof myDataAPI.data.punchin)}
-                <Card.Title
-                  title="Punch In"
-                  subtitle={
-                    myDataAPI.loading
-                      ? "Loading"
-                      : typeof myDataAPI.data.punchin !== "undefined" &&
-                        typeof myDataAPI.data.punchin === "string"
-                      ? dayjs(myDataAPI.data.punchin).format(
-                          "MMM D, YYYY h:mm a"
-                        )
-                      : "Not Punched In Today"
-                  }
-                />
-              </Card>
-              <View style={{ flex: 0.2 }} />
-              <Card style={styles.punchOut} onPress={addPunchOut}>
-                <Card.Title
-                  title="Punch Out"
-                  subtitle={
-                    myDataAPI.loading
-                      ? "Loading"
-                      : typeof myDataAPI.data.punchout !== "undefined" &&
-                        typeof myDataAPI.data.punchout === "string"
-                      ? dayjs(myDataAPI.data.punchout).format(
-                          "MMM D, YYYY h:mm a"
-                        )
-                      : "Not Punched In Today"
-                  }
-                />
-              </Card>
-            </View>
-          </Screen>
-        </React.Fragment>
-
-        <React.Fragment key="Projects">
-          <Card style={styles.projectContainer}>
-            <Card.Title title="Projects Involved" />
-            {myProjectsAPI.loading ? (
-              <Text style={styles.projectName}>{"Loading ..."}</Text>
-            ) : myProjectsAPI.data ? (
-              myProjectsAPI.data.map((project) => (
-                <View style={styles.projectItem}>
-                  <MaterialCommunityIcons
-                    name={`alpha-${project.name
-                      .charAt(0)
-                      .toLowerCase()}-circle`}
-                    size={24}
-                    color="black"
+      <View>
+        <React.Fragment>
+          <React.Fragment key="Punch">
+            <Screen style={styles.screen}>
+              <View style={styles.punchContainer}>
+                <Card style={styles.punchIn} onPress={addPunchIn}>
+                  {console.log("type", typeof myDataAPI.data.punchin)}
+                  <Card.Title
+                    title="Punch In"
+                    subtitle={
+                      myDataAPI.loading
+                        ? "Loading..."
+                        : typeof myDataAPI.data.punchin === "undefined"
+                        ? "Loading..."
+                        : typeof myDataAPI.data.punchin === "string" ||
+                          typeof myDataAPI.data.punchin === "object"
+                        ? dayjs(myDataAPI.data.punchin).format(
+                            "MMM D, YYYY h:mm a"
+                          )
+                        : "Not Punched In Today"
+                    }
                   />
+                </Card>
+                <View style={{ flex: 0.2 }} />
+                <Card style={styles.punchOut} onPress={addPunchOut}>
+                  <Card.Title
+                    title="Punch Out"
+                    subtitle={
+                      myDataAPI.loading
+                        ? "Loading..."
+                        : typeof myDataAPI.data.punchout === "undefined"
+                        ? "Loading..."
+                        : typeof myDataAPI.data.punchout === "string" ||
+                          typeof myDataAPI.data.punchout === "object"
+                        ? dayjs(myDataAPI.data.punchout).format(
+                            "MMM D, YYYY h:mm a"
+                          )
+                        : "Not Punched Out Today"
+                    }
+                  />
+                </Card>
+              </View>
+            </Screen>
+          </React.Fragment>
 
-                  <Text style={styles.projectName}>{project.name}</Text>
-                  <Text
-                    style={styles.projectPer}
-                  >{`${project.total_progress[0].percentage} %`}</Text>
-                </View>
-              ))
-            ) : (
-              <Text>No Projects data !" </Text>
-            )}
-          </Card>
-        </React.Fragment>
-
-        <React.Fragment key="Traits">
-          <Card style={styles.projectContainer}>
-            <Card.Title title="Traits" />
-            {myDataAPI.loading ? (
-              <Text style={styles.projectName}>{"Loading..."}</Text>
-            ) : myDataAPI.data.ratings ? (
-              myDataAPI.data.ratings?.map((rating) => (
-                <>
+          <React.Fragment key="Projects">
+            <Card style={styles.projectContainer}>
+              <Card.Title title="Projects Involved" />
+              {myProjectsAPI.loading ? (
+                <Text style={styles.projectName}>{"Loading ..."}</Text>
+              ) : myProjectsAPI.data ? (
+                myProjectsAPI.data.map((project) => (
                   <View style={styles.projectItem}>
                     <MaterialCommunityIcons
-                      name="professional-hexagon"
+                      name={`alpha-${project.name
+                        .charAt(0)
+                        .toLowerCase()}-circle`}
                       size={24}
                       color="black"
                     />
-                    <Text style={styles.projectName}>{rating.trait}</Text>
-                    <Rating
-                      ratingCount={5}
-                      startingValue={rating.level}
-                      imageSize={20}
-                      readonly
-                    />
-                  </View>
-                  <Text style={styles.traitDesc}>{rating.desc}</Text>
-                </>
-              ))
-            ) : null}
-          </Card>
-        </React.Fragment>
 
-        <React.Fragment key="Tasks Progress">
-          <Card style={styles.projectContainer}>
-            <Card.Title title="Tasks Progress" style={styles.graphHead} />
-            {myProjectsAPI.loading ? (
-              <Text style={styles.projectName}>{"Loading..."}</Text>
-            ) : myProjectsAPI.data ? (
-              myProjectsAPI.data.forEach((project) => {
-                project.progress.forEach((item) => {
-                  tasks.push(item.taskname);
-                  tasksPer.push(item.percentage);
-                });
-                // console.log("per", tasksPer);
-                // console.log("tasks", tasks);
-              })
-            ) : (
-              console.log(myProjectsAPI.data)
-            )}
-            {tasksPer ? (
-              <View style={{ height: 200, padding: 20 }}>
-                <LineChart
-                  style={{ flex: 1 }}
-                  data={tasksPer}
-                  gridMin={0}
-                  contentInset={{ top: 10, bottom: 10 }}
-                  svg={{ stroke: "rgb(134, 65, 244)" }}
-                >
-                  <Grid />
-                </LineChart>
-                <XAxis
-                  style={{ marginHorizontal: -10 }}
-                  data={tasksPer}
-                  formatLabel={(value, index) => tasks[index]}
-                  contentInset={{ left: 10, right: 10 }}
-                  svg={{ fontSize: 4, fill: "black" }}
-                />
-              </View>
-            ) : null}
-          </Card>
+                    <Text style={styles.projectName}>{project.name}</Text>
+                    <Text
+                      style={styles.projectPer}
+                    >{`${project.total_progress[0].percentage} %`}</Text>
+                  </View>
+                ))
+              ) : (
+                <Text>No Projects data !" </Text>
+              )}
+            </Card>
+          </React.Fragment>
+
+          <React.Fragment key="Traits">
+            <Card style={styles.projectContainer}>
+              <Card.Title title="Traits" />
+              {myDataAPI.loading ? (
+                <Text style={styles.projectName}>{"Loading..."}</Text>
+              ) : myDataAPI.data.ratings ? (
+                myDataAPI.data.ratings?.map((rating) => (
+                  <>
+                    <View style={styles.projectItem}>
+                      <MaterialCommunityIcons
+                        name="professional-hexagon"
+                        size={24}
+                        color="black"
+                      />
+                      <Text style={styles.projectName}>{rating.trait}</Text>
+                      <Rating
+                        ratingCount={5}
+                        startingValue={rating.level}
+                        imageSize={20}
+                        readonly
+                      />
+                    </View>
+                    <Text style={styles.traitDesc}>{rating.desc}</Text>
+                  </>
+                ))
+              ) : null}
+            </Card>
+          </React.Fragment>
+
+          <React.Fragment key="Tasks Progress">
+            <Card style={styles.projectContainer}>
+              <Card.Title title="Tasks Progress" style={styles.graphHead} />
+              {myProjectsAPI.loading ? (
+                <Text style={styles.projectName}>{"Loading..."}</Text>
+              ) : myProjectsAPI.data ? (
+                myProjectsAPI.data.forEach((project) => {
+                  project.progress.forEach((item) => {
+                    tasks.push(item.taskname);
+                    tasksPer.push(item.percentage);
+                  });
+                  // console.log("per", tasksPer);
+                  // console.log("tasks", tasks);
+                })
+              ) : (
+                console.log(myProjectsAPI.data)
+              )}
+              {tasksPer ? (
+                <View style={{ height: 200, padding: 20 }}>
+                  <LineChart
+                    style={{ flex: 1 }}
+                    data={tasksPer}
+                    gridMin={0}
+                    contentInset={{ top: 10, bottom: 10 }}
+                    svg={{ stroke: "rgb(134, 65, 244)" }}
+                  >
+                    <Grid />
+                  </LineChart>
+                  <XAxis
+                    style={{ marginHorizontal: -10 }}
+                    data={tasksPer}
+                    formatLabel={(value, index) => tasks[index]}
+                    contentInset={{ left: 10, right: 10 }}
+                    svg={{ fontSize: 4, fill: "black" }}
+                  />
+                </View>
+              ) : null}
+            </Card>
+          </React.Fragment>
         </React.Fragment>
-      </React.Fragment>
+      </View>
     </ScrollView>
   );
 }

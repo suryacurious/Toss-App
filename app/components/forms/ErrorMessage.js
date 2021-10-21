@@ -19,7 +19,10 @@ function ErrorMessage({ error, visible, type = "error" }) {
 }
 
 const styles = StyleSheet.create({
-  error: {},
+  error: {
+    marginLeft: 15,
+    paddingTop : 10
+  },
 });
 
 export default ErrorMessage;
