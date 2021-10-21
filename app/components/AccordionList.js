@@ -7,6 +7,7 @@ import colors from "../config/colors";
 import routes from "../navigation/routes";
 import defaultStyles from "../config/styles";
 import rootNavigation from "../navigation/rootNavigation";
+import client from "../api/client";
 
 function AccordionList({
   menuItems,
@@ -18,6 +19,14 @@ function AccordionList({
   const [expanded, setExpanded] = React.useState(true);
 
   const handlePress = () => setExpanded(!expanded);
+
+  const preCheck = async (url) => {
+    console.log("url", url);
+    const result = await client.get(url);
+    console.log("return", result.data?.type, typeof result.data?.type);
+    return result.data?.type;
+  };
+
   return (
     <>
       <FlatList
@@ -36,11 +45,21 @@ function AccordionList({
               style={nested === false ? defaultStyles.Section : styles.nested}
               onPress={
                 item.navigate === true
-                  ? () => {
-                      navigation.navigate(`${item.action}`, {
-                        initial: false,
-                      });
-                    }
+                  ? item.preCheck
+                    ? async () => {
+                        (await preCheck(`${item.preCheck}`)) === "true"
+                          ? navigation.navigate(`${item.action}`, {
+                              initial: false,
+                            })
+                          : () => {
+                              console.log("Not Permitted");
+                            };
+                      }
+                    : () => {
+                        navigation.navigate(`${item.action}`, {
+                          initial: false,
+                        });
+                      }
                   : item.action
               }
               left={(props) => <List.Icon {...props} icon={item.icon.name} />}
@@ -64,11 +83,22 @@ function AccordionList({
                       )}
                       onPress={
                         subItem.navigate === true
-                          ? () => {
-                              navigation.navigate(`${subItem.action}`, {
-                                initial: false,
-                              });
-                            }
+                          ? subItem.preCheck
+                            ? async () => {
+                                (await preCheck(`${subItem.preCheck}`)) ===
+                                "true"
+                                  ? navigation.navigate(`${subItem.action}`, {
+                                      initial: false,
+                                    })
+                                  : () => {
+                                      console.log("Not Permitted");
+                                    };
+                              }
+                            : () => {
+                                navigation.navigate(`${subItem.action}`, {
+                                  initial: false,
+                                });
+                              }
                           : subItem.action
                       }
                     />

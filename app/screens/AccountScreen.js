@@ -33,6 +33,7 @@ const menuItems = [
           name: "lock-reset",
         },
         action: "TeamsResetPassword",
+        preCheck: "/support/",
         navigate: true,
       },
       {
@@ -41,6 +42,7 @@ const menuItems = [
           name: "safe",
         },
         action: "TeamsProtectPassword",
+        preCheck: "/support/super",
         navigate: true,
       },
     ],
