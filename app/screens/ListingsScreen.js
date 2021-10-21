@@ -100,12 +100,12 @@ function ListingsScreen({ navigation }) {
                         ? "Loading..."
                         : userData === null
                         ? "Loading..."
-                        : typeof myDataAPI?.data?.punchout === "string" ||
-                          typeof myDataAPI?.data?.punchout === "object"
-                        ? dayjs(myDataAPI?.data?.punchout || "Load").format(
+                        : typeof myDataAPI?.data?.punchin === "string" ||
+                          typeof myDataAPI?.data?.punchin === "object"
+                        ? dayjs(myDataAPI?.data?.punchin || "Load").format(
                             "MMM D, YYYY h:mm a"
                           )
-                        : "Not Punched Out Today"
+                        : "Not Punched In Today"
                     }
                   />
                 </Card>
