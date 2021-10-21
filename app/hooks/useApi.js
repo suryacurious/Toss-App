@@ -24,7 +24,7 @@ export default useApi = (apiFunc) => {
       logOut();
     }
 
-    console.log("Response", response);
+    // console.log("Response", response);
     if (response.ok === false) {
       setMessage(response.data?.message);
       if (response.data?.nextActions) {

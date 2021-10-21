@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { NavigationContainer } from "@react-navigation/native";
+import { LogBox } from "react-native";
 import { DarkTheme } from "@react-navigation/native";
 import { AppLoading } from "expo";
 import { AppearanceProvider, useColorScheme } from "react-native-appearance";
@@ -11,6 +12,8 @@ import AuthNavigator from "./app/navigation/AuthNavigator";
 import AuthContext from "./app/auth/context";
 import authStorage from "./app/auth/storage";
 import TeamsProtectPasswordScreen from "./app/screens/TeamsProtectPasswordScreen";
+
+LogBox.ignoreAllLogs();
 
 export default function App() {
   const [userId, setUserId] = useState();

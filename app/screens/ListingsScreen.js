@@ -42,16 +42,16 @@ function ListingsScreen({ navigation }) {
 
   const loadOnInit = async () => {
     try {
-      setRefreshing(true);
       await myDataAPI.request();
       await myProjectsAPI.request();
-      if (!myDataAPI.loading && !myProjectsAPI.loading) {
-        console.log("opapi", myDataAPI.loading, myProjectsAPI.loading);
-        setRefreshing(false);
-      }
     } catch (e) {
       console.log(e);
     }
+  };
+
+  const userData = async () => {
+    const result = await client.get("/user/me");
+    return result.data;
   };
 
   const addPunchIn = () => {
@@ -74,39 +74,38 @@ function ListingsScreen({ navigation }) {
   });
 
   useEffect(() => {
-    // loadOnInit();
-    myDataAPI.request();
-    myProjectsAPI.request();
+    loadOnInit();
+    userData();
   }, []);
 
   return (
     <ScrollView
+      key="root"
       style={styles.container}
       refreshControl={
         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
       }
     >
       <ActivityIndicator visible={myDataAPI.loading || myProjectsAPI.loading} />
-      <View>
-        <React.Fragment>
+      <View key="items">
+        <React.Fragment key="main">
           <React.Fragment key="Punch">
             <Screen style={styles.screen}>
               <View style={styles.punchContainer}>
                 <Card style={styles.punchIn} onPress={addPunchIn}>
-                  {console.log("type", typeof myDataAPI.data.punchin)}
                   <Card.Title
                     title="Punch In"
                     subtitle={
                       myDataAPI.loading
                         ? "Loading..."
-                        : typeof myDataAPI.data.punchin === "undefined"
+                        : userData === null
                         ? "Loading..."
-                        : typeof myDataAPI.data.punchin === "string" ||
-                          typeof myDataAPI.data.punchin === "object"
-                        ? dayjs(myDataAPI.data.punchin).format(
+                        : typeof myDataAPI?.data?.punchout === "string" ||
+                          typeof myDataAPI?.data?.punchout === "object"
+                        ? dayjs(myDataAPI?.data?.punchout || "Load").format(
                             "MMM D, YYYY h:mm a"
                           )
-                        : "Not Punched In Today"
+                        : "Not Punched Out Today"
                     }
                   />
                 </Card>
@@ -117,11 +116,11 @@ function ListingsScreen({ navigation }) {
                     subtitle={
                       myDataAPI.loading
                         ? "Loading..."
-                        : typeof myDataAPI.data.punchout === "undefined"
+                        : userData === null
                         ? "Loading..."
-                        : typeof myDataAPI.data.punchout === "string" ||
-                          typeof myDataAPI.data.punchout === "object"
-                        ? dayjs(myDataAPI.data.punchout).format(
+                        : typeof myDataAPI?.data?.punchout === "string" ||
+                          typeof myDataAPI?.data?.punchout === "object"
+                        ? dayjs(myDataAPI?.data?.punchout || "Load").format(
                             "MMM D, YYYY h:mm a"
                           )
                         : "Not Punched Out Today"
@@ -135,11 +134,14 @@ function ListingsScreen({ navigation }) {
           <React.Fragment key="Projects">
             <Card style={styles.projectContainer}>
               <Card.Title title="Projects Involved" />
-              {myProjectsAPI.loading ? (
+              {myProjectsAPI?.loading ? (
                 <Text style={styles.projectName}>{"Loading ..."}</Text>
-              ) : myProjectsAPI.data ? (
-                myProjectsAPI.data.map((project) => (
-                  <View style={styles.projectItem}>
+              ) : myProjectsAPI?.data ? (
+                myProjectsAPI?.data.map((project, idx) => (
+                  <View
+                    style={styles.projectItem}
+                    key={`${project.name}_${idx} `}
+                  >
                     <MaterialCommunityIcons
                       name={`alpha-${project.name
                         .charAt(0)
@@ -165,9 +167,9 @@ function ListingsScreen({ navigation }) {
               <Card.Title title="Traits" />
               {myDataAPI.loading ? (
                 <Text style={styles.projectName}>{"Loading..."}</Text>
-              ) : myDataAPI.data.ratings ? (
-                myDataAPI.data.ratings?.map((rating) => (
-                  <>
+              ) : myDataAPI?.data?.ratings ? (
+                myDataAPI?.data?.ratings?.map((rating, idx) => (
+                  <React.Fragment key={`${rating.trait}_${idx}`}>
                     <View style={styles.projectItem}>
                       <MaterialCommunityIcons
                         name="professional-hexagon"
@@ -183,7 +185,7 @@ function ListingsScreen({ navigation }) {
                       />
                     </View>
                     <Text style={styles.traitDesc}>{rating.desc}</Text>
-                  </>
+                  </React.Fragment>
                 ))
               ) : null}
             </Card>
@@ -194,8 +196,8 @@ function ListingsScreen({ navigation }) {
               <Card.Title title="Tasks Progress" style={styles.graphHead} />
               {myProjectsAPI.loading ? (
                 <Text style={styles.projectName}>{"Loading..."}</Text>
-              ) : myProjectsAPI.data ? (
-                myProjectsAPI.data.forEach((project) => {
+              ) : myProjectsAPI?.data ? (
+                myProjectsAPI?.data.forEach((project) => {
                   project.progress.forEach((item) => {
                     tasks.push(item.taskname);
                     tasksPer.push(item.percentage);
