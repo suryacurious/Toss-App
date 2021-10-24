@@ -42,8 +42,8 @@ function ListingsScreen({ navigation }) {
 
   const loadOnInit = async () => {
     try {
-      await myDataAPI.request();
       await myProjectsAPI.request();
+      await myDataAPI.request();
     } catch (e) {
       console.log(e);
     }
@@ -99,13 +99,15 @@ function ListingsScreen({ navigation }) {
                       myDataAPI.loading
                         ? "Loading..."
                         : userData === null
-                        ? "Loading..."
+                        ? myDataAPI.request
                         : typeof myDataAPI?.data?.punchin === "string" ||
                           typeof myDataAPI?.data?.punchin === "object"
-                        ? dayjs(myDataAPI?.data?.punchin || "Load").format(
-                            "MMM D, YYYY h:mm a"
-                          )
-                        : "Not Punched In Today"
+                        ? dayjs(myDataAPI?.data?.punchin || "Load").isValid()
+                          ? dayjs(myDataAPI?.data?.punchin || "Load").format(
+                              "MMM D, YYYY h:mm a"
+                            )
+                          : "No record today"
+                        : "No record today"
                     }
                   />
                 </Card>
@@ -117,13 +119,15 @@ function ListingsScreen({ navigation }) {
                       myDataAPI.loading
                         ? "Loading..."
                         : userData === null
-                        ? "Loading..."
+                        ? myDataAPI.request
                         : typeof myDataAPI?.data?.punchout === "string" ||
                           typeof myDataAPI?.data?.punchout === "object"
-                        ? dayjs(myDataAPI?.data?.punchout || "Load").format(
-                            "MMM D, YYYY h:mm a"
-                          )
-                        : "Not Punched Out Today"
+                        ? dayjs(myDataAPI?.data?.punchout || "Load").isValid()
+                          ? dayjs(myDataAPI?.data?.punchout || "Load").format(
+                              "MMM D, YYYY h:mm a"
+                            )
+                          : "No record today"
+                        : "No record today"
                     }
                   />
                 </Card>

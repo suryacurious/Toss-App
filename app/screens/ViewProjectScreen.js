@@ -1,4 +1,5 @@
-import React, { useContext, useState, useEffect } from "react";
+import React, { useContext, useEffect } from "react";
+import useState from "react-usestateref";
 import { List } from "react-native-paper";
 import {
   StyleSheet,
@@ -7,6 +8,8 @@ import {
   Text,
   View,
   FlatList,
+  RefreshControl,
+  ScrollView,
   Picker,
 } from "react-native";
 import * as Yup from "yup";
@@ -28,18 +31,16 @@ import usersApi from "../api/users";
 import ActivityIndicator from "../components/ActivityIndicator";
 import useApi from "../hooks/useApi";
 import client from "../api/client";
+import apiUtil from "../utility/apiUtil";
 
 const validationSchema = Yup.object().shape({
   projectName: Yup.string().required().min(5).label("Project Name"),
 });
 
 function ViewProjectScreen(props) {
-  const [loginfailedMsg, setLoginFailedMsg] = useState("");
-  const [projProgress, setProjProgress] = useState(0);
-  const [refreshing, setRefreshing] = React.useState(false);
-  const [selectProject, setSelectedProject] = useState({});
-  const [allProjects, setAllProjects] = useState([]);
-  const [dataChanged, setDataChanged] = useState(false);
+  var [refreshing, setRefreshing, refreshRef] = useState(false);
+  var [selectProject, setSelectedProject, selProjRef] = useState({});
+  var [allProjects, setAllProjects, allProjRef] = useState([]);
 
   const myDataAPI = useApi(usersApi.myData);
   const myProjectsAPI = useApi(usersApi.myProjects);
@@ -50,64 +51,33 @@ function ViewProjectScreen(props) {
       await myDataAPI.request();
       await getAllProjectsData();
       setRefreshing(false);
-      setProjProgress(100);
     } catch (e) {
       console.log(e);
     }
   };
 
   const getAllProjectsData = async () => {
-    if (projProgress === 0) {
-      const result = await client.get("/project/myProjects");
-      setAllProjects(result.data);
-      if (allProjects.length > 0) {
-        console.log("calling handle select", 0);
-        handleSelect(allProjects[0]?.id);
+    const op = await myProjectsAPI.request();
+    if (op?.status === 200) {
+      setAllProjects(op.data);
+      if (allProjRef?.current?.length && !selectProject) {
+        handleSelect(allProjRef?.current[0]?.id);
       }
-    }
-    if (dataChanged) {
-      console.log("calling handle select datachanged", selectProject?.id);
-      handleSelect(selectProject?.id);
-      setDataChanged(false);
     }
     return true;
   };
 
   const handleSelect = async (pid) => {
-    setProjProgress(0);
-    console.log("selected Project", pid);
-    const res = allProjects.find((x) => x.id === pid);
-    console.log("found", res?.status, res?.name);
+    await getAllProjectsData();
+    const res = allProjRef.current.find((x) => x.id === pid);
+    // console.log("found", res?.status, res?.name);
     setSelectedProject(res);
-    setProjProgress(100);
   };
 
   const handleProjectStatusChange = async (status, projId) => {
-    setDataChanged(true);
-    const result = await client.post(
-      "/user/manager/setProjectStatus",
-      {},
-      {
-        headers: {
-          projId,
-          status,
-        },
-      }
-    );
-    if (result.status === 200) {
-      console.log("result staus", result.status, projProgress);
-      selectProject.status = status;
-      handleSelect(projId);
-      ToastAndroid.show(
-        result.data?.message || result.data?.nextActions,
-        ToastAndroid.LONG
-      );
-    } else {
-      ToastAndroid.show(
-        result.data?.message || result.data?.nextActions,
-        ToastAndroid.LONG
-      );
-    }
+    const result = await usersApi.setProjectStatus(projId, status);
+    apiUtil.responseAction(result);
+    handleSelect(projId);
   };
 
   useEffect(() => {
@@ -116,24 +86,33 @@ function ViewProjectScreen(props) {
   }, []);
 
   return (
-    <Screen style={styles.container}>
-      <ActivityIndicator visible={myDataAPI.loading} />
+    <ScrollView
+      key="root"
+      style={styles.container}
+      refreshControl={
+        <RefreshControl
+          refreshing={myDataAPI.loading || myDataAPI.loading}
+          onRefresh={getAllProjectsData}
+        />
+      }
+    >
+      {/* <ActivityIndicator visible={myDataAPI.loading || myDataAPI.loading} /> */}
       <View style={styles.projectContainer}>
         <View style={styles.projectItem}>
           <Text style={styles.projectName}>Select a project to view</Text>
           {refreshing ? (
             <Text> Loading ... </Text>
-          ) : allProjects?.length > 0 ? (
+          ) : allProjRef.current ? (
             <>
               <Picker
-                selectedValue={selectProject.id}
+                selectedValue={selectProject?.id}
                 style={styles.picker}
                 onValueChange={(itemValue, itemIndex) => {
                   console.log("I am clicked", itemIndex, itemValue);
                   handleSelect(itemValue);
                 }}
               >
-                {allProjects.map((project, idx) => {
+                {allProjRef.current.map((project, idx) => {
                   return (
                     <Picker.Item
                       label={project.name}
@@ -149,7 +128,7 @@ function ViewProjectScreen(props) {
           )}
         </View>
       </View>
-      {allProjects.length > 0 && selectProject?.name ? (
+      {selectProject?.name ? (
         <>
           <View style={styles.projectContainer} key={`${selectProject?.name}`}>
             <View style={styles.projectItem} key={`${selectProject?.name}_1`}>
@@ -200,7 +179,7 @@ function ViewProjectScreen(props) {
           </View>
         </>
       ) : null}
-    </Screen>
+    </ScrollView>
   );
 }
 

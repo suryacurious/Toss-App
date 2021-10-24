@@ -16,9 +16,6 @@ function AccordionList({
   OtherComponents,
   props,
 }) {
-  const [expanded, setExpanded] = React.useState(true);
-
-  const handlePress = () => setExpanded(!expanded);
 
   const preCheck = async (url) => {
     console.log("url", url);

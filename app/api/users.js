@@ -1,4 +1,5 @@
 import client from "./client";
+import useApi from "../hooks/useApi";
 
 const myData = () => client.get("/user/me");
 
@@ -10,6 +11,18 @@ const test = (email) => client.get("/auth/email2name", { email });
 // Projects
 const myProjects = () => client.get("/project/myProjects");
 
+const setProjectStatus = (projId, status) =>
+  client.post(
+    "/user/manager/setProjectStatus",
+    {},
+    {
+      headers: {
+        projId,
+        status,
+      },
+    }
+  );
+
 // Password reset
 const getProtectedPasswords = () => client.get("/support/getProtectedUsers");
 
@@ -20,4 +33,5 @@ export default {
   myProjects,
   getProtectedPasswords,
   test,
+  setProjectStatus
 };
