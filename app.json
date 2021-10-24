@@ -28,6 +28,9 @@
     "description": "Operations application for URIIC",
     "notification": {
       "iosDisplayInForeground": true
+    },
+    "packagerOpts": {
+      "nonPersistent": "--nonPersistent"
     }
   }
 }

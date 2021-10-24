@@ -22,7 +22,8 @@ const validationSchema = Yup.object().shape({
 function RegisterScreen({ navigation }) {
   const [registerfailed, setRegisterFailed] = useState(false);
   const [registerfailedMsg, setRegisterFailedMsg] = useState("");
-
+  const [pressed, setPressed] = useState(false);
+  setPressed(true);
   const handleSubmit = async ({ name, email, password }) => {
     console.log(email, password);
     const result = await authApi.register(name, email, password);
@@ -31,6 +32,7 @@ function RegisterScreen({ navigation }) {
 
     if (!result.ok) {
       setRegisterFailed(true);
+      setPressed(false);
     } else {
       navigation.navigate(routes.LOGIN);
     }
@@ -75,7 +77,7 @@ function RegisterScreen({ navigation }) {
           secureTextEntry
           textContentType="password"
         />
-        <SubmitButton title="Register" />
+        <SubmitButton title="Register" disabled={pressed} />
       </Form>
     </Screen>
   );

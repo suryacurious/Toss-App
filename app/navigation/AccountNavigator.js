@@ -5,12 +5,17 @@ import MessagesScreen from "../screens/MessagesScreen";
 import TeamsResetPasswordScreen from "../screens/TeamsResetPasswordScreen";
 import TeamsProtectPasswordScreen from "../screens/TeamsProtectPasswordScreen";
 import ScreenTitle from "../components/ScreenTitle";
+import CreateProjectScreen from "../screens/CreateProjectScreen";
+import ViewProjectScreen from "../screens/ViewProjectScreen";
 
 const Stack = createStackNavigator();
 
 const AccountNavigator = () => (
   <Stack.Navigator>
     <Stack.Screen name="Account" component={AccountScreen} />
+
+    {/* Microsoft Teams */}
+
     <Stack.Screen
       name="TeamsResetPassword"
       component={TeamsResetPasswordScreen}
@@ -26,6 +31,28 @@ const AccountNavigator = () => (
       options={{
         headerTitle: (props) => (
           <ScreenTitle icon={"safe"} title={"Account Protection"} />
+        ),
+      }}
+    />
+
+    {/* Projects */}
+
+    <Stack.Screen
+      name="CreateProject"
+      component={CreateProjectScreen}
+      options={{
+        headerTitle: (props) => (
+          <ScreenTitle icon={"flask-empty-plus"} title={"Create Project"} />
+        ),
+      }}
+    />
+
+    <Stack.Screen
+      name="ViewProject"
+      component={ViewProjectScreen}
+      options={{
+        headerTitle: (props) => (
+          <ScreenTitle icon={"flask"} title={"View Project"} />
         ),
       }}
     />

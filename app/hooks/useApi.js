@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import useAuth from "../auth/useAuth";
 import { StyleSheet, Image, ToastAndroid } from "react-native";
 import Popupbar from "../components/Popupbar";
+import { log } from "react-native-reanimated";
 
 export default useApi = (apiFunc) => {
   const [data, setData] = useState([]);
@@ -19,12 +20,12 @@ export default useApi = (apiFunc) => {
     setLoading(true);
     const response = await apiFunc(...args);
     setLoading(false);
+    // console.log(response);
 
     if (logOutSeries.includes(response.status)) {
       logOut();
     }
 
-    // console.log("Response", response);
     if (response.ok === false) {
       setMessage(response.data?.message);
       if (response.data?.nextActions) {

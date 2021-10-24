@@ -86,7 +86,7 @@ function ListingsScreen({ navigation }) {
         <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
       }
     >
-      <ActivityIndicator visible={myDataAPI.loading || myProjectsAPI.loading} />
+      {/* <ActivityIndicator visible={myDataAPI.loading || myProjectsAPI.loading} /> */}
       <View key="items">
         <React.Fragment key="main">
           <React.Fragment key="Punch">
@@ -151,9 +151,9 @@ function ListingsScreen({ navigation }) {
                     />
 
                     <Text style={styles.projectName}>{project.name}</Text>
-                    <Text
-                      style={styles.projectPer}
-                    >{`${project.total_progress[0].percentage} %`}</Text>
+                    <Text style={styles.projectPer}>{`${
+                      project?.total_progress[0]?.percentage || 0
+                    } %`}</Text>
                   </View>
                 ))
               ) : (

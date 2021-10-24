@@ -25,15 +25,18 @@ function LoginScreen(props) {
   const [loginfailed, setLoginFailed] = useState(false);
   const [loginfailedMsg, setLoginFailedMsg] = useState("");
   const [mfaUser, setMfaUser] = useState(false);
+  const [pressed, setPressed] = useState(false);
 
   const handleSubmit = async ({ email, password, code }) => {
     console.log(email, password, code);
+    setPressed(true);
     const result = await authApi.login(email, password, code);
     console.log(result);
     if (!result.ok) {
       if (result.status === 302) {
         setMfaUser(true);
       }
+      setPressed(false);
       setLoginFailed(true);
       setLoginFailedMsg(result.data?.message);
       if (result.data?.nextActions) {
@@ -50,7 +53,7 @@ function LoginScreen(props) {
 
   return (
     <Screen style={styles.container}>
-      <Image style={styles.logo} source={require("../assets/logo-red.png")} />
+      <Image style={styles.logo} source={require("../assets/icon.png")} />
 
       <Form
         initialValues={{ email: "", password: "", code: "" }}
@@ -88,7 +91,7 @@ function LoginScreen(props) {
           />
         ) : null}
 
-        <SubmitButton title="Login" />
+        <SubmitButton title="Login" disabled={pressed} />
       </Form>
     </Screen>
   );

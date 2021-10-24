@@ -61,16 +61,18 @@ const menuItems = [
         icon: {
           name: "flask-empty-plus",
         },
-        action: () => console.log("Pressed"),
-        navigate: false,
+        action: "CreateProject",
+        preCheck: "/project/",
+        navigate: true,
       },
       {
         name: "View Project",
         icon: {
           name: "flask",
         },
-        action: () => console.log("Pressed"),
-        navigate: false,
+        action: "ViewProject",
+        preCheck: "/project/",
+        navigate: true,
       },
       {
         name: "Add Progress",
