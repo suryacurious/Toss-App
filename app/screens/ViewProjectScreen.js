@@ -1,5 +1,4 @@
-import React, { useContext, useEffect } from "react";
-import useState from "react-usestateref";
+import React, { Component, useContext, useEffect, useState } from "react";
 import { List } from "react-native-paper";
 import {
   StyleSheet,
@@ -33,154 +32,175 @@ import useApi from "../hooks/useApi";
 import client from "../api/client";
 import apiUtil from "../utility/apiUtil";
 
-const validationSchema = Yup.object().shape({
-  projectName: Yup.string().required().min(5).label("Project Name"),
-});
+class ViewProjectScreen extends Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      refreshing: false,
+      selectProject: {},
+      allProjects: [],
+    };
+  }
 
-function ViewProjectScreen(props) {
-  var [refreshing, setRefreshing, refreshRef] = useState(false);
-  var [selectProject, setSelectedProject, selProjRef] = useState({});
-  var [allProjects, setAllProjects, allProjRef] = useState([]);
+  componentDidMount() {
+    console.log("componentDidMount", this.state);
+    this.loadOnInit();
+    this.getAllProjectsData();
+  }
 
-  const myDataAPI = useApi(usersApi.myData);
-  const myProjectsAPI = useApi(usersApi.myProjects);
-
-  const loadOnInit = async () => {
+  loadOnInit = async () => {
     try {
-      setRefreshing(true);
-      await myDataAPI.request();
-      await getAllProjectsData();
-      setRefreshing(false);
+      this.setState({ refreshing: true });
+      await usersApi.myData;
+      await this.getAllProjectsData();
+      this.setState({ refreshing: false });
     } catch (e) {
       console.log(e);
     }
   };
 
-  const getAllProjectsData = async () => {
-    const op = await myProjectsAPI.request();
+  async getAllProjectsData() {
+    const op = await usersApi.myProjects();
+    console.log("op data", op);
     if (op?.status === 200) {
-      setAllProjects(op.data);
-      if (allProjRef?.current?.length && !selectProject) {
-        handleSelect(allProjRef?.current[0]?.id);
+      this.setState({ allProjects: op.data });
+      if (this.state.allProjects.length && !this.state.selectProject) {
+        await this.handleSelect(this.state.allProjects[0]?.id);
       }
     }
     return true;
-  };
+  }
 
-  const handleSelect = async (pid) => {
-    await getAllProjectsData();
-    const res = allProjRef.current.find((x) => x.id === pid);
-    // console.log("found", res?.status, res?.name);
-    setSelectedProject(res);
-  };
+  async handleSelect(pid) {
+    await this.getAllProjectsData();
+    const res = this.state.allProjects.find((x) => x.id === pid);
+    this.setState({ selectProject: res });
+    return;
+  }
 
-  const handleProjectStatusChange = async (status, projId) => {
+  async handleProjectStatusChange(status, projId) {
     const result = await usersApi.setProjectStatus(projId, status);
     apiUtil.responseAction(result);
-    handleSelect(projId);
-  };
+    this.handleSelect(projId);
+  }
 
-  useEffect(() => {
-    loadOnInit();
-    getAllProjectsData();
-  }, []);
-
-  return (
-    <ScrollView
-      key="root"
-      style={styles.container}
-      refreshControl={
-        <RefreshControl
-          refreshing={myDataAPI.loading || myDataAPI.loading}
-          onRefresh={getAllProjectsData}
-        />
-      }
-    >
-      {/* <ActivityIndicator visible={myDataAPI.loading || myDataAPI.loading} /> */}
-      <View style={styles.projectContainer}>
-        <View style={styles.projectItem}>
-          <Text style={styles.projectName}>Select a project to view</Text>
-          {refreshing ? (
-            <Text> Loading ... </Text>
-          ) : allProjRef.current ? (
-            <>
-              <Picker
-                selectedValue={selectProject?.id}
-                style={styles.picker}
-                onValueChange={(itemValue, itemIndex) => {
-                  console.log("I am clicked", itemIndex, itemValue);
-                  handleSelect(itemValue);
-                }}
-              >
-                {allProjRef.current.map((project, idx) => {
-                  return (
-                    <Picker.Item
-                      label={project.name}
-                      value={project.id}
-                      key={`${project.name}_${idx}`}
-                    />
-                  );
-                })}
-              </Picker>
-            </>
-          ) : (
-            <Text> No Projects you have access for .. </Text>
-          )}
-        </View>
-      </View>
-      {selectProject?.name ? (
-        <>
-          <View style={styles.projectContainer} key={`${selectProject?.name}`}>
-            <View style={styles.projectItem} key={`${selectProject?.name}_1`}>
-              <MaterialCommunityIcons
-                name={`alpha-${selectProject?.name[0]
-                  ?.toString()
-                  .toLowerCase()}-circle`}
-                size={24}
-                color="black"
-              />
-
-              <Text style={styles.projectName}>{selectProject?.name}</Text>
-              <Text style={styles.projectPer}>{`${
-                selectProject?.total_progress[0]?.percentage || 0
-              } %`}</Text>
-            </View>
-
-            <View style={styles.projectItem} key={`${selectProject?.name}_2`}>
-              <Text style={styles.projectName}>Current status</Text>
+  render() {
+    console.log("state data", this.state);
+    return (
+      <ScrollView
+        key="root"
+        style={styles.container}
+        refreshControl={
+          <RefreshControl
+            refreshing={this.state.refreshing}
+            onRefresh={this.getAllProjectsData}
+          />
+        }
+      >
+        {/* <ActivityIndicator visible={myDataAPI.loading || myDataAPI.loading} /> */}
+        <View style={styles.projectContainer}>
+          <View style={styles.projectItem}>
+            <Text style={styles.projectName}>Select a project to view</Text>
+            {this.state.refreshing ? (
+              <Text> Loading ... </Text>
+            ) : this.state.allProjects ? (
               <>
                 <Picker
-                  selectedValue={selectProject?.status}
+                  selectedValue={this.state.selectProject?.id}
                   style={styles.picker}
                   onValueChange={(itemValue, itemIndex) => {
-                    console.log(
-                      "I am clicked",
-                      itemIndex || "missed",
-                      itemValue || "missed",
-                      selectProject?.id
-                    );
-                    handleProjectStatusChange(itemValue, selectProject?.id);
+                    console.log("I am clicked", itemIndex, itemValue);
+                    this.handleSelect(itemValue);
                   }}
                 >
-                  <Picker.Item
-                    label="In Progress"
-                    value="In Progress"
-                    key="In Progress"
-                  />
-                  <Picker.Item
-                    label="Completed"
-                    value="Completed"
-                    key="Completed"
-                  />
-                  <Picker.Item label="Stopped" value="Stopped" key="Stopped" />
+                  {this.state.allProjects?.map((project, idx) => {
+                    return (
+                      <Picker.Item
+                        label={project.name}
+                        value={project.id}
+                        key={`${project.name}_${idx}`}
+                      />
+                    );
+                  })}
                 </Picker>
               </>
-            </View>
+            ) : (
+              <Text> No Projects you have access for .. </Text>
+            )}
           </View>
-        </>
-      ) : null}
-    </ScrollView>
-  );
+        </View>
+        {this.state.selectProject?.name ? (
+          <>
+            <View
+              style={styles.projectContainer}
+              key={`${this.state.selectProject?.name}`}
+            >
+              <View
+                style={styles.projectItem}
+                key={`${this.state.selectProject?.name}_1`}
+              >
+                <MaterialCommunityIcons
+                  name={`alpha-${this.state.selectProject?.name[0]
+                    ?.toString()
+                    .toLowerCase()}-circle`}
+                  size={24}
+                  color="black"
+                />
+
+                <Text style={styles.projectName}>
+                  {this.state.selectProject?.name}
+                </Text>
+                <Text style={styles.projectPer}>{`${
+                  this.state.selectProject?.total_progress[0]?.percentage || 0
+                } %`}</Text>
+              </View>
+
+              <View
+                style={styles.projectItem}
+                key={`${this.state.selectProject?.name}_2`}
+              >
+                <Text style={styles.projectName}>Current status</Text>
+                <>
+                  <Picker
+                    selectedValue={this.state.selectProject?.status}
+                    style={styles.picker}
+                    onValueChange={(itemValue, itemIndex) => {
+                      console.log(
+                        "I am clicked",
+                        itemIndex || "missed",
+                        itemValue || "missed",
+                        this.state.selectProject?.id
+                      );
+                      this.handleProjectStatusChange(
+                        itemValue,
+                        this.state.selectProject?.id
+                      );
+                    }}
+                  >
+                    <Picker.Item
+                      label="In Progress"
+                      value="In Progress"
+                      key="In Progress"
+                    />
+                    <Picker.Item
+                      label="Completed"
+                      value="Completed"
+                      key="Completed"
+                    />
+                    <Picker.Item
+                      label="Stopped"
+                      value="Stopped"
+                      key="Stopped"
+                    />
+                  </Picker>
+                </>
+              </View>
+            </View>
+          </>
+        ) : null}
+      </ScrollView>
+    );
+  }
 }
 
 const styles = StyleSheet.create({
