@@ -12,7 +12,10 @@ function WelcomeScreen({ navigation }) {
       source={require("../assets/background.png")}
     >
       <View style={styles.logoContainer}>
-        <Image style={styles.logo} source={require("../assets/icon.png")} />
+        <Image
+          style={styles.logo}
+          source={require("../assets/logo-transperant.png")}
+        />
       </View>
       <View style={styles.buttonsContainer}>
         <Button
@@ -40,8 +43,8 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   logo: {
-    width: 100,
-    height: 100,
+    width: 250,
+    height: 200,
     marginTop: 20,
   },
   logoContainer: {

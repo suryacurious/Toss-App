@@ -1,5 +1,6 @@
 import React, { Component, useContext, useEffect, useState } from "react";
-import { List } from "react-native-paper";
+import { Button, List } from "react-native-paper";
+import dayjs from "dayjs";
 import {
   StyleSheet,
   Image,
@@ -10,10 +11,17 @@ import {
   RefreshControl,
   ScrollView,
   Picker,
+  TextInput,
+  TouchableNativeFeedback,
 } from "react-native";
 import * as Yup from "yup";
 import { ListItem, ListItemSeparator } from "../components/lists";
-import { MaterialCommunityIcons, EvilIcons } from "@expo/vector-icons";
+import {
+  MaterialCommunityIcons,
+  EvilIcons,
+  Feather,
+  Entypo,
+} from "@expo/vector-icons";
 
 import authApi from "../api/auth";
 import Screen from "../components/Screen";
@@ -39,6 +47,13 @@ class ViewProjectScreen extends Component {
       refreshing: false,
       selectProject: {},
       allProjects: [],
+      changeTeamLead: false,
+      newTeamLead: "",
+      changeProjectName: false,
+      newProjectName: "",
+      addTeamMember: false,
+      newTeamMember: "",
+      technologies: [{ id: Math.random(), name: "" }],
     };
   }
 
@@ -59,33 +74,147 @@ class ViewProjectScreen extends Component {
     }
   };
 
+  async handleSubmitTech() {
+    this.setState({ refreshing: true });
+    console.log("tech", this.state.technologies);
+
+    this.state.technologies?.forEach(async (tech) => {
+      const result = await usersApi.addProjectTech(
+        this.state.selectProject?.id,
+        true,
+        tech.name
+      );
+      apiUtil.responseAction(result);
+    });
+    this.getAllProjectsData();
+    this.setState({ refreshing: false });
+  }
+
+  handleChangeTechInput(id, name) {
+    const newInputFields = this.state.technologies?.map((tech) => {
+      if (tech.id === id) {
+        tech["name"] = name;
+      }
+      return tech;
+    });
+    this.setState({ technologies: newInputFields });
+    console.log(this.state.technologies);
+  }
+
+  handleAddTechFields() {
+    let op = this.state.technologies;
+    op.push({
+      id: Math.random(),
+      name: "newTag",
+    });
+    console.log("new op", op);
+    this.setState({
+      technologies: op,
+    });
+  }
+
+  async handleRemoveTechnology(id) {
+    this.setState({ refreshing: true });
+    const values = this.state.technologies?.filter(function (obj) {
+      return obj.id !== id;
+    });
+    const result = await usersApi.addProjectTech(
+      this.state.selectProject?.id,
+      false,
+      this.state.technologies.find((x) => x.id === id).name
+    );
+    apiUtil.responseAction(result);
+    await this.getAllProjectsData();
+    this.setState({ technologies: values, refreshing: false });
+  }
+
+  async handleTeamLeadChange() {
+    console.log("Value:: ", this.state.newTeamLead);
+    const op = await usersApi.changeProjectLead(
+      this.state.selectProject?.id,
+      this.state.newTeamLead
+    );
+    apiUtil.responseAction(op);
+    this.setState({ newTeamLead: "", changeTeamLead: false });
+    this.getAllProjectsData();
+  }
+
+  async handleAddMember() {
+    this.setState({ refreshing: true });
+    console.log("Value:: ", this.state.newTeamMember);
+    const op = await usersApi.addProjectMem(
+      this.state.selectProject?.id,
+      this.state.newTeamMember
+    );
+    apiUtil.responseAction(op);
+    this.setState({
+      newTeamMember: "",
+      addTeamMember: false,
+      refreshing: false,
+    });
+    await this.getAllProjectsData();
+  }
+
+  async handleProjectNameChange() {
+    this.setState({ refreshing: true });
+    console.log("Value:: ", this.state.newProjectName);
+    const op = await usersApi.changeProjectName(
+      this.state.selectProject?.id,
+      this.state.newProjectName
+    );
+    apiUtil.responseAction(op);
+    this.setState({ newProjectName: "", changeProjectName: false });
+    await getAllProjectsData();
+    this.setState({ refreshing: false });
+  }
+
+  async deleteMember(member) {
+    this.setState({ refreshing: true });
+    const op = await usersApi.deleteProjectMember(
+      this.state.selectProject?.id,
+      member
+    );
+    apiUtil.responseAction(op);
+    await this.getAllProjectsData();
+    this.setState({ refreshing: false });
+  }
+
   async getAllProjectsData() {
     const op = await usersApi.myProjects();
-    console.log("op data", op);
+    // console.log("op data", op);
     if (op?.status === 200) {
       this.setState({ allProjects: op.data });
       if (this.state.allProjects.length && !this.state.selectProject) {
         await this.handleSelect(this.state.allProjects[0]?.id);
+      }
+      if (this.state.selectProject) {
+        await this.handleSelect(this.state.selectProject?.id);
       }
     }
     return true;
   }
 
   async handleSelect(pid) {
-    await this.getAllProjectsData();
     const res = this.state.allProjects.find((x) => x.id === pid);
     this.setState({ selectProject: res });
+    let techs = [];
+    console.log("Technologies", this.state.selectProject?.technologies);
+    if (this.state.selectProject?.technologies?.length) {
+      this.state.selectProject?.technologies?.forEach((t, idx) => {
+        techs.push({ id: idx + 1, name: t });
+      });
+    }
+    this.setState({ technologies: techs, refreshing: false });
     return;
   }
 
   async handleProjectStatusChange(status, projId) {
     const result = await usersApi.setProjectStatus(projId, status);
     apiUtil.responseAction(result);
-    this.handleSelect(projId);
+    await this.getAllProjectsData();
   }
 
   render() {
-    console.log("state data", this.state);
     return (
       <ScrollView
         key="root"
@@ -93,11 +222,13 @@ class ViewProjectScreen extends Component {
         refreshControl={
           <RefreshControl
             refreshing={this.state.refreshing}
-            onRefresh={this.getAllProjectsData}
+            onRefresh={async () => {
+              await this.loadOnInit();
+            }}
           />
         }
       >
-        {/* <ActivityIndicator visible={myDataAPI.loading || myDataAPI.loading} /> */}
+        {/* <ActivityIndicator visible={this.state.refreshing} /> */}
         <View style={styles.projectContainer}>
           <View style={styles.projectItem}>
             <Text style={styles.projectName}>Select a project to view</Text>
@@ -129,36 +260,75 @@ class ViewProjectScreen extends Component {
             )}
           </View>
         </View>
-        {this.state.selectProject?.name ? (
+
+        {this.state.selectProject?.id ? (
           <>
             <View
               style={styles.projectContainer}
               key={`${this.state.selectProject?.name}`}
             >
-              <View
-                style={styles.projectItem}
-                key={`${this.state.selectProject?.name}_1`}
-              >
-                <MaterialCommunityIcons
-                  name={`alpha-${this.state.selectProject?.name[0]
-                    ?.toString()
-                    .toLowerCase()}-circle`}
-                  size={24}
-                  color="black"
-                />
+              <React.Fragment key={"Project Name"}>
+                {this.state.changeProjectName === false ? (
+                  <View style={styles.projectItem} key={`1`}>
+                    <MaterialCommunityIcons
+                      name={`alpha-${this.state.selectProject?.name[0]
+                        ?.toString()
+                        .toLowerCase()}-circle`}
+                      size={24}
+                      color="black"
+                    />
 
-                <Text style={styles.projectName}>
-                  {this.state.selectProject?.name}
-                </Text>
-                <Text style={styles.projectPer}>{`${
-                  this.state.selectProject?.total_progress[0]?.percentage || 0
-                } %`}</Text>
-              </View>
+                    <Text style={styles.projectName}>
+                      {this.state.selectProject?.name}
+                    </Text>
+                    <Feather
+                      name="edit-3"
+                      size={24}
+                      color="black"
+                      style={styles.projectPer}
+                      onPress={() => {
+                        this.setState({
+                          changeProjectName: !this.state.changeProjectName,
+                        });
+                      }}
+                    />
+                  </View>
+                ) : (
+                  <View style={styles.projectItem} key={`1`}>
+                    <TextInput
+                      ref="newProjectName"
+                      placeholder="Enter new project name"
+                      style={styles.projectName}
+                      keyboardType={"default"}
+                      autoFocus={true}
+                      onFocus={(text) =>
+                        this.setState({ newProjectName: text })
+                      }
+                      focusable={true}
+                    />
+                    <Feather
+                      name="check"
+                      size={24}
+                      color="black"
+                      style={styles.projectPer}
+                      onPress={() => this.handleProjectNameChange()}
+                    />
+                    <Entypo
+                      name="cross"
+                      size={24}
+                      color="black"
+                      style={styles.projectPer}
+                      onPress={() => {
+                        this.setState({
+                          changeProjectName: !this.state.changeProjectName,
+                        });
+                      }}
+                    />
+                  </View>
+                )}
+              </React.Fragment>
 
-              <View
-                style={styles.projectItem}
-                key={`${this.state.selectProject?.name}_2`}
-              >
+              <View style={styles.projectItem} key={`current status`}>
                 <Text style={styles.projectName}>Current status</Text>
                 <>
                   <Picker
@@ -195,6 +365,221 @@ class ViewProjectScreen extends Component {
                   </Picker>
                 </>
               </View>
+
+              <React.Fragment key={"Team Lead"}>
+                <Text style={styles.projectName}>Team Lead</Text>
+                {this.state.changeTeamLead === false ? (
+                  <View style={styles.projectItem} key={`3`}>
+                    <Text>{this.state.selectProject?.teamLead}</Text>
+                    <Feather
+                      name="edit-3"
+                      size={24}
+                      color="black"
+                      style={styles.projectPer}
+                      onPress={() => {
+                        this.setState({
+                          changeTeamLead: !this.state.changeTeamLead,
+                        });
+                      }}
+                    />
+                  </View>
+                ) : (
+                  <View style={styles.projectItem} key={`3`}>
+                    <TextInput
+                      ref="newTeamLead"
+                      placeholder="Enter new team lead email"
+                      style={styles.projectName}
+                      keyboardType={"email-address"}
+                      autoFocus={true}
+                      onChangeText={(text) =>
+                        this.setState({ newTeamLead: text })
+                      }
+                    />
+                    <Feather
+                      name="check"
+                      size={24}
+                      color="black"
+                      style={styles.projectPer}
+                      onPress={() => this.handleTeamLeadChange()}
+                    />
+                    <Entypo
+                      name="cross"
+                      size={24}
+                      color="black"
+                      style={styles.projectPer}
+                      onPress={() => {
+                        this.setState({
+                          changeTeamLead: !this.state.changeTeamLead,
+                          newTeamLead: "",
+                        });
+                      }}
+                    />
+                  </View>
+                )}
+              </React.Fragment>
+
+              <React.Fragment key={"Team Members"}>
+                <View style={styles.projectItem} key={`4`}>
+                  <Text style={styles.projectName}>Team Members</Text>
+                  <Feather
+                    name="plus"
+                    size={24}
+                    color="black"
+                    style={styles.projectPer}
+                    onPress={() => {
+                      this.setState({
+                        addTeamMember: !this.state.addTeamMember,
+                      });
+                    }}
+                  />
+                </View>
+
+                {this.state.addTeamMember === false ? (
+                  this.state.selectProject?.members?.length ? (
+                    this.state.selectProject?.members?.map((user) => {
+                      console.log(user);
+                      return (
+                        <>
+                          <View style={styles.projectItem} key={`4`}>
+                            <Text style={styles.projectName}>
+                              {user?.member}
+                            </Text>
+                            <MaterialCommunityIcons
+                              style={styles.projectPer}
+                              name={"delete"}
+                              size={24}
+                              color="black"
+                              onPress={() => {
+                                this.deleteMember(user?.member);
+                              }}
+                            />
+                          </View>
+                          {dayjs(user?.created).isValid && (
+                            <Text style={styles.traitDesc}>
+                              {dayjs(user?.created).format("MMM D, YYYY")}
+                            </Text>
+                          )}
+                        </>
+                      );
+                    })
+                  ) : (
+                    <Text style={styles.projectName}>
+                      No members in this project
+                    </Text>
+                  )
+                ) : (
+                  <View style={styles.projectItem} key={`5`}>
+                    <TextInput
+                      ref="newTeamMember"
+                      placeholder="New member email (case Sensitive)"
+                      style={styles.projectName}
+                      keyboardType={"email-address"}
+                      onChangeText={(text) =>
+                        this.setState({
+                          newTeamMember: text,
+                        })
+                      }
+                    />
+                    <Feather
+                      name="check"
+                      size={24}
+                      color="black"
+                      style={styles.projectPer}
+                      onPress={() => this.handleAddMember()}
+                    />
+
+                    <Entypo
+                      name="cross"
+                      size={24}
+                      color="black"
+                      style={styles.projectPer}
+                      onPress={() => {
+                        this.setState({
+                          addTeamMember: !this.state.addTeamMember,
+                          newTeamMember: "",
+                        });
+                      }}
+                    />
+                  </View>
+                )}
+              </React.Fragment>
+
+              <React.Fragment key={"Technologies"}>
+                {this.state.technologies?.length ? (
+                  <>
+                    <Text style={styles.projectName}>Technologies</Text>
+                    {this.state.technologies?.map((user, idx) => {
+                      return (
+                        <React.Fragment>
+                          <View
+                            style={styles.projectItem}
+                            key={`4_${user.name}_${user.id}`}
+                          >
+                            <TextInput
+                              ref="technology"
+                              key={`tech_${user.name}_${user.id}`}
+                              style={styles.projectName}
+                              defaultValue={user.name}
+                              onEndEditing={(tech) => {
+                                console.log(tech?.nativeEvent?.text);
+                                this.handleChangeTechInput(
+                                  user.id,
+                                  tech?.nativeEvent?.text
+                                );
+                              }}
+                            />
+                            {idx + 1 === this.state.technologies.length ? (
+                              <Feather
+                                key={`plus_${idx}`}
+                                name="plus"
+                                size={24}
+                                style={styles.projectPer}
+                                color="black"
+                                onPress={() => this.handleAddTechFields()}
+                              />
+                            ) : null}
+                            <Feather
+                              key={`minus_${idx}`}
+                              name="minus"
+                              size={24}
+                              style={styles.projectPer}
+                              color="black"
+                              onPress={() =>
+                                this.handleRemoveTechnology(user.id)
+                              }
+                            />
+                          </View>
+                          {idx + 1 === this.state.technologies.length ? (
+                            <TouchableNativeFeedback
+                              key={`Touch_${idx}`}
+                              onPress={() => this.handleSubmitTech()}
+                            >
+                              <Button style={styles.projectPer}>
+                                Update Technologies
+                              </Button>
+                            </TouchableNativeFeedback>
+                          ) : null}
+                        </React.Fragment>
+                      );
+                    })}
+                  </>
+                ) : (
+                  <>
+                    <View style={styles.projectItem} key={`4`}>
+                      <Text style={styles.projectName}>Technologies</Text>
+                      <Feather
+                        key={`plus`}
+                        name="plus"
+                        size={24}
+                        style={styles.projectPer}
+                        color="black"
+                        onPress={() => this.handleAddTechFields()}
+                      />
+                    </View>
+                    <Text style={styles.projectName}>No Technologies</Text>
+                  </>
+                )}
+              </React.Fragment>
             </View>
           </>
         ) : null}
@@ -221,9 +606,10 @@ const styles = StyleSheet.create({
     padding: 5,
   },
   projectName: {
-    flex: 1,
+    flex: 3,
     flexDirection: "row",
-    paddingLeft: 0,
+    paddingLeft: 5,
+    maxWidth: 500,
   },
   projectPer: {
     flex: 1,
@@ -231,8 +617,14 @@ const styles = StyleSheet.create({
     alignItems: "flex-end",
     alignContent: "flex-end",
     alignSelf: "flex-end",
-    marginRight: 10,
+    marginRight: 1,
     textAlign: "right",
+    color: colors.black,
+  },
+  traitDesc: {
+    color: colors.grey,
+    marginLeft: 30,
+    marginRight: 10,
   },
 });
 

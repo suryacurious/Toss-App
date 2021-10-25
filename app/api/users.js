@@ -24,6 +24,67 @@ const setProjectStatus = (projId, status) =>
     }
   );
 
+const changeProjectLead = (projid, teamlead) =>
+  client.put(
+    "/project/changeLeader",
+    {},
+    {
+      headers: {
+        projid,
+        teamlead,
+      },
+    }
+  );
+
+const changeProjectName = (projid, name) =>
+  client.put(
+    "/project/changeProjName",
+    {},
+    {
+      headers: {
+        projid,
+        name,
+      },
+    }
+  );
+
+const deleteProjectMember = (projid, delmemid) =>
+  client.delete(
+    "/project/deleteMember",
+    {},
+    {
+      headers: {
+        projid,
+        delmemid,
+      },
+    }
+  );
+
+const addProjectTech = (projid, add, tech) =>
+  client.post(
+    "/project/addTechnology",
+    {},
+    {
+      headers: {
+        projid,
+        add,
+        tech,
+      },
+    }
+  );
+
+const addProjectMem = (projid, newmemid) =>
+  client.post(
+    "/project/addMembers",
+    {},
+    {
+      headers: {
+        projid,
+        newmemid,
+      },
+    }
+  );
+
 // Password reset
 const getProtectedPasswords = () => client.get("/support/getProtectedUsers");
 
@@ -35,5 +96,10 @@ export default {
   getProtectedPasswords,
   test,
   setProjectStatus,
-  status
+  changeProjectLead,
+  changeProjectName,
+  deleteProjectMember,
+  addProjectTech,
+  addProjectMem,
+  status,
 };

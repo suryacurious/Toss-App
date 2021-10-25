@@ -7,9 +7,9 @@
     "orientation": "portrait",
     "icon": "./app/assets/icon.png",
     "splash": {
-      "image": "./app/assets/icon.png",
-      "resizeMode": "cover",
-      "backgroundColor": "#e63c4b"
+      "image": "./app/assets/logo-transperant.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#000000"
     },
     "updates": {
       "fallbackToCacheTimeout": 0
