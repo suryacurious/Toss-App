@@ -267,6 +267,7 @@ class ViewProjectScreen extends Component {
               style={styles.projectContainer}
               key={`${this.state.selectProject?.name}`}
             >
+              {/* TODO , Add delete project option */}
               <React.Fragment key={"Project Name"}>
                 {this.state.changeProjectName === false ? (
                   <View style={styles.projectItem} key={`1`}>
