@@ -7,6 +7,7 @@ const api = create({
 });
 
 const login = async (email, password, code) => {
+  console.log("calling login Mathod");
   const response = await api.post(
     "/auth/login",
     {},
@@ -18,6 +19,7 @@ const login = async (email, password, code) => {
       },
     }
   );
+  console.log("got respo", response);
   return response;
 };
 
@@ -52,9 +54,16 @@ const logOut = async (userId, Authorization) => {
   return response;
 };
 
+const status = async () => {
+  console.log("calling status Mathod");
+  const response = await api.get("/auth/status");
+  return response;
+};
+
 export default {
   login,
   register,
   logOut,
   baseURL,
+  status,
 };

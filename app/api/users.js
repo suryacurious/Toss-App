@@ -1,6 +1,7 @@
 import client from "./client";
 import useApi from "../hooks/useApi";
 
+const status = () => client.get("/status");
 const myData = () => client.get("/user/me");
 
 const punchIn = () => client.put("/user/punchin");
@@ -33,5 +34,6 @@ export default {
   myProjects,
   getProtectedPasswords,
   test,
-  setProjectStatus
+  setProjectStatus,
+  status
 };

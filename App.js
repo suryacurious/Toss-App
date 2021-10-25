@@ -13,6 +13,8 @@ import AuthContext from "./app/auth/context";
 import authStorage from "./app/auth/storage";
 import TeamsProtectPasswordScreen from "./app/screens/TeamsProtectPasswordScreen";
 
+import authApi from "./app/api/auth";
+
 LogBox.ignoreAllLogs();
 
 export default function App() {
@@ -30,6 +32,7 @@ export default function App() {
   };
 
   useEffect(() => {
+    authApi.status();
     restoreUser();
   }, []);
 

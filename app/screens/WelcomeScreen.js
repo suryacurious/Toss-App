@@ -7,9 +7,9 @@ import routes from "../navigation/routes";
 function WelcomeScreen({ navigation }) {
   return (
     <ImageBackground
-      blurRadius={10}
+      blurRadius={0}
       style={styles.background}
-      source={require("../assets/background.jpg")}
+      source={require("../assets/background.png")}
     >
       <View style={styles.logoContainer}>
         <Image style={styles.logo} source={require("../assets/icon.png")} />
@@ -42,6 +42,7 @@ const styles = StyleSheet.create({
   logo: {
     width: 100,
     height: 100,
+    marginTop: 20,
   },
   logoContainer: {
     position: "absolute",

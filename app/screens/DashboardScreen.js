@@ -32,7 +32,7 @@ class DashboardScreen extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      refreshing: false,
+      refreshing: true,
       tasksN: [],
       tasksPerc: [],
       userDetails: {},
@@ -41,6 +41,7 @@ class DashboardScreen extends Component {
   }
 
   componentDidMount() {
+    console.log("Mounted dahboard");
     this.loadOnInit();
   }
 
@@ -50,7 +51,6 @@ class DashboardScreen extends Component {
     } catch (e) {
       console.log(e);
     }
-    return;
   }
 
   async userData() {
@@ -94,6 +94,7 @@ class DashboardScreen extends Component {
   }
 
   render() {
+    this.loadOnInit;
     return (
       <ScrollView
         key="root"
@@ -183,8 +184,10 @@ class DashboardScreen extends Component {
                       } %`}</Text>
                     </View>
                   ))
+                ) : this.loadOnInit() ? (
+                  <Text>No Projects data ! </Text>
                 ) : (
-                  <Text>No Projects data !" </Text>
+                  <Text>No Projects data ! </Text>
                 )}
               </Card>
             </React.Fragment>
