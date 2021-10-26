@@ -1,14 +1,28 @@
-import { ToastAndroid } from "react-native";
+import { ToastAndroid, NativeModules, DevSettings } from "react-native";
+import useAuth from "../auth/useAuth";
+import authStorage from "../auth/storage";
+
 const logOutSeries = [401, 500];
 
 const responseAction = async (response, notify = true) => {
+  // const { logOut } = useAuth();
+
   console.log(
     "From Util",
     response.ok,
-    notify,
+    response?.status,
     response.data?.message,
     response.data?.nextActions
   );
+
+  if (
+    logOutSeries.includes(response?.status) ||
+    response?.status === undefined
+  ) {
+    authStorage.removeToken();
+    DevSettings.reload();
+    NativeModules.DevSettings.reload();
+  }
 
   if (notify) {
     if (response.ok === false) {

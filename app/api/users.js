@@ -1,19 +1,34 @@
 import client from "./client";
-import useApi from "../hooks/useApi";
+import apiUtil from "../utility/apiUtil";
 
-const status = () => client.get("/status");
+const status = async () => {
+  const x = await client.get("/status");
+  return await apiUtil.responseAction(x);
+};
 const myData = () => client.get("/user/me");
 
-const punchIn = () => client.put("/user/punchin");
-const punchOut = () => client.put("/user/punchout");
+const punchIn = async () => {
+  return await apiUtil.responseAction(await client.put("/user/punchin")); 
+};
 
-const test = (email) => client.get("/auth/email2name", { email });
+const punchOut = async () => {
+  const x = await client.put("/user/punchout");
+  return await apiUtil.responseAction(x);
+};
+
+const e2n = async (email) => {
+  const x = client.get("/auth/email2name", { email });
+  return await apiUtil.responseAction(x);
+};
 
 // Projects
-const myProjects = () => client.get("/project/myProjects");
+const myProjects = async () => {
+  const x = await client.get("/project/myProjects");
+  return await apiUtil.responseAction(x);
+};
 
-const setProjectStatus = (projId, status) =>
-  client.post(
+const setProjectStatus = async (projId, status) => {
+  const x = await client.post(
     "/user/manager/setProjectStatus",
     {},
     {
@@ -23,9 +38,11 @@ const setProjectStatus = (projId, status) =>
       },
     }
   );
+  return await apiUtil.responseAction(x);
+};
 
-const changeProjectLead = (projid, teamlead) =>
-  client.put(
+const changeProjectLead = async (projid, teamlead) => {
+  const x = await client.put(
     "/project/changeLeader",
     {},
     {
@@ -35,9 +52,11 @@ const changeProjectLead = (projid, teamlead) =>
       },
     }
   );
+  return await apiUtil.responseAction(x);
+};
 
-const changeProjectName = (projid, name) =>
-  client.put(
+const changeProjectName = async (projid, name) => {
+  const x = await client.put(
     "/project/changeProjName",
     {},
     {
@@ -47,9 +66,11 @@ const changeProjectName = (projid, name) =>
       },
     }
   );
+  return apiUtil.responseAction(x);
+};
 
-const deleteProjectMember = (projid, delmemid) =>
-  client.delete(
+const deleteProjectMember = async (projid, delmemid) => {
+  const x = await client.delete(
     "/project/deleteMember",
     {},
     {
@@ -59,9 +80,11 @@ const deleteProjectMember = (projid, delmemid) =>
       },
     }
   );
+  return apiUtil.responseAction(x);
+};
 
-const addProjectTech = (projid, add, tech) =>
-  client.post(
+const addProjectTech = async (projid, add, tech) => {
+  const x = await client.post(
     "/project/addTechnology",
     {},
     {
@@ -72,9 +95,11 @@ const addProjectTech = (projid, add, tech) =>
       },
     }
   );
+  return apiUtil.responseAction(x);
+};
 
-const addProjectMem = (projid, newmemid) =>
-  client.post(
+const addProjectMem = async (projid, newmemid) => {
+  const x = await client.post(
     "/project/addMembers",
     {},
     {
@@ -84,6 +109,8 @@ const addProjectMem = (projid, newmemid) =>
       },
     }
   );
+  return apiUtil.responseAction(x);
+};
 
 // Password reset
 const getProtectedPasswords = () => client.get("/support/getProtectedUsers");
@@ -94,7 +121,7 @@ export default {
   punchOut,
   myProjects,
   getProtectedPasswords,
-  test,
+  e2n,
   setProjectStatus,
   changeProjectLead,
   changeProjectName,

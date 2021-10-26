@@ -1,13 +1,12 @@
-import React from "react";
-import useState from "react-usestateref";
+import React, { useState } from "react";
 import useAuth from "../auth/useAuth";
 import apiUtil from "../utility/apiUtil";
 
 export default useApi = (apiFunc) => {
-  const [data, setData, dataRef] = useState([]);
+  const [data, setData] = useState([]);
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [message, setMessage, msgRef] = useState("");
+  const [message, setMessage] = useState("");
   const [nextActions, setNextActions] = useState("");
 
   const logOutSeries = [401, 500];

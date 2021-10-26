@@ -158,13 +158,12 @@ class ViewProjectScreen extends Component {
   async handleProjectNameChange() {
     this.setState({ refreshing: true });
     console.log("Value:: ", this.state.newProjectName);
-    const op = await usersApi.changeProjectName(
+    await usersApi.changeProjectName(
       this.state.selectProject?.id,
       this.state.newProjectName
     );
-    apiUtil.responseAction(op);
     this.setState({ newProjectName: "", changeProjectName: false });
-    await getAllProjectsData();
+    await this.getAllProjectsData();
     this.setState({ refreshing: false });
   }
 
@@ -302,7 +301,7 @@ class ViewProjectScreen extends Component {
                       style={styles.projectName}
                       keyboardType={"default"}
                       autoFocus={true}
-                      onFocus={(text) =>
+                      onChangeText={(text) =>
                         this.setState({ newProjectName: text })
                       }
                       focusable={true}
