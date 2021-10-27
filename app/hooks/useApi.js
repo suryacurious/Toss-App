@@ -9,31 +9,26 @@ export default useApi = (apiFunc) => {
   const [message, setMessage] = useState("");
   const [nextActions, setNextActions] = useState("");
 
-  const logOutSeries = [401, 500];
-  const { logOut } = useAuth();
-
   const request = async (notify = true, ...args) => {
-    console.log("reached request");
-
     setLoading(true);
     const response = await apiFunc(...args);
     setLoading(false);
-    // console.log("Use API Respose", response);
-    if (logOutSeries.includes(response.status)) {
-      logOut();
-    }
-
     setMessage(response.data?.message);
     setNextActions(response.data?.nextActions);
     setData(response.data);
-    // console.log("Use API Respose", response.ok, notify, data, dataRef.current);
+    console.log(
+      "Use API Respose",
+      response.ok,
+      response.data?.message,
+      response.data?.nextActions
+    );
 
     if (response.ok === false) {
       setError(true);
     } else {
       setError(false);
     }
-    return await apiUtil.responseAction(response);
+    return response;
   };
 
   return { data, error, message, nextActions, loading, request };

@@ -13,6 +13,7 @@ import {
 import AuthContext from "../auth/context";
 import useAuth from "../auth/useAuth";
 import colors from "../config/colors";
+import Authstorage from "../auth/storage";
 
 const validationSchema = Yup.object().shape({
   email: Yup.string().required().email().label("Email"),
@@ -27,11 +28,12 @@ function LoginScreen(props) {
   const [mfaUser, setMfaUser] = useState(false);
   const [pressed, setPressed] = useState(false);
 
+  // Authstorage.removeToken();
+
   const handleSubmit = async ({ email, password, code }) => {
     console.log(email, password, code);
     setPressed(true);
     const result = await authApi.login(email, password, code);
-    console.log(result);
     if (!result.ok) {
       if (result.status === 302) {
         setMfaUser(true);
@@ -48,7 +50,7 @@ function LoginScreen(props) {
     const userId = result.data?.message;
     const authCode = result.data?.nextActions;
     console.log(userId, authCode);
-    logIn(userId, authCode);
+    await logIn(userId, authCode);
   };
 
   return (

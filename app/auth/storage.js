@@ -2,12 +2,13 @@ import * as SecureStore from "expo-secure-store";
 import jwtDecode from "jwt-decode";
 
 const userIdKey = "userId";
-const authCodeKey = "authCode"
+const authCodeKey = "authCode";
 
-const storeToken = async (userId , authToken) => {
+const storeToken = async (userId, authToken) => {
   try {
     await SecureStore.setItemAsync(userIdKey, userId);
     await SecureStore.setItemAsync(authCodeKey, authToken);
+    console.log("stored Tokens", await getToken(), await getUserId());
   } catch (error) {
     console.log("Error storing the auth token", error);
   }
@@ -33,6 +34,11 @@ const removeToken = async () => {
   try {
     await SecureStore.deleteItemAsync(userIdKey);
     await SecureStore.deleteItemAsync(authCodeKey);
+    console.log(
+      "After removing tokens left => ",
+      await getToken(),
+      await getUserId()
+    );
   } catch (error) {
     console.log("Error removing the auth token", error);
   }

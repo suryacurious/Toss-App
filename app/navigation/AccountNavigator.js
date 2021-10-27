@@ -8,6 +8,7 @@ import ScreenTitle from "../components/ScreenTitle";
 import CreateProjectScreen from "../screens/CreateProjectScreen";
 import ViewProjectScreen from "../screens/ViewProjectScreen";
 import AddProjectProgressScreen from "../screens/AddProjectProgressScreen";
+import TestimonialsScreen from "../screens/TestimonialsScreen";
 
 const Stack = createStackNavigator();
 
@@ -64,6 +65,18 @@ const AccountNavigator = () => (
       options={{
         headerTitle: (props) => (
           <ScreenTitle icon={"progress-clock"} title={"Add Progress"} />
+        ),
+      }}
+    />
+
+    {/* Testimonials */}
+
+    <Stack.Screen
+      name="Testimonials"
+      component={TestimonialsScreen}
+      options={{
+        headerTitle: (props) => (
+          <ScreenTitle icon={"ab-testing"} title={"Add a testimonial"} />
         ),
       }}
     />

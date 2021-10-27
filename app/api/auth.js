@@ -19,7 +19,6 @@ const login = async (email, password, code) => {
       },
     }
   );
-  console.log("got respo", response);
   return response;
 };
 

@@ -27,18 +27,7 @@ const validationSchema = Yup.object().shape({
 function CreateProjectScreen(props) {
   const [loginfailedMsg, setLoginFailedMsg] = useState("");
   const [progress, setProgress] = useState(100);
-  const [refreshing, setRefreshing] = React.useState(false);
-
-  const myDataAPI = useApi(usersApi.myData);
-
-  const loadOnInit = async () => {
-    try {
-      setRefreshing(true);
-      myDataAPI.request();
-    } catch (e) {
-      console.log(e);
-    }
-  };
+  const [refreshing, setRefreshing] = useState(false);
 
   const handleSubmit = async ({ projectName }) => {
     console.log(projectName);
@@ -49,13 +38,9 @@ function CreateProjectScreen(props) {
     loadOnInit();
   };
 
-  useEffect(() => {
-    loadOnInit();
-  }, []);
-
   return (
     <Screen style={styles.container}>
-      <ActivityIndicator visible={myDataAPI.loading} />
+      <ActivityIndicator visible={refreshing || progress === 0} />
 
       <Form
         initialValues={{ projectName: "" }}

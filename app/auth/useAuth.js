@@ -8,10 +8,10 @@ import authApi from "../api/auth";
 export default useAuth = () => {
   const { userId, setUserId, authCode, setAuthCode } = useContext(AuthContext);
 
-  const logIn = (id, code) => {
+  const logIn = async (id, code) => {
     setUserId(id);
     setAuthCode(code);
-    authStorage.storeToken(id, code);
+    await authStorage.storeToken(id, code);
   };
 
   const logOut = () => {

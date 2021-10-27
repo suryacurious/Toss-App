@@ -27,17 +27,6 @@ function TeamsResetPasswordScreen(props) {
   const [progress, setProgress] = useState(100);
   const [refreshing, setRefreshing] = React.useState(false);
 
-  const myDataAPI = useApi(usersApi.myData);
-
-  const loadOnInit = async () => {
-    try {
-      setRefreshing(true);
-      myDataAPI.request();
-    } catch (e) {
-      console.log(e);
-    }
-  };
-
   const handleSubmit = async ({ subjectEmail }) => {
     console.log(subjectEmail);
     setProgress(0);
@@ -53,7 +42,7 @@ function TeamsResetPasswordScreen(props) {
 
   return (
     <Screen style={styles.container}>
-      <ActivityIndicator visible={myDataAPI.loading || progress === 0} />
+      <ActivityIndicator visible={refreshing || progress === 0} />
       <MaterialCommunityIcons
         name={"microsoft-teams"}
         size={40}

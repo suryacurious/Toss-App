@@ -1,4 +1,6 @@
-import React, { useContext, useState, useEffect } from "react";
+import React, { useContext, useEffect } from "react";
+import useState from "react-usestateref";
+
 import {
   StyleSheet,
   ScrollView,
@@ -35,18 +37,17 @@ const validationSchema = Yup.object().shape({
 });
 
 function TeamsProtectPasswordScreen(props) {
-  const [loginfailedMsg, setLoginFailedMsg] = useState("");
-  const [progress, setProgress] = useState(100);
-  const [refreshing, setRefreshing] = React.useState(false);
-
-  const myDataAPI = useApi(usersApi.myData);
-  const protectedUsers = useApi(usersApi.getProtectedPasswords);
+  const [loginfailedMsg, setLoginFailedMsg, loginfailedMsgRef] = useState("");
+  const [progress, setProgress, progressRef] = useState(100);
+  const [refreshing, setRefreshing, refreshingRef] = useState(false);
+  const [protectedUsers, setProtectedUsers, protectedUsersRef] = useState([]);
+  const [reload, setreload, reloadRef] = useState([]);
 
   const loadOnInit = async () => {
     try {
       setRefreshing(true);
-      protectedUsers.request();
-      myDataAPI.request();
+      const res = await users.getProtectedPasswords();
+      setProtectedUsers(res?.data);
       setRefreshing(false);
     } catch (e) {
       console.log(e);
@@ -56,10 +57,8 @@ function TeamsProtectPasswordScreen(props) {
   const delProtection = async (subjectid) => {
     setLoginFailedMsg("");
     console.log("subjectid", subjectid);
-
     const result = await users.delPassword(subjectid);
-    console.log("repc", result);
-    protectedUsers.request();
+    setreload(!reloadRef.current);
     loadOnInit();
   };
 
@@ -72,19 +71,19 @@ function TeamsProtectPasswordScreen(props) {
     console.log("repc", result);
 
     setLoginFailedMsg(result.data?.message || result.data?.nextActions);
-
+    setreload(!reloadRef.current);
     setProgress(100);
     loadOnInit();
   };
 
   useEffect(() => {
     loadOnInit();
-  }, []);
+  }, [reload]);
 
   return (
     <ScrollView>
       <Screen style={styles.container}>
-        <ActivityIndicator visible={myDataAPI.loading || refreshing} />
+        <ActivityIndicator visible={refreshing || progress === 0} />
 
         <Form
           initialValues={{ subjectEmail: "", subjectName: "" }}
@@ -135,11 +134,11 @@ function TeamsProtectPasswordScreen(props) {
         <React.Fragment key="Protected Users">
           <Card style={styles.projectContainer}>
             <Card.Title title="Protected Users" />
-            {protectedUsers.loading ? (
+            {refreshingRef.current ? (
               <Text style={styles.projectName}>{"Loading ..."}</Text>
-            ) : protectedUsers.data ? (
-              protectedUsers.data.length > 0 ? (
-                protectedUsers.data.map((project) => (
+            ) : protectedUsersRef.current ? (
+              protectedUsersRef.current.length > 0 ? (
+                protectedUsersRef.current.map((project) => (
                   <>
                     <View style={styles.projectItem}>
                       <MaterialCommunityIcons
