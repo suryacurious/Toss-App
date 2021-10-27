@@ -1,119 +1,131 @@
-import client from "./client";
-import apiUtil from "../utility/apiUtil";
+import handler from "./client";
 
 const status = async () => {
-  const x = await client.get("/status");
-  return await apiUtil.responseAction(x);
+  return await handler({
+    method: "GET",
+    url: "/status",
+  });
 };
-const myData = () => client.get("/user/me");
+const myData = async () =>
+  await handler({
+    method: "GET",
+    url: "/user/me",
+  });
 
 const punchIn = async () => {
-  return await apiUtil.responseAction(await client.put("/user/punchin")); 
+  return await handler({
+    method: "PUT",
+    url: "/user/punchin",
+  });
 };
 
 const punchOut = async () => {
-  const x = await client.put("/user/punchout");
-  return await apiUtil.responseAction(x);
+  return await handler({
+    method: "PUT",
+    url: "/user/punchout",
+  });
 };
 
 const e2n = async (email) => {
-  const x = client.get("/auth/email2name", { email });
-  return await apiUtil.responseAction(x);
+  return await handler({
+    method: "GET",
+    url: "/auth/email2name",
+    params: {
+      email,
+    },
+  });
 };
 
 // Projects
 const myProjects = async () => {
-  const x = await client.get("/project/myProjects");
-  return await apiUtil.responseAction(x);
+  return await handler({
+    method: "GET",
+    url: "/project/myProjects",
+  });
 };
 
 const setProjectStatus = async (projId, status) => {
-  const x = await client.post(
-    "/user/manager/setProjectStatus",
-    {},
-    {
-      headers: {
-        projId,
-        status,
-      },
-    }
-  );
-  return await apiUtil.responseAction(x);
+  return await handler({
+    method: "POST",
+    url: "/user/manager/setProjectStatus",
+    headers: {
+      projId,
+      status,
+    },
+    data: {},
+  });
 };
 
 const changeProjectLead = async (projid, teamlead) => {
-  const x = await client.put(
-    "/project/changeLeader",
-    {},
-    {
-      headers: {
-        projid,
-        teamlead,
-      },
-    }
-  );
-  return await apiUtil.responseAction(x);
+  return await handler({
+    method: "PUT",
+    url: "/project/changeLeader",
+    headers: {
+      projid,
+      teamlead,
+    },
+    data: {},
+  });
 };
 
 const changeProjectName = async (projid, name) => {
-  const x = await client.put(
-    "/project/changeProjName",
-    {},
-    {
-      headers: {
-        projid,
-        name,
-      },
-    }
-  );
-  return apiUtil.responseAction(x);
+  return await handler({
+    method: "PUT",
+    url: "/project/changeProjName",
+    headers: {
+      projid,
+      name,
+    },
+    data: {},
+  });
 };
 
 const deleteProjectMember = async (projid, delmemid) => {
-  const x = await client.delete(
-    "/project/deleteMember",
-    {},
-    {
-      headers: {
-        projid,
-        delmemid,
-      },
-    }
-  );
-  return apiUtil.responseAction(x);
+  return await handler({
+    method: "DELETE",
+    url: "/project/deleteMember",
+    headers: {
+      projid,
+      delmemid,
+    },
+    data: {},
+  });
 };
 
 const addProjectTech = async (projid, add, tech) => {
-  const x = await client.post(
-    "/project/addTechnology",
-    {},
-    {
-      headers: {
-        projid,
-        add,
-        tech,
-      },
-    }
-  );
-  return apiUtil.responseAction(x);
+  return await handler({
+    method: "POST",
+    url: "/project/addTechnology",
+    headers: {
+      projid,
+      add,
+      tech,
+    },
+    data: {},
+  });
 };
 
 const addProjectMem = async (projid, newmemid) => {
-  const x = await client.post(
-    "/project/addMembers",
-    {},
-    {
-      headers: {
-        projid,
-        newmemid,
-      },
-    }
-  );
-  return apiUtil.responseAction(x);
+  return await handler({
+    method: "POST",
+    url: "/project/addMembers",
+    headers: {
+      projid,
+      newmemid,
+    },
+    data: {},
+  });
 };
 
 // Password reset
-const getProtectedPasswords = () => client.get("/support/getProtectedUsers");
+const getProtectedPasswords = async () => {
+  return await handler({
+    method: "GET",
+    url: "/support/getProtectedUsers",
+    headers: {},
+    data: {},
+  });
+};
 
 export default {
   myData,

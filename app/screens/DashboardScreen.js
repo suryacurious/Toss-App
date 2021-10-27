@@ -27,12 +27,13 @@ import client from "../api/client";
 
 function DashboardScreen({ navigation }) {
   const [refreshing, setRefreshing] = React.useState(true);
+  const [reload, setReload] = React.useState(false);
   const [userDetails, setUserDetails] = React.useState({});
   const [tasksN, settasksN] = React.useState([]);
   const [tasksPerc, settasksPerc] = React.useState([]);
   const [myProjects, setmyProjects] = React.useState([]);
 
-  console.log("Load On INit", refreshing, userDetails, myProjects);
+  // console.log("Load On INit", refreshing, userDetails, myProjects);
 
   const userData = async () => {
     const result = await usersApi.myData();
@@ -60,12 +61,14 @@ function DashboardScreen({ navigation }) {
     setRefreshing(true);
     await usersApi.punchIn();
     setRefreshing(false);
+    setReload(!reload);
   };
 
   const addPunchOut = async () => {
     setRefreshing(true);
     await usersApi.punchOut();
     setRefreshing(false);
+    setReload(!reload);
   };
 
   const onRefresh = React.useCallback(async () => {
@@ -80,7 +83,7 @@ function DashboardScreen({ navigation }) {
   useEffect(() => {
     getMyProjects();
     userData();
-  }, [refreshing]);
+  }, [reload]);
 
   return (
     <ScrollView
@@ -189,7 +192,7 @@ function DashboardScreen({ navigation }) {
                     <Text style={styles.traitDesc}>{rating.desc}</Text>
                   </React.Fragment>
                 ))
-              ) : null}
+              ) : <Text>No Traits data !" </Text>}
             </Card>
           </React.Fragment>
 
@@ -217,7 +220,7 @@ function DashboardScreen({ navigation }) {
                     svg={{ fontSize: 4, fill: "black" }}
                   />
                 </View>
-              ) : null}
+              ) : <Text>No tasks progress data !" </Text>}
             </Card>
           </React.Fragment>
         </React.Fragment>

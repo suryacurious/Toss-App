@@ -1,30 +1,60 @@
+import { ToastAndroid, NativeModules, DevSettings } from "react-native";
 import { create } from "apisauce";
+import axios from "axios";
 import cache from "../utility/cache";
 import authStorage from "../auth/storage";
 import authApi from "./auth";
 import logOut from "../auth/useAuth";
-import { StyleSheet, Image, ToastAndroid } from "react-native";
 import apiUtil from "../utility/apiUtil";
 
 const logOutSeries = [401, 500];
 
-const apiClient = create({
-  baseURL: authApi.baseURL,
-});
+const handler = async (axiosConfig, notify = true) => {
+  axios.defaults.baseURL = authApi.baseURL;
+  axios.defaults.headers.common["Authorization"] = await authStorage.getToken();
+  axios.defaults.headers.common["userId"] = await authStorage.getUserId();
 
-apiClient.addAsyncRequestTransform(async (request) => {
-  const authToken = await authStorage.getToken();
-  const userId = await authStorage.getUserId();
-  if (!authToken || !userId) return;
-  request.headers["Authorization"] = authToken;
-  request.headers["userId"] = userId;
-});
+  let response = {};
+  let error = {};
+  try {
+    response = await axios.request(axiosConfig);
+  } catch (err) {
+    error = err;
+    console.log(
+      "Error",
+      err?.response?.data,
+      err?.response?.status,
+      response?.status
+    );
+  }
+  if (
+    logOutSeries.includes(response?.status) ||
+    logOutSeries.includes(error?.status)
+  ) {
+    authStorage.removeToken();
+    DevSettings.reload();
+    NativeModules.DevSettings.reload();
+  }
 
-const get = apiClient.get;
-apiClient.get = async (url, params, axiosConfig) => {
-  const response = await get(url, params, axiosConfig);
-  cache.store(url, response.data);
-  return response;
+  if (notify) {
+    if (response?.data) {
+      if (response.data?.message) {
+        ToastAndroid.show(response.data?.message, ToastAndroid.LONG);
+      }
+    } else {
+      if (error?.response?.data?.message) {
+        ToastAndroid.show(error?.response?.data?.message, ToastAndroid.LONG);
+      }
+      if (error?.response?.data?.nextActions) {
+        ToastAndroid.show(
+          error?.response?.data?.nextActions,
+          ToastAndroid.SHORT
+        );
+      }
+    }
+  }
+  console.log("response");
+  return response || error?.response;
 };
 
-export default apiClient;
+export default handler;
