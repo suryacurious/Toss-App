@@ -127,6 +127,16 @@ const getProtectedPasswords = async () => {
   });
 };
 
+const setPassword = async (subjectEmail) => {
+  return await handler({
+    method: "PUT",
+    url: "/support/setPassword",
+    headers: {
+      subjectEmail,
+    },
+  });
+};
+
 export default {
   myData,
   punchIn,
@@ -141,4 +151,5 @@ export default {
   addProjectTech,
   addProjectMem,
   status,
+  setPassword
 };

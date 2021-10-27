@@ -17,7 +17,6 @@ import colors from "../config/colors";
 import usersApi from "../api/users";
 import ActivityIndicator from "../components/ActivityIndicator";
 import useApi from "../hooks/useApi";
-import client from "../api/client";
 
 const validationSchema = Yup.object().shape({
   subjectEmail: Yup.string().required().email().label("Email"),
@@ -42,16 +41,7 @@ function TeamsResetPasswordScreen(props) {
   const handleSubmit = async ({ subjectEmail }) => {
     console.log(subjectEmail);
     setProgress(0);
-
-    const result = await client.put(
-      "/support/setPassword",
-      {},
-      {
-        headers: {
-          subjectEmail,
-        },
-      }
-    );
+    const result = await usersApi.setPassword(subjectEmail);
     setLoginFailedMsg(result.data?.message || result.data?.nextActions);
     setProgress(100);
     loadOnInit();
@@ -63,7 +53,7 @@ function TeamsResetPasswordScreen(props) {
 
   return (
     <Screen style={styles.container}>
-      <ActivityIndicator visible={myDataAPI.loading} />
+      <ActivityIndicator visible={myDataAPI.loading || progress === 0} />
       <MaterialCommunityIcons
         name={"microsoft-teams"}
         size={40}

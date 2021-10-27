@@ -16,10 +16,12 @@ const handler = async (axiosConfig, notify = true) => {
 
   let response = {};
   let error = {};
+  let isError = false;
   try {
     response = await axios.request(axiosConfig);
   } catch (err) {
     error = err;
+    isError = true;
     console.log(
       "Error",
       err?.response?.data,
@@ -53,8 +55,11 @@ const handler = async (axiosConfig, notify = true) => {
       }
     }
   }
-  console.log("response");
-  return response || error?.response;
+  console.log("response", response?.status);
+  if (isError) {
+    return error.response;
+  }
+  return response;
 };
 
 export default handler;

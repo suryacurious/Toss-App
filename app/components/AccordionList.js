@@ -7,7 +7,7 @@ import colors from "../config/colors";
 import routes from "../navigation/routes";
 import defaultStyles from "../config/styles";
 import rootNavigation from "../navigation/rootNavigation";
-import client from "../api/client";
+import handler from "../api/client";
 
 function AccordionList({
   menuItems,
@@ -16,10 +16,12 @@ function AccordionList({
   OtherComponents,
   props,
 }) {
-
   const preCheck = async (url) => {
     console.log("url", url);
-    const result = await client.get(url);
+    const result = await handler({
+      method: "GET",
+      url,
+    });
     console.log("return", result.data?.type, typeof result.data?.type);
     return result.data?.type;
   };
