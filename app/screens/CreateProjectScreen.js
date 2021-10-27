@@ -18,6 +18,7 @@ import usersApi from "../api/users";
 import ActivityIndicator from "../components/ActivityIndicator";
 import useApi from "../hooks/useApi";
 import client from "../api/client";
+import users from "../api/users";
 
 const validationSchema = Yup.object().shape({
   projectName: Yup.string().required().min(5).label("Project Name"),
@@ -42,20 +43,7 @@ function CreateProjectScreen(props) {
   const handleSubmit = async ({ projectName }) => {
     console.log(projectName);
     setProgress(0);
-
-    const result = await client.post("/project/CreateProject", {
-      id: null,
-      name: projectName,
-      teamLead: null,
-      members: [],
-      technologies: [],
-      progress: [],
-      total_progress: [],
-      equipments: [],
-      totalCost: null,
-      status: null,
-      created: null,
-    });
+    const result = await users.createProject(projectName);
     setLoginFailedMsg(result.data?.message || result.data?.nextActions);
     setProgress(100);
     loadOnInit();

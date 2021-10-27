@@ -44,6 +44,27 @@ const myProjects = async () => {
   });
 };
 
+const createProject = async (projectName) => {
+  return await handler({
+    method: "POST",
+    url: "/project/CreateProject",
+    headers: {},
+    data: {
+      id: null,
+      name: projectName,
+      teamLead: null,
+      members: [],
+      technologies: [],
+      progress: [],
+      total_progress: [],
+      equipments: [],
+      totalCost: null,
+      status: null,
+      created: null,
+    },
+  });
+};
+
 const setProjectStatus = async (projId, status) => {
   return await handler({
     method: "POST",
@@ -137,6 +158,27 @@ const setPassword = async (subjectEmail) => {
   });
 };
 
+const delPassword = async (subjectid) => {
+  return await handler({
+    method: "DELETE",
+    url: "/support/delProtectPassword",
+    headers: {
+      subjectid,
+    },
+  });
+};
+
+const addPassword = async (subjectEmail, subjectName) => {
+  return await handler({
+    method: "POST",
+    url: "/support/protectPassword",
+    headers: {
+      subjectEmail,
+      subjectName,
+    },
+  });
+};
+
 export default {
   myData,
   punchIn,
@@ -151,5 +193,8 @@ export default {
   addProjectTech,
   addProjectMem,
   status,
-  setPassword
+  setPassword,
+  delPassword,
+  addPassword,
+  createProject
 };

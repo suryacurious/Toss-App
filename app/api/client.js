@@ -33,7 +33,7 @@ const handler = async (axiosConfig, notify = true) => {
     logOutSeries.includes(response?.status) ||
     logOutSeries.includes(error?.status)
   ) {
-    authStorage.removeToken();
+    await authStorage.removeToken();
     DevSettings.reload();
     NativeModules.DevSettings.reload();
   }

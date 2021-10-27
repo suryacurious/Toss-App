@@ -27,6 +27,7 @@ import colors from "../config/colors";
 import usersApi from "../api/users";
 import client from "../api/client";
 import ActivityIndicator from "../components/ActivityIndicator";
+import users from "../api/users";
 
 const validationSchema = Yup.object().shape({
   subjectEmail: Yup.string().required().email().label("Email"),
@@ -46,16 +47,7 @@ function TeamsProtectPasswordScreen(props) {
       setRefreshing(true);
       protectedUsers.request();
       myDataAPI.request();
-    } catch (e) {
-      console.log(e);
-    }
-  };
-
-  const email2name = async (email) => {
-    try {
-      const res = await client.get("/auth/email2name", { email });
-      console.log("email2Name", res, res.data?.type, typeof res.data?.type);
-      return res.data?.type.toString();
+      setRefreshing(false);
     } catch (e) {
       console.log(e);
     }
@@ -65,21 +57,8 @@ function TeamsProtectPasswordScreen(props) {
     setLoginFailedMsg("");
     console.log("subjectid", subjectid);
 
-    const result = await client.delete(
-      "/support/delProtectPassword",
-      {},
-      {
-        headers: {
-          subjectid,
-        },
-      }
-    );
+    const result = await users.delPassword(subjectid);
     console.log("repc", result);
-    if ([401, 403].includes(result.status)) {
-      ToastAndroid.show(result.data?.nextActions, ToastAndroid.LONG);
-    } else {
-      ToastAndroid.show(result.data?.message, ToastAndroid.LONG);
-    }
     protectedUsers.request();
     loadOnInit();
   };
@@ -89,22 +68,11 @@ function TeamsProtectPasswordScreen(props) {
     console.log(subjectEmail, subjectName);
     setProgress(0);
 
-    const result = await client.post(
-      "/support/protectPassword",
-      {},
-      {
-        headers: {
-          subjectEmail,
-          subjectName,
-        },
-      }
-    );
+    const result = await users.addPassword(subjectEmail, subjectName);
     console.log("repc", result);
-    if ([401, 403].includes(result.status)) {
-      setLoginFailedMsg(result.data?.nextActions);
-    } else {
-      setLoginFailedMsg(result.data?.message);
-    }
+
+    setLoginFailedMsg(result.data?.message || result.data?.nextActions);
+
     setProgress(100);
     loadOnInit();
   };
@@ -116,7 +84,7 @@ function TeamsProtectPasswordScreen(props) {
   return (
     <ScrollView>
       <Screen style={styles.container}>
-        <ActivityIndicator visible={myDataAPI.loading} />
+        <ActivityIndicator visible={myDataAPI.loading || refreshing} />
 
         <Form
           initialValues={{ subjectEmail: "", subjectName: "" }}
