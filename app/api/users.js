@@ -126,6 +126,28 @@ const addProjectTech = async (projid, add, tech) => {
   });
 };
 
+const addTask = async (projid, taskname, percentage) => {
+  return await handler({
+    method: "POST",
+    url: "project/addProgress",
+    headers: {
+      projid,
+    },
+    data: { taskname, tasker: null, date: null, percentage },
+  });
+};
+
+const addTotalPerc = async (projid, percentage) => {
+  return await handler({
+    method: "POST",
+    url: "project/totalProgress",
+    headers: {
+      projid,
+    },
+    data: { percentage },
+  });
+};
+
 const addProjectMem = async (projid, newmemid) => {
   return await handler({
     method: "POST",
@@ -196,5 +218,7 @@ export default {
   setPassword,
   delPassword,
   addPassword,
-  createProject
+  createProject,
+  addTask,
+  addTotalPerc,
 };

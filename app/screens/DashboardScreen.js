@@ -157,7 +157,7 @@ function DashboardScreen({ navigation }) {
                     />
                     <Text style={styles.projectName}>{project.name}</Text>
                     <Text style={styles.projectPer}>{`${
-                      project?.total_progress[0]?.percentage || 0
+                      project?.total_progress.slice(-1)[0]?.percentage || 0
                     } %`}</Text>
                   </View>
                 ))
@@ -192,7 +192,9 @@ function DashboardScreen({ navigation }) {
                     <Text style={styles.traitDesc}>{rating.desc}</Text>
                   </React.Fragment>
                 ))
-              ) : <Text>No Traits data !" </Text>}
+              ) : (
+                <Text>No Traits data !" </Text>
+              )}
             </Card>
           </React.Fragment>
 
@@ -220,7 +222,9 @@ function DashboardScreen({ navigation }) {
                     svg={{ fontSize: 4, fill: "black" }}
                   />
                 </View>
-              ) : <Text>No tasks progress data !" </Text>}
+              ) : (
+                <Text>No tasks progress data !" </Text>
+              )}
             </Card>
           </React.Fragment>
         </React.Fragment>

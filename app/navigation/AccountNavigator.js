@@ -7,6 +7,7 @@ import TeamsProtectPasswordScreen from "../screens/TeamsProtectPasswordScreen";
 import ScreenTitle from "../components/ScreenTitle";
 import CreateProjectScreen from "../screens/CreateProjectScreen";
 import ViewProjectScreen from "../screens/ViewProjectScreen";
+import AddProjectProgressScreen from "../screens/AddProjectProgressScreen";
 
 const Stack = createStackNavigator();
 
@@ -53,6 +54,16 @@ const AccountNavigator = () => (
       options={{
         headerTitle: (props) => (
           <ScreenTitle icon={"flask"} title={"View Project"} />
+        ),
+      }}
+    />
+
+    <Stack.Screen
+      name="AddProgress"
+      component={AddProjectProgressScreen}
+      options={{
+        headerTitle: (props) => (
+          <ScreenTitle icon={"progress-clock"} title={"Add Progress"} />
         ),
       }}
     />

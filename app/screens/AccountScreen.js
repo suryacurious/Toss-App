@@ -79,8 +79,9 @@ const menuItems = [
         icon: {
           name: "progress-clock",
         },
-        action: () => console.log("Pressed"),
-        navigate: false,
+        action: "AddProgress",
+        preCheck: "/project/",
+        navigate: true,
       },
     ],
   },
