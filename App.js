@@ -14,6 +14,7 @@ import authStorage from "./app/auth/storage";
 import TeamsProtectPasswordScreen from "./app/screens/TeamsProtectPasswordScreen";
 
 import authApi from "./app/api/auth";
+import TestimonialsScreen from "./app/screens/TestimonialsScreen";
 
 LogBox.ignoreAllLogs();
 

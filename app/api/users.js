@@ -201,6 +201,32 @@ const addPassword = async (subjectEmail, subjectName) => {
   });
 };
 
+// Testimonials
+const getTestimonials = async () => {
+  return await handler({
+    method: "GET",
+    url: "/testimonial/getallTestimonials",
+  });
+};
+
+const addTestimonial = async (desc, rater) => {
+  return await handler({
+    method: "POST",
+    url: "/testimonial/addTestimonial",
+    data: { desc, rater },
+  });
+};
+
+const deleteTestimonial = async (delid) => {
+  return await handler({
+    method: "DELETE",
+    url: "/testimonial/deleteTestimonial",
+    headers: {
+      delid,
+    },
+  });
+};
+
 export default {
   myData,
   punchIn,
@@ -221,4 +247,7 @@ export default {
   createProject,
   addTask,
   addTotalPerc,
+  getTestimonials,
+  addTestimonial,
+  deleteTestimonial,
 };

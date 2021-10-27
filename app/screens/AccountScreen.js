@@ -1,4 +1,5 @@
 import React, { useContext, useEffect } from "react";
+import useState from "react-usestateref";
 import { StyleSheet, View, FlatList, ScrollView } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { List } from "react-native-paper";
@@ -11,7 +12,7 @@ import Screen from "../components/Screen";
 import { Card } from "react-native-paper";
 import AuthContext from "../auth/context";
 import storage from "../auth/storage";
-import userApi from "../api/users";
+import users from "../api/users";
 import useApi from "../hooks/useApi";
 import useAuth from "../auth/useAuth";
 import ActivityIndicator from "../components/ActivityIndicator";
@@ -93,8 +94,8 @@ const menuItems = [
       backgroundColor: colors.secondary,
     },
     contents: [],
-    action: () => console.log("Pressed"),
-    navigate: false,
+    action: "Testimonials",
+    navigate: true,
   },
   {
     title: "Orger's Zone",
@@ -219,29 +220,45 @@ const menuItems = [
 ];
 
 function AccountScreen({ navigation }) {
+  const [refreshing, setRefreshing, refreshingRef] = useState(false);
+  const [userDetails, setUserDetails, userDetailsRef] = useState({});
   const { logOut } = useAuth();
 
-  const getMyData = useApi(userApi.myData);
+  const loadOnInit = async () => {
+    try {
+      setRefreshing(true);
+      const res = await users.myData();
+      setUserDetails(res?.data);
+      setRefreshing(false);
+    } catch (e) {
+      console.log(e);
+    }
+  };
 
   useEffect(() => {
-    getMyData.request();
+    loadOnInit();
   }, []);
 
   return (
     <Screen style={[styles.screen]}>
-      {getMyData.error ? <OfflineNotice message={"An Error Occoured"} /> : null}
-      {/* <ActivityIndicator visible={getMyData.loading} /> */}
+      {/* <ActivityIndicator visible={refreshingRef.current} /> */}
       <Card style={styles.user}>
         <ListItem
-          title={getMyData.loading ? "Loading.." : getMyData.data?.name}
-          subTitle={getMyData.loading ? "Loading.." : getMyData.data?.email}
+          title={
+            refreshingRef.current ? "Loading.." : userDetailsRef.current?.name
+          }
+          subTitle={
+            refreshingRef.current ? "Loading.." : userDetailsRef.current?.email
+          }
           smallTitle={
-            getMyData.loading ? "Loading.." : `${getMyData.data?.role}@URIIC`
+            refreshingRef.current
+              ? "Loading.."
+              : `${userDetailsRef.current?.role}@URIIC`
           }
           image={
-            getMyData.loading
+            refreshingRef.current
               ? "Loading.."
-              : { uri: getMyData.data?.profilePic }
+              : { uri: userDetailsRef.current?.profilePic }
           }
         />
       </Card>
