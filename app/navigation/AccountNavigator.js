@@ -9,6 +9,7 @@ import CreateProjectScreen from "../screens/CreateProjectScreen";
 import ViewProjectScreen from "../screens/ViewProjectScreen";
 import AddProjectProgressScreen from "../screens/AddProjectProgressScreen";
 import TestimonialsScreen from "../screens/TestimonialsScreen";
+import DownloadAttendenceScreen from "../screens/DownloadAttendenceScreen";
 
 const Stack = createStackNavigator();
 
@@ -77,6 +78,17 @@ const AccountNavigator = () => (
       options={{
         headerTitle: (props) => (
           <ScreenTitle icon={"ab-testing"} title={"Add a testimonial"} />
+        ),
+      }}
+    />
+
+    {/* Org Zone */}
+    <Stack.Screen
+      name="DownloadAttendance"
+      component={DownloadAttendenceScreen}
+      options={{
+        headerTitle: (props) => (
+          <ScreenTitle icon={"cloud-download"} title={"Download Attendance"} />
         ),
       }}
     />

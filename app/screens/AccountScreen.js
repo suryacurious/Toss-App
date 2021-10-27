@@ -109,8 +109,8 @@ const menuItems = [
         icon: {
           name: "cloud-download",
         },
-        action: () => console.log("Pressed"),
-        navigate: false,
+        action: "DownloadAttendance",
+        navigate: true,
       },
       {
         title: "Purchases",

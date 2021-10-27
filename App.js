@@ -15,6 +15,7 @@ import TeamsProtectPasswordScreen from "./app/screens/TeamsProtectPasswordScreen
 
 import authApi from "./app/api/auth";
 import TestimonialsScreen from "./app/screens/TestimonialsScreen";
+import DownloadAttendenceScreen from "./app/screens/DownloadAttendenceScreen";
 
 LogBox.ignoreAllLogs();
 
