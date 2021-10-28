@@ -33,12 +33,7 @@ function TeamsResetPasswordScreen(props) {
     const result = await usersApi.setPassword(subjectEmail);
     setLoginFailedMsg(result.data?.message || result.data?.nextActions);
     setProgress(100);
-    loadOnInit();
   };
-
-  useEffect(() => {
-    loadOnInit();
-  }, []);
 
   return (
     <Screen style={styles.container}>

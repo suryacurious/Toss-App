@@ -8,6 +8,7 @@
     "eject": "expo eject"
   },
   "dependencies": {
+    "@bugsnag/expo": "^7.13.2",
     "@expo/vector-icons": "^12.0.0",
     "@material-ui/core": "^4.12.3",
     "@react-native-community/masked-view": "0.1.10",
@@ -45,11 +46,11 @@
     "react-native-svg": "^12.1.1",
     "react-native-svg-charts": "^5.4.0",
     "react-native-web": "~0.13.12",
+    "react-native-webview": "11.6.2",
     "react-navigation": "^4.0.6",
     "react-navigation-stack": "^1.9.0",
     "react-usestateref": "^1.0.8",
-    "yup": "^0.28.5",
-    "react-native-webview": "11.6.2"
+    "yup": "^0.28.5"
   },
   "devDependencies": {
     "@babel/core": "~7.9.0",

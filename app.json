@@ -20,6 +20,11 @@
         }
       ]
     ],
+    "extra": {
+      "bugsnag": {
+        "apiKey": "f1d39986aee9eb3f5c283092be5b8104"
+      }
+    },
     "updates": {
       "fallbackToCacheTimeout": 0
     },

@@ -12,8 +12,10 @@ import AuthNavigator from "./app/navigation/AuthNavigator";
 import AuthContext from "./app/auth/context";
 import authStorage from "./app/auth/storage";
 import authApi from "./app/api/auth";
+import logger from "./app/utility/logger";
 
 // LogBox.ignoreAllLogs();
+logger.start();
 
 export default function App() {
   const [userId, setUserId] = useState();

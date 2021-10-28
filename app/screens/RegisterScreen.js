@@ -23,7 +23,7 @@ function RegisterScreen({ navigation }) {
   const [registerfailed, setRegisterFailed] = useState(false);
   const [registerfailedMsg, setRegisterFailedMsg] = useState("");
   const [pressed, setPressed] = useState(false);
-  setPressed(true);
+
   const handleSubmit = async ({ name, email, password }) => {
     console.log(email, password);
     const result = await authApi.register(name, email, password);
@@ -38,7 +38,6 @@ function RegisterScreen({ navigation }) {
     }
     setRegisterFailedMsg(result.data?.message);
     ToastAndroid.show(result.data?.nextActions, ToastAndroid.LONG);
-    return;
   };
 
   return (
