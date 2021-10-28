@@ -13,7 +13,7 @@ import AuthContext from "./app/auth/context";
 import authStorage from "./app/auth/storage";
 import authApi from "./app/api/auth";
 
-LogBox.ignoreAllLogs();
+// LogBox.ignoreAllLogs();
 
 export default function App() {
   const [userId, setUserId] = useState();
