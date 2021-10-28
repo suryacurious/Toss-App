@@ -126,8 +126,9 @@ const menuItems = [
             icon: {
               name: "cart-arrow-down",
             },
-            action: () => console.log("Pressed"),
-            navigate: false,
+            action: "AddPurchase",
+            navigate: true,
+            preCheck: "/purchase/",
           },
           {
             name: "View Purchase",

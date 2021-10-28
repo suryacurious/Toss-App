@@ -11,6 +11,15 @@
       "resizeMode": "contain",
       "backgroundColor": "#000000"
     },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "The app require accesses your photos",
+          "cameraPermission" : "The app require accesses your photos"
+        }
+      ]
+    ],
     "updates": {
       "fallbackToCacheTimeout": 0
     },

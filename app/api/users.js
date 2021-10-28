@@ -227,6 +227,29 @@ const deleteTestimonial = async (delid) => {
   });
 };
 
+// Purchases
+const addPurchase = async (
+  purchase_name,
+  item_name,
+  bill_image,
+  item_image,
+  quantity,
+  item_price
+) => {
+  return await handler({
+    method: "POST",
+    url: "/purchase/savePurchase",
+    data: {
+      purchase_name,
+      item_name,
+      bill_image,
+      item_image,
+      quantity,
+      item_price,
+    },
+  });
+};
+
 export default {
   myData,
   punchIn,
@@ -250,4 +273,5 @@ export default {
   getTestimonials,
   addTestimonial,
   deleteTestimonial,
+  addPurchase,
 };

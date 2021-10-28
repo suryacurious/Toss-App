@@ -56,7 +56,8 @@ const handler = async (axiosConfig, notify = true) => {
       }
     }
   }
-  console.log("response", response?.status);
+  console.log("response", response?.status, "Error", isError, error?.response);
+
   if (isError) {
     return error.response;
   }
