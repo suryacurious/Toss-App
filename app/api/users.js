@@ -267,6 +267,15 @@ const deletePurchase = async (purchaseid) => {
   });
 };
 
+// Equipments
+
+const getEquipments = async () => {
+  return await handler({
+    method: "GET",
+    url: "/inventory/getInventoryItems",
+  });
+};
+
 export default {
   myData,
   punchIn,
@@ -292,5 +301,6 @@ export default {
   deleteTestimonial,
   addPurchase,
   getPurchases,
+  getEquipments,
   deletePurchase
 };
