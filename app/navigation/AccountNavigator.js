@@ -13,6 +13,7 @@ import DownloadAttendenceScreen from "../screens/DownloadAttendenceScreen";
 import AddPurchaseScreen from "../screens/AddPurchaseScreen";
 import ViewPurchaseScreen from "../screens/ViewPurchaseScreen";
 import ViewEquipmentsScreen from "../screens/ViewEquipmentsScreen";
+import EquipmentsUsageScreen from "../screens/EquipmentsUsageScreen";
 
 const Stack = createStackNavigator();
 
@@ -122,7 +123,17 @@ const AccountNavigator = () => (
       component={ViewEquipmentsScreen}
       options={{
         headerTitle: (props) => (
-          <ScreenTitle icon={"hammer-screwdriver"} title={"View Eqipments"} />
+          <ScreenTitle icon={"hammer-screwdriver"} title={"View equipments"} />
+        ),
+      }}
+    />
+
+    <Stack.Screen
+      name="EquipmentsUsage"
+      component={EquipmentsUsageScreen}
+      options={{
+        headerTitle: (props) => (
+          <ScreenTitle icon={"hammer-screwdriver"} title={"Equipments usage"} />
         ),
       }}
     />
