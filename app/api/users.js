@@ -290,10 +290,32 @@ const getReturnedEquipments = async () => {
   });
 };
 
+const addEquipment = async (id, item_name, quantity, projid) => {
+  console.log(id, item_name, quantity, typeof quantity, projid);
+  return await handler({
+    method: "POST",
+    url: "/project/addEquipments",
+    headers: { projid },
+    data: { id, item_name, quantity },
+  });
+};
+
+const delEquipment = async (id, item_name, quantity, projid, reason) => {
+  console.log(id, item_name, quantity, typeof quantity, projid, reason);
+  return await handler({
+    method: "DELETE",
+    url: "/project/removeEquipments",
+    headers: { projid, reason },
+    data: { id, item_name, quantity },
+  });
+};
+
 export default {
   myData,
   punchIn,
   punchOut,
+  addEquipment,
+  delEquipment,
   myProjects,
   getProtectedPasswords,
   e2n,
