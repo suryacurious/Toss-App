@@ -283,6 +283,13 @@ const getEquipmentsUsage = async () => {
   });
 };
 
+const getReturnedEquipments = async () => {
+  return await handler({
+    method: "GET",
+    url: "/inventory/getReturns",
+  });
+};
+
 export default {
   myData,
   punchIn,
@@ -310,5 +317,6 @@ export default {
   getPurchases,
   getEquipments,
   deletePurchase,
-  getEquipmentsUsage
+  getEquipmentsUsage,
+  getReturnedEquipments,
 };

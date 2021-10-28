@@ -181,8 +181,9 @@ const menuItems = [
             icon: {
               name: "hammer-screwdriver",
             },
-            action: () => console.log("Pressed"),
-            navigate: false,
+            action: "EquipmentsReturns",
+            preCheck:"/purchase/",
+            navigate: true,
           },
         ],
       },
