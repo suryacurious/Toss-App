@@ -16,7 +16,7 @@ import {
   AntDesign,
   FontAwesome,
 } from "@expo/vector-icons";
-
+import dayjs from "dayjs";
 import authApi from "../api/auth";
 import useApi from "../hooks/useApi";
 import Screen from "../components/Screen";
@@ -114,9 +114,11 @@ function ViewPurchaseScreen(props) {
                       style={styles.traitDesc}
                     >{`Recorded by ${project?.recorder}`}</Text>
 
-                    <Text
-                      style={styles.traitDesc}
-                    >{`Bought ${project?.quantity} ${project?.item_name} each of Rs ${project?.item_price}/-`}</Text>
+                    <Text style={styles.traitDesc}>{`On ${dayjs(
+                      project?.date
+                    ).format("MMM D, YYYY")} bought ${project?.quantity} ${
+                      project?.item_name
+                    } each of Rs ${project?.item_price}/-`}</Text>
 
                     <View style={styles.projectItem} key={`root_3_${idx}`}>
                       <TouchableOpacity
