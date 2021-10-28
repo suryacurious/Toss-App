@@ -250,6 +250,23 @@ const addPurchase = async (
   });
 };
 
+const getPurchases = async () => {
+  return await handler({
+    method: "GET",
+    url: "/purchase/getallPurchase",
+  });
+};
+
+const deletePurchase = async (purchaseid) => {
+  return await handler({
+    method: "DELETE",
+    url: "/purchase/deletePurchase",
+    headers: {
+      purchaseid,
+    },
+  });
+};
+
 export default {
   myData,
   punchIn,
@@ -274,4 +291,6 @@ export default {
   addTestimonial,
   deleteTestimonial,
   addPurchase,
+  getPurchases,
+  deletePurchase
 };

@@ -135,8 +135,9 @@ const menuItems = [
             icon: {
               name: "cart-outline",
             },
-            action: () => console.log("Pressed"),
-            navigate: false,
+            action: "ViewPurchase",
+            preCheck: "/purchase/",
+            navigate: true,
           },
         ],
       },

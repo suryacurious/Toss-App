@@ -7,7 +7,7 @@ const Stack = createStackNavigator();
 
 const FeedNavigator = () => (
   <Stack.Navigator mode="modal" screenOptions={{ headerShown: false }}>
-    <Stack.Screen name="Listings" component={DashboardScreen} />
+    <Stack.Screen name="Dashboard" component={DashboardScreen} />
     <Stack.Screen name="ListingDetails" component={ListingDetailsScreen} />
   </Stack.Navigator>
 );

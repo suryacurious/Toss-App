@@ -11,6 +11,7 @@ import AddProjectProgressScreen from "../screens/AddProjectProgressScreen";
 import TestimonialsScreen from "../screens/TestimonialsScreen";
 import DownloadAttendenceScreen from "../screens/DownloadAttendenceScreen";
 import AddPurchaseScreen from "../screens/AddPurchaseScreen";
+import ViewPurchaseScreen from "../screens/ViewPurchaseScreen";
 
 const Stack = createStackNavigator();
 
@@ -100,6 +101,16 @@ const AccountNavigator = () => (
       options={{
         headerTitle: (props) => (
           <ScreenTitle icon={"cart-arrow-down"} title={"Add Purchase"} />
+        ),
+      }}
+    />
+
+    <Stack.Screen
+      name="ViewPurchase"
+      component={ViewPurchaseScreen}
+      options={{
+        headerTitle: (props) => (
+          <ScreenTitle icon={"cart-outline"} title={"View Purchases"} />
         ),
       }}
     />

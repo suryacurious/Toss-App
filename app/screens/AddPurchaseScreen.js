@@ -107,7 +107,7 @@ function AddPurchaseScreen(props) {
       base64: true,
       exif: true,
       aspect: [3, 4],
-      quality: 0.01,
+      quality: 0.5,
     });
 
     console.log(result.uri.toString().split("ImagePicker/")[1]);
@@ -134,7 +134,7 @@ function AddPurchaseScreen(props) {
       allowsEditing: true,
       base64: true,
       aspect: [4, 3],
-      quality: 0.01,
+      quality: 0.5,
     });
 
     console.log(result.uri.toString().split("ImagePicker/")[1]);
