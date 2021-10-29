@@ -110,7 +110,7 @@ const menuItems = [
           name: "cloud-download",
         },
         action: "DownloadAttendance",
-        preCheck: "/inventory",
+        preCheck: "/inventory/",
         navigate: true,
       },
       {
@@ -221,8 +221,9 @@ const menuItems = [
         icon: {
           name: "microsoft-xbox-controller",
         },
-        action: () => console.log("Pressed"),
-        navigate: false,
+        action: "ControlPanel",
+        preCheck: "/inventory/",
+        navigate: true,
       },
       {
         name: "Bulk User Upload",

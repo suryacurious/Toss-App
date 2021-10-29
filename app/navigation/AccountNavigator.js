@@ -18,6 +18,7 @@ import ReturnedEquipmentsScreen from "../screens/ReturnedEquipmentsScreen";
 import ProjectEquipmentsScreen from "../screens/ProjectEquipmentsScreen";
 import ManageUsersScreen from "../screens/ManageUsersScreen";
 import FundsScreen from "../screens/FundsScreen";
+import ControlPanelScreen from "../screens/ControlPanelScreen";
 
 const Stack = createStackNavigator();
 
@@ -185,6 +186,19 @@ const AccountNavigator = () => (
       options={{
         headerTitle: (props) => (
           <ScreenTitle icon={"account-multiple"} title={"Manage Users"} />
+        ),
+      }}
+    />
+
+    <Stack.Screen
+      name="ControlPanel"
+      component={ControlPanelScreen}
+      options={{
+        headerTitle: (props) => (
+          <ScreenTitle
+            icon={"microsoft-xbox-controller"}
+            title={"Control Panel"}
+          />
         ),
       }}
     />

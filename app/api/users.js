@@ -369,9 +369,6 @@ const delFunds = async (recordid) => {
 };
 
 const setFunds = async (source, description, amount) => {
-  console.log("====================================");
-  console.log(source, description, amount);
-  console.log("====================================");
   return await handler({
     method: "POST",
     url: "/funds/setFundsRecord",
@@ -379,10 +376,108 @@ const setFunds = async (source, description, amount) => {
   });
 };
 
+// control panel
+const getParams = async () => {
+  return await handler({
+    method: "GET",
+    url: "/params/getParams",
+  });
+};
+
+const isOnline = async (status) => {
+  return await handler({
+    method: "PUT",
+    url: "/params/isOnline",
+    headers: {
+      status,
+    },
+  });
+};
+
+const allowAttendence = async (status) => {
+  return await handler({
+    method: "PUT",
+    url: "/params/allowAttendance",
+    headers: {
+      status,
+    },
+  });
+};
+
+const addApproval = async (status) => {
+  return await handler({
+    method: "PUT",
+    url: "/params/setRegApproval",
+    headers: {
+      status,
+    },
+  });
+};
+
+const allowRegistration = async (status) => {
+  return await handler({
+    method: "PUT",
+    url: "/params/allowReg",
+    headers: {
+      status,
+    },
+  });
+};
+
+const delExpAcc = async (status) => {
+  return await handler({
+    method: "PUT",
+    url: "/params/deleteExpiredAccountsFromDB",
+    headers: {
+      status,
+    },
+  });
+};
+
+const accExp = async (status) => {
+  return await handler({
+    method: "PUT",
+    url: "/params/accountExpires",
+    headers: {
+      status,
+    },
+  });
+};
+
+const supportLink = async (status) => {
+  return await handler({
+    method: "PUT",
+    url: "/params/supportLink",
+    headers: {
+      status,
+    },
+  });
+};
+
+const delRoles = async (add, roleName) => {
+  return await handler({
+    method: "PUT",
+    url: "/params/deleteAccountRoles",
+    headers: {
+      add,
+      role: roleName,
+    },
+  });
+};
+
 export default {
   myData,
   punchIn,
   getFunds,
+  getParams,
+  delRoles,
+  supportLink,
+  accExp,
+  addApproval,
+  allowRegistration,
+  allowAttendence,
+  delExpAcc,
+  isOnline,
   setFunds,
   delFunds,
   punchOut,
