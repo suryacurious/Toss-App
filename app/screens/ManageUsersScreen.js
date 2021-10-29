@@ -89,6 +89,7 @@ function ManageUsersScreen({ navigation }) {
         JSON.stringify({
           email: selectUserRef.current?.email,
           name: value,
+          active: selectUserRef.current?.active,
         })
       );
       setnewName("");
@@ -99,6 +100,7 @@ function ManageUsersScreen({ navigation }) {
         JSON.stringify({
           email: selectUserRef.current?.email,
           role: value,
+          active: selectUserRef.current?.active,
         })
       );
     }
@@ -107,6 +109,7 @@ function ManageUsersScreen({ navigation }) {
         JSON.stringify({
           email: selectUserRef.current?.email,
           branch: value,
+          active: selectUserRef.current?.active,
         })
       );
     }
@@ -122,7 +125,8 @@ function ManageUsersScreen({ navigation }) {
       await users.updateUser(
         JSON.stringify({
           email: selectUserRef.current?.email,
-          expiryDate: value,
+          expiryDate: dayjs(value).format("YYYY-MM-DD HH:mm"),
+          active: selectUserRef.current?.active,
         })
       );
     }
@@ -131,6 +135,7 @@ function ManageUsersScreen({ navigation }) {
         JSON.stringify({
           email: selectUserRef.current?.email,
           mfa: value,
+          active: selectUserRef.current?.active,
         })
       );
       if (x?.status === 200 && value) {
@@ -143,6 +148,7 @@ function ManageUsersScreen({ navigation }) {
         JSON.stringify({
           email: selectUserRef.current?.email,
           password: value,
+          active: selectUserRef.current?.active,
         })
       );
       setchangePassword(false);
