@@ -1,6 +1,6 @@
 import Constants from "expo-constants";
 import React, { useEffect } from "react";
-import { Linking, ScrollView, StyleSheet } from "react-native";
+import { Linking, ScrollView, StyleSheet, RefreshControl } from "react-native";
 import { Card, List } from "react-native-paper";
 import useState from "react-usestateref";
 import users from "../api/users";
@@ -275,7 +275,15 @@ function AccountScreen({ navigation }) {
           }}
         />
       </Card>
-      <ScrollView style={styles.container}>
+      <ScrollView
+        style={styles.container}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={() => loadOnInit()}
+          />
+        }
+      >
         <AccordionList menuItems={menuItems} navigation={navigation} />
         <List.Item
           title="Report"
