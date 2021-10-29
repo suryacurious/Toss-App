@@ -1,20 +1,18 @@
+import { DarkTheme, NavigationContainer } from "@react-navigation/native";
 import React, { useEffect, useState } from "react";
-import { NavigationContainer } from "@react-navigation/native";
 import { LogBox } from "react-native";
-import { DarkTheme } from "@react-navigation/native";
-import { AppLoading } from "expo";
-import { AppearanceProvider, useColorScheme } from "react-native-appearance";
-
-import navigationTheme from "./app/navigation/navigationTheme";
-import AppNavigator from "./app/navigation/AppNavigator";
-import OfflineNotice from "./app/components/OfflineNotice";
-import AuthNavigator from "./app/navigation/AuthNavigator";
+import { useColorScheme } from "react-native-appearance";
+import authApi from "./app/api/auth";
 import AuthContext from "./app/auth/context";
 import authStorage from "./app/auth/storage";
-import authApi from "./app/api/auth";
+import OfflineNotice from "./app/components/OfflineNotice";
+import AppNavigator from "./app/navigation/AppNavigator";
+import AuthNavigator from "./app/navigation/AuthNavigator";
+import navigationTheme from "./app/navigation/navigationTheme";
 import logger from "./app/utility/logger";
 
-// LogBox.ignoreAllLogs();
+
+LogBox.ignoreAllLogs();
 logger.start();
 
 export default function App() {
@@ -33,7 +31,7 @@ export default function App() {
 
   useEffect(() => {
     authApi.status();
-    restoreUser(); 
+    restoreUser();
   }, []);
 
   const scheme = useColorScheme();
