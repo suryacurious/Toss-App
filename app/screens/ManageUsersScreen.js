@@ -521,7 +521,6 @@ function ManageUsersScreen({ navigation }) {
                 minimumDate={
                   new Date(dayjs(selectUserRef.current?.creationDate))
                 }
-                maximumDate={new Date(dayjs())}
                 mode={"date"}
                 is24Hour={true}
                 display="default"

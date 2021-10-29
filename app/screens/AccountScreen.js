@@ -268,6 +268,11 @@ function AccountScreen({ navigation }) {
               ? "Loading.."
               : { uri: userDetailsRef.current?.profilePic }
           }
+          onPress={() => {
+            navigation.navigate(`MyProfile`, {
+              initial: false,
+            });
+          }}
         />
       </Card>
       <ScrollView style={styles.container}>

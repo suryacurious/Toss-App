@@ -18,12 +18,23 @@ import ProjectEquipmentsScreen from "../screens/ProjectEquipmentsScreen";
 import ManageUsersScreen from "../screens/ManageUsersScreen";
 import FundsScreen from "../screens/FundsScreen";
 import ControlPanelScreen from "../screens/ControlPanelScreen";
+import UserProfileScreen from "../screens/UserProfileScreen";
 
 const Stack = createStackNavigator();
 
 const AccountNavigator = () => (
   <Stack.Navigator>
     <Stack.Screen name="Account" component={AccountScreen} />
+
+    <Stack.Screen
+      name="MyProfile"
+      component={UserProfileScreen}
+      options={{
+        headerTitle: (props) => (
+          <ScreenTitle icon={"semantic-web"} title={"Profile"} />
+        ),
+      }}
+    />
 
     {/* Microsoft Teams */}
 
