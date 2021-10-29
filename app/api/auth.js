@@ -54,7 +54,7 @@ const logOut = async (userId, Authorization) => {
 };
 
 const status = async () => {
-  console.log("calling status Mathod");
+  console.log("calling status Method");
   const response = await api.get("/auth/status");
   return response;
 };

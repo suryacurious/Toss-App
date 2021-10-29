@@ -33,7 +33,7 @@ export default function App() {
 
   useEffect(() => {
     authApi.status();
-    restoreUser();
+    restoreUser(); 
   }, []);
 
   const scheme = useColorScheme();

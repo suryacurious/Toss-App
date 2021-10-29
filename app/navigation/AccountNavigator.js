@@ -16,6 +16,7 @@ import ViewEquipmentsScreen from "../screens/ViewEquipmentsScreen";
 import EquipmentsUsageScreen from "../screens/EquipmentsUsageScreen";
 import ReturnedEquipmentsScreen from "../screens/ReturnedEquipmentsScreen";
 import ProjectEquipmentsScreen from "../screens/ProjectEquipmentsScreen";
+import ManageUsersScreen from "../screens/ManageUsersScreen";
 
 const Stack = createStackNavigator();
 
@@ -161,6 +162,19 @@ const AccountNavigator = () => (
           <ScreenTitle
             icon={"hammer-screwdriver"}
             title={"Manage Equipments"}
+          />
+        ),
+      }}
+    />
+    {/* Admin Zone */}
+    <Stack.Screen
+      name="ManageUsers"
+      component={ManageUsersScreen}
+      options={{
+        headerTitle: (props) => (
+          <ScreenTitle
+            icon={"account-multiple"}
+            title={"Manage Users"}
           />
         ),
       }}

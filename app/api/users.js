@@ -310,10 +310,53 @@ const delEquipment = async (id, item_name, quantity, projid, reason) => {
   });
 };
 
+// Manage Users
+const getAllUsers = async () => {
+  return await handler({
+    method: "GET",
+    url: "/user/all",
+  });
+};
+
+const updateUser = async (obj) => {
+  console.log(JSON.parse(obj));
+  return await handler({
+    method: "POST",
+    url: "/user/updateUser",
+    data: JSON.parse(obj),
+  });
+};
+
+const setTrats = async (studentid, trait, desc, level) => {
+  return await handler({
+    method: "POST",
+    url: "/user/manager/setTraits",
+    headers: {
+      studentid,
+    },
+    data: { trait, desc, level },
+  });
+};
+
+const delTrats = async (studentid, trait) => {
+  return await handler({
+    method: "DELETE",
+    url: "/user/manager/delTraits",
+    headers: {
+      studentid,
+      trait,
+    },
+  });
+};
+
 export default {
   myData,
   punchIn,
   punchOut,
+  setTrats,
+  getAllUsers,
+  delTrats,
+  updateUser,
   addEquipment,
   delEquipment,
   myProjects,

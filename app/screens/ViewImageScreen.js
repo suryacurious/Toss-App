@@ -4,7 +4,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 
 import colors from "../config/colors";
 
-function ViewImageScreen(props) {
+function ViewImageScreen(source, props) {
   return (
     <View style={styles.container}>
       <View style={styles.closeIcon}>
@@ -17,11 +17,7 @@ function ViewImageScreen(props) {
           size={35}
         />
       </View>
-      <Image
-        resizeMode="contain"
-        style={styles.image}
-        source={require("../assets/chair.jpg")}
-      />
+      <Image resizeMode="contain" style={styles.image} source={source} />
     </View>
   );
 }

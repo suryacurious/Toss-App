@@ -202,8 +202,9 @@ const menuItems = [
         icon: {
           name: "account-multiple",
         },
-        action: () => console.log("Pressed"),
-        navigate: false,
+        action: "ManageUsers",
+        preCheck: "/inventory/",
+        navigate: true,
       },
       {
         name: "Control Panel",
