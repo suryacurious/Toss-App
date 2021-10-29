@@ -110,6 +110,16 @@ const menuItems = [
           name: "cloud-download",
         },
         action: "DownloadAttendance",
+        preCheck: "/inventory",
+        navigate: true,
+      },
+      {
+        name: "Manage Funds",
+        icon: {
+          name: "sack",
+        },
+        action: "ManageFunds",
+        preCheck: "/purchase/",
         navigate: true,
       },
       {

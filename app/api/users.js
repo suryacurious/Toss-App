@@ -349,9 +349,42 @@ const delTrats = async (studentid, trait) => {
   });
 };
 
+// Funds
+
+const getFunds = async () => {
+  return await handler({
+    method: "GET",
+    url: "/funds/getFundsRecord",
+  });
+};
+
+const delFunds = async (recordid) => {
+  return await handler({
+    method: "DELETE",
+    url: "/funds/deleteFundsRecord",
+    headers: {
+      recordid,
+    },
+  });
+};
+
+const setFunds = async (source, description, amount) => {
+  console.log("====================================");
+  console.log(source, description, amount);
+  console.log("====================================");
+  return await handler({
+    method: "POST",
+    url: "/funds/setFundsRecord",
+    data: { source, description, amount },
+  });
+};
+
 export default {
   myData,
   punchIn,
+  getFunds,
+  setFunds,
+  delFunds,
   punchOut,
   setTrats,
   getAllUsers,

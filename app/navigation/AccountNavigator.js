@@ -17,6 +17,7 @@ import EquipmentsUsageScreen from "../screens/EquipmentsUsageScreen";
 import ReturnedEquipmentsScreen from "../screens/ReturnedEquipmentsScreen";
 import ProjectEquipmentsScreen from "../screens/ProjectEquipmentsScreen";
 import ManageUsersScreen from "../screens/ManageUsersScreen";
+import FundsScreen from "../screens/FundsScreen";
 
 const Stack = createStackNavigator();
 
@@ -99,6 +100,17 @@ const AccountNavigator = () => (
         ),
       }}
     />
+
+    <Stack.Screen
+      name="ManageFunds"
+      component={FundsScreen}
+      options={{
+        headerTitle: (props) => (
+          <ScreenTitle icon={"sack"} title={"Manage Funds"} />
+        ),
+      }}
+    />
+
     {/* Purchases */}
     <Stack.Screen
       name="AddPurchase"
@@ -172,10 +184,7 @@ const AccountNavigator = () => (
       component={ManageUsersScreen}
       options={{
         headerTitle: (props) => (
-          <ScreenTitle
-            icon={"account-multiple"}
-            title={"Manage Users"}
-          />
+          <ScreenTitle icon={"account-multiple"} title={"Manage Users"} />
         ),
       }}
     />
