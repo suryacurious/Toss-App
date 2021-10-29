@@ -1,6 +1,6 @@
 import React, { useContext, useEffect } from "react";
 import useState from "react-usestateref";
-import { StyleSheet, View, FlatList, ScrollView } from "react-native";
+import { StyleSheet, View, FlatList, ScrollView, Linking } from "react-native";
 import { Feather } from "@expo/vector-icons";
 import { List } from "react-native-paper";
 
@@ -225,14 +225,14 @@ const menuItems = [
         preCheck: "/inventory/",
         navigate: true,
       },
-      {
-        name: "Bulk User Upload",
-        icon: {
-          name: "upload-multiple",
-        },
-        action: () => console.log("Pressed"),
-        navigate: false,
-      },
+      // {
+      //   name: "Bulk User Upload",
+      //   icon: {
+      //     name: "upload-multiple",
+      //   },
+      //   action: () => console.log("Pressed"),
+      //   navigate: false,
+      // },
     ],
   },
 ];
@@ -286,7 +286,11 @@ function AccountScreen({ navigation }) {
           title="Report"
           style={{ paddingLeft: 20 }}
           left={(props) => <List.Icon {...props} icon={"alert"} />}
-          onPress={logOut}
+          onPress={() =>
+            Linking.openURL(
+              "mailto:suryacurious@gmail.com?subject=Report on App"
+            )
+          }
         />
         <List.Item
           title="Log Out"
