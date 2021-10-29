@@ -1,29 +1,20 @@
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import dayjs from "dayjs";
 import React, { useEffect } from "react";
 import {
-  FlatList,
-  StyleSheet,
-  View,
-  ScrollView,
-  Text,
   RefreshControl,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
-import { Avatar, Card, IconButton } from "react-native-paper";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { Rating, AirbnbRating } from "react-native-ratings";
-import { LineChart, XAxis, Grid, YAxis } from "react-native-svg-charts";
-import { AreaChart, BarChart } from "react-native-svg-charts";
-import * as shape from "d3-shape";
-import { ProgressCircle } from "react-native-svg-charts";
-import dayjs from "dayjs";
-import ActivityIndicator from "../components/ActivityIndicator";
-import Button from "../components/Button";
-import colors from "../config/colors";
+import { Card } from "react-native-paper";
+import { Rating } from "react-native-ratings";
+import { Grid, LineChart, XAxis } from "react-native-svg-charts";
+import users from "../api/users";
 import usersApi from "../api/users";
-import routes from "../navigation/routes";
 import Screen from "../components/Screen";
-import AppText from "../components/Text";
-import useApi from "../hooks/useApi";
-import client from "../api/client";
+import colors from "../config/colors";
 
 function DashboardScreen({ navigation }) {
   const [refreshing, setRefreshing] = React.useState(true);
@@ -36,12 +27,14 @@ function DashboardScreen({ navigation }) {
   // console.log("Load On INit", refreshing, userDetails, myProjects);
 
   const userData = async () => {
+    await users.status();
     const result = await usersApi.myData();
     setUserDetails(result.data);
     setRefreshing(false);
   };
 
   const getMyProjects = async () => {
+    await users.status();
     const tasks = [];
     const tasksPer = [];
     const projects = await usersApi.myProjects();

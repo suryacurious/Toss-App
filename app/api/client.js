@@ -1,15 +1,11 @@
-import { ToastAndroid, NativeModules, DevSettings } from "react-native";
-import { create } from "apisauce";
 import axios from "axios";
-import cache from "../utility/cache";
+import { DevSettings, NativeModules, ToastAndroid } from "react-native";
 import authStorage from "../auth/storage";
 import authApi from "./auth";
-import logOut from "../auth/useAuth";
-import apiUtil from "../utility/apiUtil";
 
 const logOutSeries = [401, 500];
 
-const handler = async (axiosConfig, notify = true) => {
+const handler = async (axiosConfig, notify = true, replayed = false) => {
   axios.defaults.baseURL = authApi.baseURL;
   axios.defaults.headers.common["Authorization"] = await authStorage.getToken();
   axios.defaults.headers.common["userId"] = await authStorage.getUserId();

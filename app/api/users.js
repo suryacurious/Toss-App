@@ -3,7 +3,7 @@ import handler from "./client";
 const status = async () => {
   return await handler({
     method: "GET",
-    url: "/status",
+    url: "/auth/status",
   });
 };
 const myData = async () =>

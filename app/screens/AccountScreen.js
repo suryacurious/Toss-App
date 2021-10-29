@@ -1,24 +1,14 @@
-import React, { useContext, useEffect } from "react";
+import Constants from "expo-constants";
+import React, { useEffect } from "react";
+import { Linking, ScrollView, StyleSheet } from "react-native";
+import { Card, List } from "react-native-paper";
 import useState from "react-usestateref";
-import { StyleSheet, View, FlatList, ScrollView, Linking } from "react-native";
-import { Feather } from "@expo/vector-icons";
-import { List } from "react-native-paper";
-
-import { ListItem, ListItemSeparator } from "../components/lists";
-import colors from "../config/colors";
-import Icon from "../components/Icon";
-import routes from "../navigation/routes";
-import Screen from "../components/Screen";
-import { Card } from "react-native-paper";
-import AuthContext from "../auth/context";
-import storage from "../auth/storage";
 import users from "../api/users";
-import useApi from "../hooks/useApi";
 import useAuth from "../auth/useAuth";
-import ActivityIndicator from "../components/ActivityIndicator";
-import OfflineNotice from "../components/OfflineNotice";
 import AccordionList from "../components/AccordionList";
-import defaultStyles from "../config/styles";
+import { ListItem } from "../components/lists";
+import Screen from "../components/Screen";
+import colors from "../config/colors";
 
 const menuItems = [
   {
@@ -271,7 +261,7 @@ function AccountScreen({ navigation }) {
           smallTitle={
             refreshingRef.current
               ? "Loading.."
-              : `${userDetailsRef.current?.role}@URIIC`
+              : `${userDetailsRef.current?.role}@URIIC - ${Constants.manifest.version}`
           }
           image={
             refreshingRef.current

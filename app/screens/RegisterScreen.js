@@ -1,17 +1,15 @@
-import React, { useContext, useState } from "react";
+import React, { useState } from "react";
 import { StyleSheet, ToastAndroid } from "react-native";
 import * as Yup from "yup";
-import useAuth from "../auth/useAuth";
 import authApi from "../api/auth";
-import Screen from "../components/Screen";
 import {
-  Form,
+  ErrorMessage, Form,
   FormField,
-  SubmitButton,
-  ErrorMessage,
+  SubmitButton
 } from "../components/forms";
-
+import Screen from "../components/Screen";
 import routes from "../navigation/routes";
+
 
 const validationSchema = Yup.object().shape({
   name: Yup.string().required().label("Name"),

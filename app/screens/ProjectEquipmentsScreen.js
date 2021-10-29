@@ -1,49 +1,17 @@
-import React, { Component, useContext, useEffect } from "react";
-import useState from "react-usestateref";
-import { Button, List } from "react-native-paper";
-import dayjs from "dayjs";
-import {
-  StyleSheet,
-  Image,
-  ToastAndroid,
-  Text,
-  View,
-  FlatList,
-  RefreshControl,
-  ScrollView,
-  Picker,
-  TextInput,
-  TouchableNativeFeedback,
-} from "react-native";
-import * as Yup from "yup";
-import AppModel from "../components/Model";
-import { ListItem, ListItemSeparator } from "../components/lists";
-import { Avatar, Card, IconButton } from "react-native-paper";
 import {
   MaterialCommunityIcons,
-  MaterialIcons,
-  FontAwesome,
-  EvilIcons,
-  Feather,
-  Entypo,
+  MaterialIcons
 } from "@expo/vector-icons";
-import Slider from "@react-native-community/slider";
-import authApi from "../api/auth";
-import Screen from "../components/Screen";
+import React, { useEffect } from "react";
 import {
-  Form,
-  FormField,
-  SubmitButton,
-  ErrorMessage,
-} from "../components/forms";
-import AuthContext from "../auth/context";
-import useAuth from "../auth/useAuth";
-import colors from "../config/colors";
+  Picker, RefreshControl,
+  ScrollView, StyleSheet, Text, TextInput, View
+} from "react-native";
+import { Button, Card } from "react-native-paper";
+import useState from "react-usestateref";
 import users from "../api/users";
-import ActivityIndicator from "../components/ActivityIndicator";
-import useApi from "../hooks/useApi";
-import client from "../api/client";
-import apiUtil from "../utility/apiUtil";
+import AppModel from "../components/Model";
+import colors from "../config/colors";
 
 function ProjectEquipmentsScreen({ navigation }) {
   const [refreshing, setRefreshing, refreshingRef] = useState(false);

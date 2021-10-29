@@ -1,44 +1,20 @@
-import React, { useContext, useEffect } from "react";
-import useState from "react-usestateref";
 import {
-  StyleSheet,
-  ScrollView,
-  ToastAndroid,
-  Text,
-  View,
-  RefreshControl,
-  TouchableOpacity,
-} from "react-native";
-import * as Yup from "yup";
-import {
-  MaterialCommunityIcons,
-  EvilIcons,
-  AntDesign,
+  AntDesign, MaterialCommunityIcons
 } from "@expo/vector-icons";
-
-import authApi from "../api/auth";
-import useApi from "../hooks/useApi";
-import Screen from "../components/Screen";
+import React, { useEffect } from "react";
 import {
-  Form,
-  FormField,
-  SubmitButton,
-  ErrorMessage,
-} from "../components/forms";
-import AuthContext from "../auth/context";
+  ScrollView, StyleSheet, Text, TouchableOpacity, View
+} from "react-native";
 import {
-  Avatar,
   Button,
-  Card,
-  IconButton,
-  TextInput,
+  Card, TextInput
 } from "react-native-paper";
-import useAuth from "../auth/useAuth";
-import colors from "../config/colors";
-import usersApi from "../api/users";
-import client from "../api/client";
+import useState from "react-usestateref";
+import { default as users, default as usersApi } from "../api/users";
 import ActivityIndicator from "../components/ActivityIndicator";
-import users from "../api/users";
+import Screen from "../components/Screen";
+import colors from "../config/colors";
+
 
 function TestimonialsScreen(props) {
   const [progress, setProgress, progressRef] = useState(100);

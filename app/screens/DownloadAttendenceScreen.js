@@ -1,8 +1,7 @@
-import React, { useContext, useEffect } from "react";
-import { ImageBackground, StyleSheet, View, Image, Text } from "react-native";
-import useState from "react-usestateref";
-import auth from "../api/auth";
+import React, { useEffect } from "react";
+import { StyleSheet } from "react-native";
 import { WebView } from "react-native-webview";
+import useState from "react-usestateref";
 import storage from "../auth/storage";
 
 function DownloadAttendenceScreen({ navigation }) {

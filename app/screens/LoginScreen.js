@@ -1,19 +1,16 @@
-import React, { useContext, useState } from "react";
-import { StyleSheet, Image, ToastAndroid } from "react-native";
+import React, { useState } from "react";
+import { Image, StyleSheet, ToastAndroid } from "react-native";
 import * as Yup from "yup";
-
 import authApi from "../api/auth";
-import Screen from "../components/Screen";
+import useAuth from "../auth/useAuth";
 import {
+  ErrorMessage,
   Form,
   FormField,
   SubmitButton,
-  ErrorMessage,
 } from "../components/forms";
-import AuthContext from "../auth/context";
-import useAuth from "../auth/useAuth";
+import Screen from "../components/Screen";
 import colors from "../config/colors";
-import Authstorage from "../auth/storage";
 
 const validationSchema = Yup.object().shape({
   email: Yup.string().required().email().label("Email"),
@@ -34,7 +31,8 @@ function LoginScreen(props) {
     console.log(email, password, code);
     setPressed(true);
     const result = await authApi.login(email, password, code);
-    if (!result.ok) {
+    console.log(result);
+    if (!result.status === 200) {
       if (result.status === 302) {
         setMfaUser(true);
       }

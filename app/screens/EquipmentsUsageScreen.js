@@ -1,47 +1,21 @@
-import React, { useContext, useEffect } from "react";
-import useState from "react-usestateref";
 import {
-  StyleSheet,
-  ScrollView,
-  ToastAndroid,
-  Text,
-  View,
-  RefreshControl,
-  TouchableOpacity,
-} from "react-native";
-import * as Yup from "yup";
-import {
-  MaterialCommunityIcons,
-  EvilIcons,
-  AntDesign,
-  FontAwesome5,
+  FontAwesome5
 } from "@expo/vector-icons";
 import dayjs from "dayjs";
-import authApi from "../api/auth";
-import useApi from "../hooks/useApi";
-import Screen from "../components/Screen";
+import React, { useEffect } from "react";
 import {
-  Form,
-  FormField,
-  SubmitButton,
-  ErrorMessage,
-} from "../components/forms";
-import AuthContext from "../auth/context";
+  Image, ScrollView, StyleSheet, Text,
+  View
+} from "react-native";
 import {
-  Avatar,
-  Button,
-  Card,
-  IconButton,
-  TextInput,
+  Card
 } from "react-native-paper";
-import { Image } from "react-native";
-import useAuth from "../auth/useAuth";
-import colors from "../config/colors";
+import useState from "react-usestateref";
 import usersApi from "../api/users";
-import client from "../api/client";
 import ActivityIndicator from "../components/ActivityIndicator";
-import users from "../api/users";
 import AppModel from "../components/Model";
+import Screen from "../components/Screen";
+import colors from "../config/colors";
 
 function EquipmentsUsageScreen(props) {
   const [progress, setProgress, progressRef] = useState(100);

@@ -1,24 +1,16 @@
-import React, { useContext, useState, useEffect } from "react";
-import { StyleSheet, Image, ToastAndroid, Text, View } from "react-native";
+import React, { useState } from "react";
+import { StyleSheet, Text, View } from "react-native";
 import * as Yup from "yup";
-import { MaterialCommunityIcons, EvilIcons } from "@expo/vector-icons";
-
-import authApi from "../api/auth";
-import Screen from "../components/Screen";
-import {
-  Form,
-  FormField,
-  SubmitButton,
-  ErrorMessage,
-} from "../components/forms";
-import AuthContext from "../auth/context";
-import useAuth from "../auth/useAuth";
-import colors from "../config/colors";
-import usersApi from "../api/users";
-import ActivityIndicator from "../components/ActivityIndicator";
-import useApi from "../hooks/useApi";
-import client from "../api/client";
 import users from "../api/users";
+import ActivityIndicator from "../components/ActivityIndicator";
+import {
+  ErrorMessage, Form,
+  FormField,
+  SubmitButton
+} from "../components/forms";
+import Screen from "../components/Screen";
+import colors from "../config/colors";
+
 
 const validationSchema = Yup.object().shape({
   projectName: Yup.string().required().min(5).label("Project Name"),

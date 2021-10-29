@@ -1,13 +1,9 @@
-import React, { useState, useEffect } from "react";
-import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { Keyboard } from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import React from "react";
 import AccountNavigator from "./AccountNavigator";
 import FeedNavigator from "./FeedNavigator";
-import ListingEditScreen from "../screens/ListingEditScreen";
-import NewListingButton from "./NewListingButton";
-import routes from "./routes";
+
 
 const Tab = createBottomTabNavigator();
 
@@ -26,7 +22,7 @@ const AppNavigator = () => (
         ),
       }}
     />
-    <Tab.Screen
+    {/* <Tab.Screen
       name="ListingEdit"
       component={ListingEditScreen}
       options={({ navigation }) => ({
@@ -36,7 +32,7 @@ const AppNavigator = () => (
           />
         ),
       })}
-    />
+    /> */}
     <Tab.Screen
       name="Account"
       component={AccountNavigator}

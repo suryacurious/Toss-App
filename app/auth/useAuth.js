@@ -1,9 +1,8 @@
 import { useContext } from "react";
-import jwtDecode from "jwt-decode";
-
+import authApi from "../api/auth";
 import AuthContext from "./context";
 import authStorage from "./storage";
-import authApi from "../api/auth";
+
 
 export default useAuth = () => {
   const { userId, setUserId, authCode, setAuthCode } = useContext(AuthContext);

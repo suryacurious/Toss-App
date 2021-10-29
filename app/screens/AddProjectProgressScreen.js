@@ -1,48 +1,25 @@
-import React, { Component, useContext, useEffect } from "react";
-import useState from "react-usestateref";
-import { Button, List } from "react-native-paper";
-import dayjs from "dayjs";
 import {
-  StyleSheet,
-  Image,
-  ToastAndroid,
-  Text,
-  View,
-  FlatList,
-  RefreshControl,
-  ScrollView,
-  Picker,
-  TextInput,
-  TouchableNativeFeedback,
-} from "react-native";
-import { LineChart, XAxis, Grid, YAxis } from "react-native-svg-charts";
-import { Avatar, Card, IconButton } from "react-native-paper";
-import * as Yup from "yup";
-import { ListItem, ListItemSeparator } from "../components/lists";
-import {
-  MaterialCommunityIcons,
-  EvilIcons,
-  Feather,
-  Entypo,
+  MaterialCommunityIcons
 } from "@expo/vector-icons";
-
-import authApi from "../api/auth";
-import Screen from "../components/Screen";
-import {
-  Form,
-  FormField,
-  SubmitButton,
-  ErrorMessage,
-} from "../components/forms";
-import AuthContext from "../auth/context";
-import useAuth from "../auth/useAuth";
-import colors from "../config/colors";
-import users from "../api/users";
-import ActivityIndicator from "../components/ActivityIndicator";
-import useApi from "../hooks/useApi";
-import client from "../api/client";
-import apiUtil from "../utility/apiUtil";
 import Slider from "@react-native-community/slider";
+import React, { useEffect } from "react";
+import {
+  Picker, RefreshControl,
+  ScrollView, StyleSheet, Text,
+  View
+} from "react-native";
+import { Card } from "react-native-paper";
+import { Grid, LineChart, XAxis } from "react-native-svg-charts";
+import useState from "react-usestateref";
+import * as Yup from "yup";
+import users from "../api/users";
+import {
+  ErrorMessage, Form,
+  FormField,
+  SubmitButton
+} from "../components/forms";
+import colors from "../config/colors";
+
 
 const validationSchema = Yup.object().shape({
   taskName: Yup.string().required().label("Task Name"),

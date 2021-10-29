@@ -1,35 +1,22 @@
-import React, { useContext, useEffect } from "react";
-import useState from "react-usestateref";
-
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import React, { useEffect } from "react";
 import {
-  StyleSheet,
-  ScrollView,
-  ToastAndroid,
-  Text,
-  View,
-  RefreshControl,
-  TouchableOpacity,
+  ScrollView, StyleSheet, Text, TouchableOpacity, View
 } from "react-native";
+import { Card } from "react-native-paper";
+import useState from "react-usestateref";
 import * as Yup from "yup";
-import { MaterialCommunityIcons, EvilIcons } from "@expo/vector-icons";
-
-import authApi from "../api/auth";
-import useApi from "../hooks/useApi";
-import Screen from "../components/Screen";
-import {
-  Form,
-  FormField,
-  SubmitButton,
-  ErrorMessage,
-} from "../components/forms";
-import AuthContext from "../auth/context";
-import { Avatar, Card, IconButton } from "react-native-paper";
-import useAuth from "../auth/useAuth";
-import colors from "../config/colors";
-import usersApi from "../api/users";
-import client from "../api/client";
-import ActivityIndicator from "../components/ActivityIndicator";
 import users from "../api/users";
+import ActivityIndicator from "../components/ActivityIndicator";
+import {
+  ErrorMessage, Form,
+  FormField,
+  SubmitButton
+} from "../components/forms";
+import Screen from "../components/Screen";
+import colors from "../config/colors";
+
+
 
 const validationSchema = Yup.object().shape({
   subjectEmail: Yup.string().required().email().label("Email"),

@@ -1,37 +1,23 @@
-import React, { useContext, useEffect } from "react";
-import useState from "react-usestateref";
-
-import {
-  StyleSheet,
-  ScrollView,
-  ToastAndroid,
-  Text,
-  View,
-  RefreshControl,
-  TouchableOpacity,
-} from "react-native";
-import * as Yup from "yup";
-import { MaterialCommunityIcons, EvilIcons } from "@expo/vector-icons";
-
-import authApi from "../api/auth";
-import useApi from "../hooks/useApi";
-import Screen from "../components/Screen";
-import {
-  Form,
-  FormField,
-  SubmitButton,
-  ErrorMessage,
-} from "../components/forms";
-import AuthContext from "../auth/context";
-import { FontAwesome } from "@expo/vector-icons";
-import { Avatar, Card, IconButton } from "react-native-paper";
-import useAuth from "../auth/useAuth";
-import colors from "../config/colors";
-import usersApi from "../api/users";
-import client from "../api/client";
+import { FontAwesome, MaterialCommunityIcons } from "@expo/vector-icons";
 import dayjs from "dayjs";
-import ActivityIndicator from "../components/ActivityIndicator";
+import React, { useEffect } from "react";
+import {
+  ScrollView, StyleSheet, Text, TouchableOpacity, View
+} from "react-native";
+import { Card } from "react-native-paper";
+import useState from "react-usestateref";
+import * as Yup from "yup";
 import users from "../api/users";
+import ActivityIndicator from "../components/ActivityIndicator";
+import {
+  ErrorMessage, Form,
+  FormField,
+  SubmitButton
+} from "../components/forms";
+import Screen from "../components/Screen";
+import colors from "../config/colors";
+
+
 
 const validationSchema = Yup.object().shape({
   fundDesc: Yup.string().required().min(5).label("Description"),

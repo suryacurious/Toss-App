@@ -1,5 +1,4 @@
-import { ToastAndroid, NativeModules, DevSettings } from "react-native";
-import useAuth from "../auth/useAuth";
+import { DevSettings, NativeModules, ToastAndroid } from "react-native";
 import authStorage from "../auth/storage";
 
 const logOutSeries = [401, 500];

@@ -1,7 +1,6 @@
 import React from "react";
 import { createStackNavigator } from "@react-navigation/stack";
 import AccountScreen from "../screens/AccountScreen";
-import MessagesScreen from "../screens/MessagesScreen";
 import TeamsResetPasswordScreen from "../screens/TeamsResetPasswordScreen";
 import TeamsProtectPasswordScreen from "../screens/TeamsProtectPasswordScreen";
 import ScreenTitle from "../components/ScreenTitle";
