@@ -1,8 +1,10 @@
 import { Entypo, Feather, MaterialCommunityIcons } from "@expo/vector-icons";
 import dayjs from "dayjs";
+import * as Clipboard from "expo-clipboard";
 import React, { useEffect } from "react";
 import {
   Image,
+  Linking,
   Picker,
   RefreshControl,
   ScrollView,
@@ -10,18 +12,14 @@ import {
   Switch,
   Text,
   TextInput,
+  ToastAndroid,
+  TouchableOpacity,
   View,
 } from "react-native";
 import useState from "react-usestateref";
-import * as Yup from "yup";
 import users from "../api/users";
 import AppModel from "../components/Model";
 import colors from "../config/colors";
-
-const validationSchema = Yup.object().shape({
-  traitName: Yup.string().required().min(5).label("Name"),
-  traitDesc: Yup.string().required().min(5).label("Description"),
-});
 
 function UserProfileScreen({ navigation }) {
   const [refreshing, setRefreshing, refreshingRef] = useState(false);
@@ -35,6 +33,7 @@ function UserProfileScreen({ navigation }) {
   const [showQR, setShowQR, showQRRef] = useState(false);
   const [changingUser, setchangingUser, changingUserRef] = useState(false);
   const [qrUrl, setqrUrl, qrUrlRef] = useState("");
+  const [qrSecret, setqrSecret, qrSecretRef] = useState("");
 
   const loadOnInit = async () => {
     try {
@@ -78,10 +77,12 @@ function UserProfileScreen({ navigation }) {
           email: selectUserRef.current?.email,
           mfa: value,
           active: selectUserRef.current?.active,
-        })
+        }),
+        (notify = !value)
       );
       if (x?.status === 200 && value) {
         setShowQR(true);
+        setqrSecret(x?.data?.message);
         setqrUrl(x?.data?.nextActions);
       }
     }
@@ -133,6 +134,7 @@ function UserProfileScreen({ navigation }) {
           onclose={() => {
             setShowQR(false);
             setqrUrl("");
+            setqrSecret("");
           }}
         >
           <Text style={styles.head}>Pair with Device</Text>
@@ -141,15 +143,53 @@ function UserProfileScreen({ navigation }) {
             your mobile.
           </Text>
           <Text style={styles.warn}>
-            WARNING: Make sure you close the QR code only after pairing , the QR
-            code is not shown again if closed once.
+            Keeping your secure key safe is a sole responsibility
           </Text>
-          <Image
+          <Text>
+            You can add manually using the below code OR {"\n"}
+            <Text style={{ fontWeight: "bold" }}>
+              click on QR Code to add automatically
+            </Text>
+          </Text>
+          <View style={styles.projectItem}>
+            <Text style={styles.secret}>{qrSecretRef.current}</Text>
+
+            <TouchableOpacity
+              style={styles.projectPer}
+              onPress={() => {
+                Clipboard.setString(qrSecretRef.current);
+                ToastAndroid.show(
+                  "Copied" + qrSecretRef.current.toString(),
+                  ToastAndroid.SHORT
+                );
+              }}
+            >
+              <Entypo
+                name="copy"
+                size={24}
+                color="black"
+                style={styles.copyIcon}
+              />
+            </TouchableOpacity>
+          </View>
+          <TouchableOpacity
             style={styles.bill_image}
-            source={{
-              uri: qrUrlRef.current,
+            onPress={() => {
+              Linking.openURL(
+                "otpauth://totp/TOSS:" +
+                  selectUserRef.current?.email +
+                  "?secret=" +
+                  qrSecretRef.current
+              );
             }}
-          />
+          >
+            <Image
+              style={styles.bill_image}
+              source={{
+                uri: qrUrlRef.current,
+              }}
+            />
+          </TouchableOpacity>
         </AppModel>
       ) : null}
 
@@ -308,6 +348,47 @@ function UserProfileScreen({ navigation }) {
               />
             </View>
 
+            {selectUserRef.current?.secret !== "no Secret" && (
+              <View style={styles.projectItem} key={"Secure Key"}>
+                <Text style={styles.projectName}>Secret Key</Text>
+                <TouchableOpacity
+                  style={styles.projectPer}
+                  onPress={() => {
+                    Linking.openURL(
+                      "otpauth://totp/TOSS:" +
+                        selectUserRef.current?.email +
+                        "?secret=" +
+                        selectUserRef.current?.secret
+                    );
+                  }}
+                >
+                  <MaterialCommunityIcons
+                    style={styles.projectPer}
+                    name="shield-link-variant"
+                    size={24}
+                    color="black"
+                  />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={styles.projectPer}
+                  onPress={() => {
+                    Clipboard.setString(selectUserRef.current?.secret);
+                    ToastAndroid.show(
+                      "Copied" + selectUserRef.current?.secret,
+                      ToastAndroid.SHORT
+                    );
+                  }}
+                >
+                  <Entypo
+                    name="copy"
+                    size={24}
+                    color="black"
+                    style={styles.copyIcon}
+                  />
+                </TouchableOpacity>
+              </View>
+            )}
+
             <View style={styles.projectItem} key={`User Branch`}>
               <Text style={styles.projectName}>User Branch</Text>
               <>
@@ -346,8 +427,13 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     paddingBottom: 10,
   },
+  secret: {
+    fontSize: 10,
+    paddingRight: 5,
+    flex: 1,
+  },
   bill_image: {
-    height: 300,
+    height: 220,
     width: 250,
     resizeMode: "contain",
   },
@@ -372,6 +458,23 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     paddingLeft: 5,
     maxWidth: 500,
+    color: colors.black,
+  },
+  addIcon: {
+    flex: 1,
+    flexDirection: "row",
+    marginRight: 1,
+    marginLeft: 10,
+    textAlign: "right",
+  },
+  copyIcon: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "flex-end",
+    alignContent: "flex-end",
+    alignSelf: "flex-end",
+    marginRight: 1,
+    textAlign: "right",
   },
   projectPer: {
     flex: 1,

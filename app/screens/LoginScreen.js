@@ -30,10 +30,16 @@ function LoginScreen(props) {
   const handleSubmit = async ({ email, password, code }) => {
     console.log(email, password, code);
     setPressed(true);
-    const result = await authApi.login(email, password, code);
+    const result = await authApi.login(email, password, Number(code));
     console.log(result);
-    if (!result.status === 200) {
-      if (result.status === 302) {
+    if (result.status === 200) {
+      setLoginFailed(false);
+      const userId = result.data?.message;
+      const authCode = result.data?.nextActions;
+      console.log(userId, authCode);
+      await logIn(userId, authCode);
+    } else {
+      if (result.status === 400) {
         setMfaUser(true);
       }
       setPressed(false);
@@ -44,11 +50,6 @@ function LoginScreen(props) {
       }
       return;
     }
-    setLoginFailed(false);
-    const userId = result.data?.message;
-    const authCode = result.data?.nextActions;
-    console.log(userId, authCode);
-    await logIn(userId, authCode);
   };
 
   return (

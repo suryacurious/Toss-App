@@ -3,13 +3,13 @@ import { StyleSheet, ToastAndroid } from "react-native";
 import * as Yup from "yup";
 import authApi from "../api/auth";
 import {
-  ErrorMessage, Form,
+  ErrorMessage,
+  Form,
   FormField,
-  SubmitButton
+  SubmitButton,
 } from "../components/forms";
 import Screen from "../components/Screen";
 import routes from "../navigation/routes";
-
 
 const validationSchema = Yup.object().shape({
   name: Yup.string().required().label("Name"),
@@ -28,14 +28,14 @@ function RegisterScreen({ navigation }) {
     console.log(result);
     setRegisterFailed(false);
 
-    if (!result.ok) {
+    if (result.status === 200) {
+      navigation.navigate(routes.LOGIN);
+    } else {
       setRegisterFailed(true);
       setPressed(false);
-    } else {
-      navigation.navigate(routes.LOGIN);
+      setRegisterFailedMsg(result.data?.message);
+      ToastAndroid.show(result.data?.nextActions, ToastAndroid.LONG);
     }
-    setRegisterFailedMsg(result.data?.message);
-    ToastAndroid.show(result.data?.nextActions, ToastAndroid.LONG);
   };
 
   return (

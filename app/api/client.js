@@ -1,14 +1,23 @@
 import axios from "axios";
 import { DevSettings, NativeModules, ToastAndroid } from "react-native";
 import authStorage from "../auth/storage";
-import authApi from "./auth";
 
 const logOutSeries = [401, 500];
 
-const handler = async (axiosConfig, notify = true, replayed = false) => {
-  axios.defaults.baseURL = authApi.baseURL;
-  axios.defaults.headers.common["Authorization"] = await authStorage.getToken();
-  axios.defaults.headers.common["userId"] = await authStorage.getUserId();
+const handler = async (
+  axiosConfig,
+  notify = true,
+  isAuth = false,
+  replayed = false
+) => {
+  console.log("Got", notify, isAuth);
+  axios.defaults.baseURL = "https://uriic-toss-api.herokuapp.com/api";
+  if (!isAuth) {
+    // console.log("Adding auth data");
+    axios.defaults.headers.common["Authorization"] =
+      await authStorage.getToken();
+    axios.defaults.headers.common["userId"] = await authStorage.getUserId();
+  }
 
   let response = {};
   let error = {};
@@ -18,12 +27,12 @@ const handler = async (axiosConfig, notify = true, replayed = false) => {
   } catch (err) {
     error = err;
     isError = true;
-    console.log(
-      "Error",
-      err?.response?.data,
-      err?.response?.status,
-      response?.status
-    );
+    // console.log(
+    //   "Error",
+    // err?.response?.data,
+    //   err?.response?.status,
+    //   response?.status
+    // );
   }
   if (
     logOutSeries.includes(response?.status) ||

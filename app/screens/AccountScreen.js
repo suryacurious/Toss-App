@@ -1,6 +1,9 @@
 import Constants from "expo-constants";
 import React, { useEffect } from "react";
-import { Linking, ScrollView, StyleSheet, RefreshControl } from "react-native";
+import {
+  Linking, RefreshControl, ScrollView,
+  StyleSheet
+} from "react-native";
 import { Card, List } from "react-native-paper";
 import useState from "react-usestateref";
 import users from "../api/users";

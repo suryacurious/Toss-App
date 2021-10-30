@@ -318,13 +318,16 @@ const getAllUsers = async () => {
   });
 };
 
-const updateUser = async (obj) => {
+const updateUser = async (obj, notify = true) => {
   console.log(JSON.parse(obj));
-  return await handler({
-    method: "POST",
-    url: "/user/updateUser",
-    data: JSON.parse(obj),
-  });
+  return await handler(
+    {
+      method: "POST",
+      url: "/user/updateUser",
+      data: JSON.parse(obj),
+    },
+    notify
+  );
 };
 
 const setTrats = async (studentid, trait, desc, level) => {

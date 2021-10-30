@@ -2,12 +2,8 @@ import React, { useState } from "react";
 import { Alert, Modal, StyleSheet, Text, Pressable, View } from "react-native";
 import { Entypo } from "@expo/vector-icons";
 
-const AppModel = ({
-  children,
-  onclose,
-}) => {
+const AppModel = ({ children, onclose }) => {
   const [modalVisible, setModalVisible] = useState(true);
-  console.log("Model reached");
   return (
     <View style={styles.centeredView}>
       <Modal
@@ -19,15 +15,6 @@ const AppModel = ({
       >
         <View style={styles.centeredView2}>
           <View style={styles.modalView}>
-            <Pressable style={[styles.projectPer]} onPress={onclose}>
-              <Entypo
-                name="cross"
-                size={24}
-                color="black"
-                style={[styles.projectPer]}
-              />
-            </Pressable>
-
             <View>{children}</View>
           </View>
         </View>

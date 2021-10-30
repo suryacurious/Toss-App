@@ -1,50 +1,26 @@
-import React, { Component, useContext, useEffect } from "react";
-import useState from "react-usestateref";
-import { Button, List } from "react-native-paper";
-import dayjs from "dayjs";
 import {
-  StyleSheet,
-  Image,
-  ToastAndroid,
-  Text,
-  View,
-  FlatList,
-  RefreshControl,
-  ScrollView,
-  Picker,
-  TextInput,
-  Switch,
-  TouchableNativeFeedback,
-} from "react-native";
-import DateTimePicker from "@react-native-community/datetimepicker";
-import * as Yup from "yup";
-import { ListItem, ListItemSeparator } from "../components/lists";
-import {
-  MaterialCommunityIcons,
-  EvilIcons,
-  AntDesign,
-  Feather,
-  Entypo,
+  Entypo, Feather, MaterialCommunityIcons
 } from "@expo/vector-icons";
-import { Avatar, Card, IconButton } from "react-native-paper";
-import { Rating, AirbnbRating } from "react-native-ratings";
-import authApi from "../api/auth";
-import Screen from "../components/Screen";
+import DateTimePicker from "@react-native-community/datetimepicker";
+import dayjs from "dayjs";
+import * as Clipboard from "expo-clipboard";
+import React, { useEffect } from "react";
 import {
-  Form,
-  FormField,
-  SubmitButton,
-  ErrorMessage,
-} from "../components/forms";
-import AuthContext from "../auth/context";
-import useAuth from "../auth/useAuth";
-import colors from "../config/colors";
+  Image, Picker, RefreshControl,
+  ScrollView, StyleSheet, Switch, Text, TextInput, ToastAndroid, View
+} from "react-native";
+import { Button, Card } from "react-native-paper";
+import { Rating } from "react-native-ratings";
+import useState from "react-usestateref";
+import * as Yup from "yup";
 import users from "../api/users";
-import ActivityIndicator from "../components/ActivityIndicator";
-import useApi from "../hooks/useApi";
-import client from "../api/client";
-import apiUtil from "../utility/apiUtil";
+import {
+  ErrorMessage, Form,
+  FormField,
+  SubmitButton
+} from "../components/forms";
 import AppModel from "../components/Model";
+import colors from "../config/colors";
 
 const validationSchema = Yup.object().shape({
   traitName: Yup.string().required().min(5).label("Name"),
@@ -65,6 +41,7 @@ function ManageUsersScreen({ navigation }) {
   const [showQR, setShowQR, showQRRef] = useState(false);
   const [changingUser, setchangingUser, changingUserRef] = useState(false);
   const [qrUrl, setqrUrl, qrUrlRef] = useState("");
+  const [qrSecret, setqrSecret, qrSecretRef] = useState("");
   const [errorMsg, seterrorMsg, errorMsgRef] = useState("");
   const [newTrait, setnewTrait, newTraitRef] = useState(1);
 
@@ -136,10 +113,12 @@ function ManageUsersScreen({ navigation }) {
           email: selectUserRef.current?.email,
           mfa: value,
           active: selectUserRef.current?.active,
-        })
+        }),
+        (notify = !value)
       );
       if (x?.status === 200 && value) {
         setShowQR(true);
+        setqrSecret(x?.data?.message);
         setqrUrl(x?.data?.nextActions);
       }
     }
@@ -257,6 +236,7 @@ function ManageUsersScreen({ navigation }) {
           onclose={() => {
             setShowQR(false);
             setqrUrl("");
+            setqrSecret("");
           }}
         >
           <Text style={styles.head}>Pair with Device</Text>
@@ -265,9 +245,26 @@ function ManageUsersScreen({ navigation }) {
             your mobile.
           </Text>
           <Text style={styles.warn}>
-            WARNING: Make sure you close the QR code only after pairing , the QR
-            code is not shown again if closed once.
+            Keeping your secure key safe is a sole responsibility
           </Text>
+          <View style={styles.projectItem}>
+            <Text style={styles.secret}>{qrSecretRef.current}</Text>
+
+            <TouchableOpacity
+              style={styles.projectPer}
+              onPress={() => {
+                Clipboard.setString(qrSecretRef.current);
+                ToastAndroid.show("Copied", ToastAndroid.SHORT);
+              }}
+            >
+              <Entypo
+                name="copy"
+                size={24}
+                color="black"
+                style={styles.copyIcon}
+              />
+            </TouchableOpacity>
+          </View>
           <Image
             style={styles.bill_image}
             source={{
