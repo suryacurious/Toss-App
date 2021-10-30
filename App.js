@@ -11,7 +11,6 @@ import AuthNavigator from "./app/navigation/AuthNavigator";
 import navigationTheme from "./app/navigation/navigationTheme";
 import logger from "./app/utility/logger";
 
-
 LogBox.ignoreAllLogs();
 logger.start();
 
@@ -39,9 +38,7 @@ export default function App() {
   return (
     <AuthContext.Provider value={{ userId, setUserId, authCode, setAuthCode }}>
       <OfflineNotice />
-      <NavigationContainer
-        theme={scheme === "dark" ? DarkTheme : navigationTheme}
-      >
+      <NavigationContainer theme={navigationTheme}>
         {userId && authCode ? <AppNavigator /> : <AuthNavigator />}
       </NavigationContainer>
     </AuthContext.Provider>
