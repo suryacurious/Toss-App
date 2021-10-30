@@ -1,3 +1,3 @@
-https://aboutreact.com/file-uploading-in-react-native/
-
-https://stackoverflow.com/questions/52936988/react-native-axios-trying-to-upload-image/64161651#64161651
+Keystore password: 89e7888f6e174c93923122874517888f
+Key alias:         QHN1cnlhY3VyaW91cy9Ub3Nz
+Key password:      19885e1d5262462aa833b609f6026030
