@@ -1,6 +1,7 @@
 import axios from "axios";
 import { DevSettings, NativeModules, ToastAndroid } from "react-native";
 import authStorage from "../auth/storage";
+import settings from "../config/settings";
 
 const logOutSeries = [401, 500];
 
@@ -11,7 +12,7 @@ const handler = async (
   replayed = false
 ) => {
   console.log("Got", notify, isAuth);
-  axios.defaults.baseURL = "https://uriic-toss-api.herokuapp.com/api";
+  axios.defaults.baseURL = settings.apiUrl;
   if (!isAuth) {
     // console.log("Adding auth data");
     axios.defaults.headers.common["Authorization"] =

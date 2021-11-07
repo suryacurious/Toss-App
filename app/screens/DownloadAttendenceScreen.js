@@ -1,8 +1,9 @@
 import React, { useEffect } from "react";
-import { StyleSheet } from "react-native";
+import { StyleSheet, Button, Linking } from "react-native";
 import { WebView } from "react-native-webview";
 import useState from "react-usestateref";
 import storage from "../auth/storage";
+import settings from "../config/settings";
 
 function DownloadAttendenceScreen({ navigation }) {
   const [Authorization, setAuthorization, AuthorizationRef] = useState("");
@@ -14,6 +15,12 @@ function DownloadAttendenceScreen({ navigation }) {
 
     setAuthorization(Authorization);
     setuserId(userId);
+
+    Linking.openURL(
+      `${settings.apiUrl}/attendence/download?Authorization=${AuthorizationRef.current}&userId=${userIdRef.current}`
+    ).catch((err) => {
+      console.error("Failed opening page because: ", err);
+    });
   };
 
   useEffect(() => {
@@ -22,16 +29,26 @@ function DownloadAttendenceScreen({ navigation }) {
 
   return (
     <>
-      {console.log(AuthorizationRef.current, userIdRef.current)}
       <WebView
         source={{
-          uri: "https://uriic-toss-api.herokuapp.com/api/attendence/download",
+          uri: `${settings.apiUrl}`,
           headers: {
-            Authorization: AuthorizationRef.current,
-            userId: userIdRef.current,
+            "Content-Type": "application/vnd.ms-excel",
           },
         }}
         sharedCookiesEnabled={true}
+        allowFileAccessFromFileURLs={true}
+        renderLoading={true}
+        pullToRefreshEnabled={true}
+        dataDetectorTypes={"all"}
+        javaScriptEnabled={true}
+        domStorageEnabled={true}
+        allowFileAccess={true}
+        allowingReadAccessToURL={true}
+        mixedContentMode={"always"}
+        onFileDownload={({ nativeEvent: { downloadUrl } }) =>
+          console.log(downloadUrl)
+        }
       />
     </>
   );

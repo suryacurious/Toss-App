@@ -14,7 +14,6 @@ import logger from "./app/utility/logger";
 LogBox.ignoreAllLogs();
 if (!__DEV__) {
   logger.start();
-  ToastAndroid.show("Welcome to Toss", ToastAndroid.SHORT);
 } else {
   ToastAndroid.show("Welcome to Dev Mode", ToastAndroid.SHORT);
 }
