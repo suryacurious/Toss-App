@@ -113,6 +113,17 @@ const deleteProjectMember = async (projid, delmemid) => {
   });
 };
 
+const deleteProject = async (projId) => {
+  return await handler({
+    method: "DELETE",
+    url: "/project/DeleteProject",
+    headers: {
+      projId,
+    },
+    data: {},
+  });
+};
+
 const addProjectTech = async (projid, add, tech) => {
   return await handler({
     method: "POST",
@@ -480,6 +491,7 @@ export default {
   allowRegistration,
   allowAttendence,
   delExpAcc,
+  deleteProject,
   isOnline,
   setFunds,
   delFunds,

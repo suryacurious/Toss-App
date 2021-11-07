@@ -1,18 +1,20 @@
-import {
-  Entypo, Feather, MaterialCommunityIcons
-} from "@expo/vector-icons";
+import { Entypo, Feather, MaterialCommunityIcons } from "@expo/vector-icons";
 import dayjs from "dayjs";
 import React, { useEffect } from "react";
 import {
-  Picker, RefreshControl,
-  ScrollView, StyleSheet, Text, TextInput,
-  TouchableNativeFeedback, View
+  Picker,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableNativeFeedback,
+  View,
 } from "react-native";
 import { Button } from "react-native-paper";
 import useState from "react-usestateref";
 import users from "../api/users";
 import colors from "../config/colors";
-
 
 function ViewProjectScreen({ navigation }) {
   const [refreshing, setRefreshing, refreshingRef] = useState(false);
@@ -178,6 +180,13 @@ function ViewProjectScreen({ navigation }) {
     setRefreshing(false);
   };
 
+  const handleDeleteProject = async (projId) => {
+    setRefreshing(true);
+    await users.deleteProject(projId);
+    await getAllProjectsData();
+    setRefreshing(false);
+  };
+
   useEffect(() => {
     loadOnInit();
   }, []);
@@ -249,6 +258,15 @@ function ViewProjectScreen({ navigation }) {
                   <Text style={styles.projectName}>
                     {selectProjectRef.current?.name}
                   </Text>
+                  <MaterialCommunityIcons
+                    name="delete"
+                    style={styles.projectPer}
+                    size={24}
+                    color="black"
+                    onPress={() => {
+                      handleDeleteProject(selectProjectRef.current?.id);
+                    }}
+                  />
                   <Feather
                     name="edit-3"
                     size={24}

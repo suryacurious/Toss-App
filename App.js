@@ -1,6 +1,6 @@
 import { DarkTheme, NavigationContainer } from "@react-navigation/native";
 import React, { useEffect, useState } from "react";
-import { LogBox } from "react-native";
+import { LogBox, ToastAndroid } from "react-native";
 import { useColorScheme } from "react-native-appearance";
 import authApi from "./app/api/auth";
 import AuthContext from "./app/auth/context";
@@ -12,7 +12,12 @@ import navigationTheme from "./app/navigation/navigationTheme";
 import logger from "./app/utility/logger";
 
 LogBox.ignoreAllLogs();
-logger.start();
+if (!__DEV__) {
+  logger.start();
+  ToastAndroid.show("Welcome to Toss", ToastAndroid.SHORT);
+} else {
+  ToastAndroid.show("Welcome to Dev Mode", ToastAndroid.SHORT);
+}
 
 export default function App() {
   const [userId, setUserId] = useState();
