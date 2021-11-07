@@ -3,7 +3,7 @@
     "name": "Toss",
     "slug": "Toss",
     "platforms": ["ios", "android", "web"],
-    "version": "1.0.2",
+    "version": "1.0.3",
     "orientation": "portrait",
     "icon": "./app/assets/icon.png",
     "splash": {
