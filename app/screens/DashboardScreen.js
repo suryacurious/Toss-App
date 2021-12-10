@@ -1,286 +1,283 @@
-import { MaterialCommunityIcons } from "@expo/vector-icons";
+import {MaterialCommunityIcons} from "@expo/vector-icons";
 import dayjs from "dayjs";
-import React, { useEffect } from "react";
-import {
-  RefreshControl,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
-import { Card } from "react-native-paper";
-import { Rating } from "react-native-ratings";
-import { Grid, LineChart, XAxis } from "react-native-svg-charts";
+import React, {useEffect} from "react";
+import {RefreshControl, ScrollView, StyleSheet, Text, View,} from "react-native";
+import {Card} from "react-native-paper";
+import {Rating} from "react-native-ratings";
+import {Grid, LineChart, XAxis} from "react-native-svg-charts";
 import users from "../api/users";
 import usersApi from "../api/users";
 import Screen from "../components/Screen";
 import colors from "../config/colors";
+import useNotifications from "../hooks/useNotifications";
 
-function DashboardScreen({ navigation }) {
-  const [refreshing, setRefreshing] = React.useState(true);
-  const [reload, setReload] = React.useState(false);
-  const [userDetails, setUserDetails] = React.useState({});
-  const [tasksN, settasksN] = React.useState([]);
-  const [tasksPerc, settasksPerc] = React.useState([]);
-  const [myProjects, setmyProjects] = React.useState([]);
+function DashboardScreen({navigation}) {
+    const [refreshing, setRefreshing] = React.useState(true);
+    const [reload, setReload] = React.useState(false);
+    const [userDetails, setUserDetails] = React.useState({});
+    const [tasksN, settasksN] = React.useState([]);
+    const [tasksPerc, settasksPerc] = React.useState([]);
+    const [myProjects, setmyProjects] = React.useState([]);
+    // console.log("Load On INit", refreshing, userDetails, myProjects);
 
-  // console.log("Load On INit", refreshing, userDetails, myProjects);
+    const userData = async () => {
+        await users.status();
+        const result = await usersApi.myData();
+        setUserDetails(result.data);
+        setRefreshing(false);
+    };
 
-  const userData = async () => {
-    await users.status();
-    const result = await usersApi.myData();
-    setUserDetails(result.data);
-    setRefreshing(false);
-  };
+    const getMyProjects = async () => {
+        await users.status();
+        const tasks = [];
+        const tasksPer = [];
+        const projects = await usersApi.myProjects();
+        projects?.data?.forEach((project) => {
+            project?.progress?.forEach((item) => {
+                tasks.push(item.taskname);
+                tasksPer.push(item.percentage);
+            });
+        });
 
-  const getMyProjects = async () => {
-    await users.status();
-    const tasks = [];
-    const tasksPer = [];
-    const projects = await usersApi.myProjects();
-    projects?.data?.forEach((project) => {
-      project?.progress?.forEach((item) => {
-        tasks.push(item.taskname);
-        tasksPer.push(item.percentage);
-      });
+        setmyProjects(projects?.data);
+        settasksN(tasks);
+        settasksPerc(tasksPer);
+    };
+
+    const addPunchIn = async () => {
+        setRefreshing(true);
+        await usersApi.punchIn();
+        setRefreshing(false);
+        setReload(!reload);
+    };
+
+    const addPunchOut = async () => {
+        setRefreshing(true);
+        await usersApi.punchOut();
+        setRefreshing(false);
+        setReload(!reload);
+    };
+
+    const onRefresh = React.useCallback(async () => {
+        setRefreshing(true);
+        await getMyProjects();
+        await userData();
+        setTimeout(() => {
+            setRefreshing(false);
+        }, 1000);
     });
 
-    setmyProjects(projects?.data);
-    settasksN(tasks);
-    settasksPerc(tasksPer);
-  };
+    useEffect(() => {
+        getMyProjects();
+        userData();
+    }, [reload]);
 
-  const addPunchIn = async () => {
-    setRefreshing(true);
-    await usersApi.punchIn();
-    setRefreshing(false);
-    setReload(!reload);
-  };
+    useNotifications();
 
-  const addPunchOut = async () => {
-    setRefreshing(true);
-    await usersApi.punchOut();
-    setRefreshing(false);
-    setReload(!reload);
-  };
+    return (
+        <ScrollView
+            key="root"
+            style={styles.container}
+            refreshControl={
+                <RefreshControl refreshing={refreshing} onRefresh={onRefresh}/>
+            }
+        >
+            <View key="items">
+                <React.Fragment key="main">
+                    <React.Fragment key="Punch">
+                        <Screen style={styles.screen}>
+                            <View style={styles.punchContainer}>
+                                <Card style={styles.punchIn} onPress={addPunchIn}>
+                                    <Card.Title
+                                        title="Punch In"
+                                        subtitle={
+                                            refreshing
+                                                ? "Loading..."
+                                                : typeof userDetails?.punchin === "string" ||
+                                                typeof userDetails?.punchin === "object"
+                                                ? dayjs(userDetails?.punchin || "Load").isValid()
+                                                    ? dayjs(userDetails?.punchin || "Load").format(
+                                                        "MMM D, YYYY h:mm a"
+                                                    )
+                                                    : "No record today"
+                                                : "No record today"
+                                        }
+                                    />
+                                </Card>
+                                <View style={{flex: 0.2}}/>
+                                <Card style={styles.punchOut} onPress={addPunchOut}>
+                                    <Card.Title
+                                        title="Punch Out"
+                                        subtitle={
+                                            refreshing
+                                                ? "Loading..."
+                                                : typeof userDetails?.punchout === "string" ||
+                                                typeof userDetails?.punchout === "object"
+                                                ? dayjs(userDetails?.punchout || "Load").isValid()
+                                                    ? dayjs(userDetails?.punchout || "Load").format(
+                                                        "MMM D, YYYY h:mm a"
+                                                    )
+                                                    : "No record today"
+                                                : "No record today"
+                                        }
+                                    />
+                                </Card>
+                            </View>
+                        </Screen>
+                    </React.Fragment>
 
-  const onRefresh = React.useCallback(async () => {
-    setRefreshing(true);
-    await getMyProjects();
-    await userData();
-    setTimeout(() => {
-      setRefreshing(false);
-    }, 1000);
-  });
+                    <React.Fragment key="Projects">
+                        <Card style={styles.projectContainer}>
+                            <Card.Title title="Projects Involved"/>
+                            {refreshing ? (
+                                <Text style={styles.projectName}>{"Loading ..."}</Text>
+                            ) : myProjects ? (
+                                myProjects?.map((project, idx) => (
+                                    <View
+                                        style={styles.projectItem}
+                                        key={`${project.name}_${idx} `}
+                                    >
+                                        <MaterialCommunityIcons
+                                            name={`alpha-${project.name
+                                                .charAt(0)
+                                                .toLowerCase()}-circle`}
+                                            size={24}
+                                            color="black"
+                                        />
+                                        <Text style={styles.projectName}>{project.name}</Text>
+                                        <Text style={styles.projectPer}>{`${
+                                            project?.total_progress.slice(-1)[0]?.percentage || 0
+                                        } %`}</Text>
+                                    </View>
+                                ))
+                            ) : (
+                                <Text>No Projects data !" </Text>
+                            )}
+                        </Card>
+                    </React.Fragment>
 
-  useEffect(() => {
-    getMyProjects();
-    userData();
-  }, [reload]);
+                    <React.Fragment key="Traits">
+                        <Card style={styles.projectContainer}>
+                            <Card.Title title="Traits"/>
+                            {refreshing ? (
+                                <Text style={styles.projectName}>{"Loading..."}</Text>
+                            ) : userDetails?.ratings ? (
+                                userDetails?.ratings?.map((rating, idx) => (
+                                    <React.Fragment key={`${rating.trait}_${idx}`}>
+                                        <View style={styles.projectItem}>
+                                            <MaterialCommunityIcons
+                                                name="professional-hexagon"
+                                                size={24}
+                                                color="black"
+                                            />
+                                            <Text style={styles.projectName}>{rating.trait}</Text>
+                                            <Rating
+                                                ratingCount={5}
+                                                startingValue={rating.level}
+                                                imageSize={20}
+                                                readonly
+                                            />
+                                        </View>
+                                        <Text style={styles.traitDesc}>{rating.desc}</Text>
+                                    </React.Fragment>
+                                ))
+                            ) : (
+                                <Text>No Traits data !" </Text>
+                            )}
+                        </Card>
+                    </React.Fragment>
 
-  return (
-    <ScrollView
-      key="root"
-      style={styles.container}
-      refreshControl={
-        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-      }
-    >
-      <View key="items">
-        <React.Fragment key="main">
-          <React.Fragment key="Punch">
-            <Screen style={styles.screen}>
-              <View style={styles.punchContainer}>
-                <Card style={styles.punchIn} onPress={addPunchIn}>
-                  <Card.Title
-                    title="Punch In"
-                    subtitle={
-                      refreshing
-                        ? "Loading..."
-                        : typeof userDetails?.punchin === "string" ||
-                          typeof userDetails?.punchin === "object"
-                        ? dayjs(userDetails?.punchin || "Load").isValid()
-                          ? dayjs(userDetails?.punchin || "Load").format(
-                              "MMM D, YYYY h:mm a"
-                            )
-                          : "No record today"
-                        : "No record today"
-                    }
-                  />
-                </Card>
-                <View style={{ flex: 0.2 }} />
-                <Card style={styles.punchOut} onPress={addPunchOut}>
-                  <Card.Title
-                    title="Punch Out"
-                    subtitle={
-                      refreshing
-                        ? "Loading..."
-                        : typeof userDetails?.punchout === "string" ||
-                          typeof userDetails?.punchout === "object"
-                        ? dayjs(userDetails?.punchout || "Load").isValid()
-                          ? dayjs(userDetails?.punchout || "Load").format(
-                              "MMM D, YYYY h:mm a"
-                            )
-                          : "No record today"
-                        : "No record today"
-                    }
-                  />
-                </Card>
-              </View>
-            </Screen>
-          </React.Fragment>
-
-          <React.Fragment key="Projects">
-            <Card style={styles.projectContainer}>
-              <Card.Title title="Projects Involved" />
-              {refreshing ? (
-                <Text style={styles.projectName}>{"Loading ..."}</Text>
-              ) : myProjects ? (
-                myProjects?.map((project, idx) => (
-                  <View
-                    style={styles.projectItem}
-                    key={`${project.name}_${idx} `}
-                  >
-                    <MaterialCommunityIcons
-                      name={`alpha-${project.name
-                        .charAt(0)
-                        .toLowerCase()}-circle`}
-                      size={24}
-                      color="black"
-                    />
-                    <Text style={styles.projectName}>{project.name}</Text>
-                    <Text style={styles.projectPer}>{`${
-                      project?.total_progress.slice(-1)[0]?.percentage || 0
-                    } %`}</Text>
-                  </View>
-                ))
-              ) : (
-                <Text>No Projects data !" </Text>
-              )}
-            </Card>
-          </React.Fragment>
-
-          <React.Fragment key="Traits">
-            <Card style={styles.projectContainer}>
-              <Card.Title title="Traits" />
-              {refreshing ? (
-                <Text style={styles.projectName}>{"Loading..."}</Text>
-              ) : userDetails?.ratings ? (
-                userDetails?.ratings?.map((rating, idx) => (
-                  <React.Fragment key={`${rating.trait}_${idx}`}>
-                    <View style={styles.projectItem}>
-                      <MaterialCommunityIcons
-                        name="professional-hexagon"
-                        size={24}
-                        color="black"
-                      />
-                      <Text style={styles.projectName}>{rating.trait}</Text>
-                      <Rating
-                        ratingCount={5}
-                        startingValue={rating.level}
-                        imageSize={20}
-                        readonly
-                      />
-                    </View>
-                    <Text style={styles.traitDesc}>{rating.desc}</Text>
-                  </React.Fragment>
-                ))
-              ) : (
-                <Text>No Traits data !" </Text>
-              )}
-            </Card>
-          </React.Fragment>
-
-          <React.Fragment key="Tasks Progress">
-            <Card style={styles.projectContainer}>
-              <Card.Title title="Tasks Progress" style={styles.graphHead} />
-              {refreshing ? (
-                <Text style={styles.projectName}>{"Loading..."}</Text>
-              ) : tasksPerc ? (
-                <View style={{ height: 200, padding: 20 }}>
-                  <LineChart
-                    style={{ flex: 1 }}
-                    data={tasksPerc}
-                    gridMin={0}
-                    contentInset={{ top: 10, bottom: 10 }}
-                    svg={{ stroke: "rgb(134, 65, 244)" }}
-                  >
-                    <Grid />
-                  </LineChart>
-                  <XAxis
-                    style={{ marginHorizontal: -10 }}
-                    data={tasksPerc}
-                    formatLabel={(value, index) => tasksN[index]}
-                    contentInset={{ left: 10, right: 10 }}
-                    svg={{ fontSize: 4, fill: "black" }}
-                  />
-                </View>
-              ) : (
-                <Text>No tasks progress data !" </Text>
-              )}
-            </Card>
-          </React.Fragment>
-        </React.Fragment>
-      </View>
-    </ScrollView>
-  );
+                    <React.Fragment key="Tasks Progress">
+                        <Card style={styles.projectContainer}>
+                            <Card.Title title="Tasks Progress" style={styles.graphHead}/>
+                            {refreshing ? (
+                                <Text style={styles.projectName}>{"Loading..."}</Text>
+                            ) : tasksPerc ? (
+                                <View style={{height: 200, padding: 20}}>
+                                    <LineChart
+                                        style={{flex: 1}}
+                                        data={tasksPerc}
+                                        gridMin={0}
+                                        contentInset={{top: 10, bottom: 10}}
+                                        svg={{stroke: "rgb(134, 65, 244)"}}
+                                    >
+                                        <Grid/>
+                                    </LineChart>
+                                    <XAxis
+                                        style={{marginHorizontal: -10}}
+                                        data={tasksPerc}
+                                        formatLabel={(value, index) => tasksN[index]}
+                                        contentInset={{left: 10, right: 10}}
+                                        svg={{fontSize: 4, fill: "black"}}
+                                    />
+                                </View>
+                            ) : (
+                                <Text>No tasks progress data !" </Text>
+                            )}
+                        </Card>
+                    </React.Fragment>
+                </React.Fragment>
+            </View>
+        </ScrollView>
+    );
 }
+
 const styles = StyleSheet.create({
-  screen: {
-    backgroundColor: colors.light,
-  },
-  graphHead: {
-    paddingBottom: 0,
-    flexDirection: "row",
-  },
-  graph: {
-    paddingVertical: 10,
-    paddingBottom: 5,
-    marginTop: 0,
-    height: 200,
-  },
-  punchContainer: {
-    flexDirection: "row",
-    padding: 15,
-  },
-  projectContainer: {
-    margin: 8,
-    borderRadius: 15,
-    overflow: "hidden",
-    padding: 8,
-    paddingBottom: 10,
-  },
-  traitDesc: {
-    color: colors.grey,
-    marginLeft: 45,
-    marginRight: 10,
-  },
-  projectItem: {
-    flexDirection: "row",
-    marginLeft: 10,
-    padding: 5,
-  },
-  projectName: {
-    flex: 1,
-    flexDirection: "row",
-    paddingLeft: 10,
-  },
-  projectPer: {
-    flex: 1,
-    flexDirection: "row",
-    alignItems: "flex-end",
-    alignContent: "flex-end",
-    alignSelf: "flex-end",
-    marginRight: 10,
-    textAlign: "right",
-  },
-  punchIn: {
-    flex: 1,
-    borderRadius: 15,
-  },
-  punchOut: {
-    flex: 1,
-    borderRadius: 15,
-  },
+    screen: {
+        backgroundColor: colors.light,
+    },
+    graphHead: {
+        paddingBottom: 0,
+        flexDirection: "row",
+    },
+    graph: {
+        paddingVertical: 10,
+        paddingBottom: 5,
+        marginTop: 0,
+        height: 200,
+    },
+    punchContainer: {
+        flexDirection: "row",
+        padding: 15,
+    },
+    projectContainer: {
+        margin: 8,
+        borderRadius: 15,
+        overflow: "hidden",
+        padding: 8,
+        paddingBottom: 10,
+    },
+    traitDesc: {
+        color: colors.grey,
+        marginLeft: 45,
+        marginRight: 10,
+    },
+    projectItem: {
+        flexDirection: "row",
+        marginLeft: 10,
+        padding: 5,
+    },
+    projectName: {
+        flex: 1,
+        flexDirection: "row",
+        paddingLeft: 10,
+    },
+    projectPer: {
+        flex: 1,
+        flexDirection: "row",
+        alignItems: "flex-end",
+        alignContent: "flex-end",
+        alignSelf: "flex-end",
+        marginRight: 10,
+        textAlign: "right",
+    },
+    punchIn: {
+        flex: 1,
+        borderRadius: 15,
+    },
+    punchOut: {
+        flex: 1,
+        borderRadius: 15,
+    },
 });
 export default DashboardScreen;

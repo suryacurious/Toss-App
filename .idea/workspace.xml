@@ -2,22 +2,16 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="a739345f-f5e8-45d1-b43f-b96df9ab5a77" name="Default Changelist" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/App.js" beforeDir="false" afterPath="$PROJECT_DIR$/App.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Play store/512x512.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/Play store/512x512.jpg" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app.json" beforeDir="false" afterPath="$PROJECT_DIR$/app.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/api/users.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/users.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/assets/icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/app/assets/icon.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/auth/useAuth.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/auth/useAuth.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/AccordionList.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/AccordionList.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/Button.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/Button.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/Popupbar.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/Popupbar.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/components/ScreenTitle.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/components/ScreenTitle.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/hooks/useApi.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/hooks/useApi.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/navigation/AccountNavigator.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/navigation/AccountNavigator.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/hooks/useNotifications.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/hooks/useNotifications.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/navigation/AppNavigator.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/navigation/AppNavigator.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/navigation/AuthNavigator.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/navigation/AuthNavigator.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/AccountScreen.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/AccountScreen.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/ListingsScreen.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/ListingsScreen.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/LoginScreen.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/LoginScreen.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/RegisterScreen.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/RegisterScreen.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/WelcomeScreen.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/WelcomeScreen.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/DashboardScreen.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/DashboardScreen.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -46,6 +40,22 @@
     <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
     <property name="WebServerToolWindowFactoryState" value="false" />
     <property name="aspect.path.notification.shown" value="true" />
+    <property name="com.intellij.ide.scratch.LRUPopupBuilder$1/New Scratch File" value="TEXT&#10;JSON5" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/../../../Projects/sptoolAPI" />
+    <property name="nodejs_package_manager_path" value="npm" />
+  </component>
+  <component name="RunManager">
+    <configuration default="true" type="ArquillianJUnit" factoryName="" nameIsGenerated="true">
+      <option name="arquillianRunConfiguration">
+        <value>
+          <option name="containerStateName" value="" />
+        </value>
+      </option>
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
@@ -56,6 +66,7 @@
       <option name="presentableId" value="Default" />
       <updated>1635082919235</updated>
       <workItem from="1635082938973" duration="737000" />
+      <workItem from="1639115244817" duration="16894000" />
     </task>
     <servers />
   </component>

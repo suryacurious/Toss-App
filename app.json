@@ -2,8 +2,12 @@
   "expo": {
     "name": "Toss",
     "slug": "Toss",
-    "platforms": ["ios", "android", "web"],
-    "version": "1.0.3",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "version": "2.0.0",
     "orientation": "portrait",
     "icon": "./app/assets/icon.png",
     "splash": {
@@ -16,7 +20,15 @@
         "expo-image-picker",
         {
           "photosPermission": "The app require accesses your photos",
-          "cameraPermission" : "The app require accesses your photos"
+          "cameraPermission": "The app require accesses your photos"
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./app/assets/icon.png",
+          "color": "#ffffff",
+          "sounds": []
         }
       ]
     ],
@@ -28,16 +40,18 @@
     "updates": {
       "fallbackToCacheTimeout": 0
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.surya.toss",
-      "buildNumber": "1.0.0",
+      "buildNumber": "2.0.0",
       "userInterfaceStyle": "automatic"
     },
     "android": {
       "package": "com.surya.toss",
-      "versionCode": 2
+      "versionCode": 3
     },
     "description": "Operations application for URIIC",
     "notification": {
