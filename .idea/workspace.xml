@@ -1,19 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="a739345f-f5e8-45d1-b43f-b96df9ab5a77" name="Default Changelist" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/App.js" beforeDir="false" afterPath="$PROJECT_DIR$/App.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Play store/512x512.jpg" beforeDir="false" afterPath="$PROJECT_DIR$/Play store/512x512.jpg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app.json" beforeDir="false" afterPath="$PROJECT_DIR$/app.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/api/users.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/users.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/assets/icon.png" beforeDir="false" afterPath="$PROJECT_DIR$/app/assets/icon.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/hooks/useNotifications.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/hooks/useNotifications.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/navigation/AppNavigator.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/navigation/AppNavigator.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/DashboardScreen.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/DashboardScreen.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-    </list>
+    <list default="true" id="a739345f-f5e8-45d1-b43f-b96df9ab5a77" name="Default Changelist" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -44,19 +32,6 @@
     <property name="last_opened_file_path" value="$PROJECT_DIR$/../../../Projects/sptoolAPI" />
     <property name="nodejs_package_manager_path" value="npm" />
   </component>
-  <component name="RunManager">
-    <configuration default="true" type="ArquillianJUnit" factoryName="" nameIsGenerated="true">
-      <option name="arquillianRunConfiguration">
-        <value>
-          <option name="containerStateName" value="" />
-        </value>
-      </option>
-      <option name="TEST_OBJECT" value="class" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
-  </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -66,7 +41,8 @@
       <option name="presentableId" value="Default" />
       <updated>1635082919235</updated>
       <workItem from="1635082938973" duration="737000" />
-      <workItem from="1639115244817" duration="16894000" />
+      <workItem from="1639115244817" duration="16922000" />
+      <workItem from="1639143403256" duration="3000" />
     </task>
     <servers />
   </component>

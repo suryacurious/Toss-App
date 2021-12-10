@@ -29,7 +29,7 @@ export default useNotifications = (notificationListener) => {
 
         // Notifications.addNotificationReceivedListener(notification => console.log(notification));
         Notifications.addNotificationResponseReceivedListener(notification => {
-            console.log(notification);
+            console.log("notification", notification, notificationListener);
             navigate.navigate('Account');
         });
     }, []);
