@@ -1,7 +1,7 @@
 import {MaterialCommunityIcons} from "@expo/vector-icons";
 import dayjs from "dayjs";
 import React, {useEffect} from "react";
-import {RefreshControl, ScrollView, StyleSheet, Text, View,} from "react-native";
+import {Alert, Linking, RefreshControl, ScrollView, StyleSheet, Text, ToastAndroid, View,} from "react-native";
 import {Card} from "react-native-paper";
 import {Rating} from "react-native-ratings";
 import {Grid, LineChart, XAxis} from "react-native-svg-charts";
@@ -10,6 +10,7 @@ import usersApi from "../api/users";
 import Screen from "../components/Screen";
 import colors from "../config/colors";
 import useNotifications from "../hooks/useNotifications";
+import * as Location from 'expo-location';
 
 function DashboardScreen({navigation}) {
     const [refreshing, setRefreshing] = React.useState(true);
@@ -18,7 +19,71 @@ function DashboardScreen({navigation}) {
     const [tasksN, settasksN] = React.useState([]);
     const [tasksPerc, settasksPerc] = React.useState([]);
     const [myProjects, setmyProjects] = React.useState([]);
+
+    const [location, setLocation] = React.useState(null);
+    const [errorMsg, setErrorMsg] = React.useState(null);
+
+
     // console.log("Load On INit", refreshing, userDetails, myProjects);
+
+    function distance(lat2, lon2, unit) {
+        const lat1 = 16.5777;
+        const lon1 = 80.8743;
+
+        console.log("recieved", lat2, lon2);
+
+        if ((lat1 === lat2) && (lon1 === lon2)) {
+            return 0;
+        } else {
+            const radlat1 = Math.PI * lat1 / 180;
+            const radlat2 = Math.PI * lat2 / 180;
+            const theta = lon1 - lon2;
+            const radtheta = Math.PI * theta / 180;
+            let dist = Math.sin(radlat1) * Math.sin(radlat2) +
+                Math.cos(radlat1) * Math.cos(radlat2) * Math.cos(radtheta);
+            if (dist > 1) {
+                dist = 1;
+            }
+            dist = Math.acos(dist);
+            dist = dist * 180 / Math.PI;
+            dist = dist * 60 * 1.1515;
+            if (unit === "K") {
+                dist = dist * 1.609344;
+            }
+            if (unit === "N") {
+                dist = dist * 0.8684;
+            }
+            return dist;
+        }
+    }
+
+    const getLocation = async () => {
+        try {
+            let fst = await Location.requestForegroundPermissionsAsync();
+            console.log(fst);
+            if (fst?.status !== 'granted') {
+                setErrorMsg('Permission to access location was denied');
+                Alert.alert("Permission Denied", "You need to enable location access to Punch", [
+                    {
+                        text: 'Open Settings',
+                        onPress: async () => {
+                            await Linking.openSettings();
+                        },
+                        style: 'cancel',
+                    },
+                    {text: "Deny", onPress: () => console.log('Denied')},
+                ]);
+                return;
+            }
+            let location = await Location.getCurrentPositionAsync({});
+            setLocation(location);
+            setErrorMsg(null);
+            console.log("location", location);
+        } catch (e) {
+            console.error(e);
+            await Location.getCurrentPositionAsync({});
+        }
+    };
 
     const userData = async () => {
         await users.status();
@@ -45,10 +110,24 @@ function DashboardScreen({navigation}) {
     };
 
     const addPunchIn = async () => {
-        setRefreshing(true);
-        await usersApi.punchIn();
-        setRefreshing(false);
-        setReload(!reload);
+        let text = 'Waiting..';
+        if (errorMsg) {
+            text = errorMsg;
+            await getLocation();
+        } else if (location) {
+            text = JSON.parse(JSON.stringify(location));
+        }
+        console.log(text);
+        let area = distance(text?.coords?.latitude, text?.coords?.longitude, "K");
+        console.log("area", area);
+        if (area > 0 && area <= 2) {
+            setRefreshing(true);
+            await usersApi.punchIn();
+            setRefreshing(false);
+            setReload(!reload);
+        } else {
+            ToastAndroid.show("Your location is not at URIIC 🧑🏿‍💻", ToastAndroid.LONG);
+        }
     };
 
     const addPunchOut = async () => {
@@ -70,6 +149,7 @@ function DashboardScreen({navigation}) {
     useEffect(() => {
         getMyProjects();
         userData();
+        getLocation();
     }, [reload]);
 
     useNotifications();
