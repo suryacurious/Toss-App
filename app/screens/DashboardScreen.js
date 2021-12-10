@@ -61,23 +61,25 @@ function DashboardScreen({navigation}) {
         try {
             let fst = await Location.requestForegroundPermissionsAsync();
             console.log(fst);
-            if (fst?.status !== 'granted') {
-                setErrorMsg('Permission to access location was denied');
-                Alert.alert("Permission Denied", "You need to enable location access to Punch", [
-                    {
-                        text: 'Open Settings',
-                        onPress: async () => {
-                            await Linking.openSettings();
-                        },
-                        style: 'cancel',
-                    },
-                    {text: "Deny", onPress: () => console.log('Denied')},
-                ]);
-                return;
-            }
             let location = await Location.getCurrentPositionAsync({});
-            setLocation(location);
-            setErrorMsg(null);
+            if (location) {
+                setLocation(location);
+                setErrorMsg(null);
+            } else {
+                if (fst?.status !== 'granted') {
+                    setErrorMsg('Permission to access location was denied');
+                    Alert.alert("Permission Denied", "You need to enable location access to Punch", [
+                        {
+                            text: 'Open Settings',
+                            onPress: async () => {
+                                await Linking.openSettings();
+                            },
+                            style: 'cancel',
+                        },
+                        {text: "Deny", onPress: () => console.log('Denied')},
+                    ]);
+                }
+            }
             console.log("location", location);
         } catch (e) {
             console.error(e);
