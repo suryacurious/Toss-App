@@ -1,13 +1,13 @@
 {
   "expo": {
-    "name": "Toss",
+    "name": "TOSS",
     "slug": "Toss",
     "platforms": [
       "ios",
       "android",
       "web"
     ],
-    "version": "2.0.1",
+    "version": "2.0.2",
     "orientation": "portrait",
     "icon": "./app/assets/icon.png",
     "splash": {
@@ -57,7 +57,7 @@
     },
     "android": {
       "package": "com.surya.toss",
-      "versionCode": 4,
+      "versionCode": 5,
       "permissions": [
         "ACCESS_COARSE_LOCATION",
         "ACCESS_FINE_LOCATION",

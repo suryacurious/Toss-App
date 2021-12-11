@@ -62,7 +62,7 @@ function DashboardScreen({navigation}) {
             let fst = await Location.requestForegroundPermissionsAsync();
             console.log(fst);
             let location = await Location.getCurrentPositionAsync({});
-            if (location) {
+            if (location?.coords?.latitude && location?.coords?.longitude) {
                 setLocation(location);
                 setErrorMsg(null);
             } else {
@@ -128,7 +128,7 @@ function DashboardScreen({navigation}) {
             setRefreshing(false);
             setReload(!reload);
         } else {
-            ToastAndroid.show("Your location is not at URIIC 🧑🏿‍💻", ToastAndroid.LONG);
+            ToastAndroid.show(`Your location is ${text?.coords?.latitude} , ${text?.coords?.longitude} not at URIIC 🧑🏿‍💻`, ToastAndroid.LONG);
         }
     };
 
