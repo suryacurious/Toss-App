@@ -57,28 +57,41 @@ function DashboardScreen({navigation}) {
         }
     }
 
+
+    const promptLocationForce = () => {
+        Alert.alert(
+            "Permission Denied",
+            "You need to enable location access to Punch",
+            [
+                {
+                    text: 'Open Settings', onPress: async () => {
+                        await Linking.openSettings();
+                    }
+                },
+                {text: "Deny", onPress: () => console.log('Denied Loc. Permission')}
+            ],
+            {cancelable: false}
+        );
+    };
+
     const getLocation = async () => {
         try {
             let fst = await Location.requestForegroundPermissionsAsync();
             console.log(fst);
-            let location = await Location.getCurrentPositionAsync({});
-            if (location?.coords?.latitude && location?.coords?.longitude) {
+            let location = await Location.getCurrentPositionAsync({}).catch((e) => {
+                promptLocationForce();
+            });
+
+            if (fst?.status !== 'granted') {
+                setErrorMsg('Permission to access location was denied');
+                promptLocationForce();
+                return;
+            }
+
+            if (location?.coords?.latitude?.toString()?.length > 0 &&
+                location?.coords?.longitude.toString()?.length > 0) {
                 setLocation(location);
                 setErrorMsg(null);
-            } else {
-                if (fst?.status !== 'granted') {
-                    setErrorMsg('Permission to access location was denied');
-                    Alert.alert("Permission Denied", "You need to enable location access to Punch", [
-                        {
-                            text: 'Open Settings',
-                            onPress: async () => {
-                                await Linking.openSettings();
-                            },
-                            style: 'cancel',
-                        },
-                        {text: "Deny", onPress: () => console.log('Denied')},
-                    ]);
-                }
             }
             console.log("location", location);
         } catch (e) {
@@ -116,6 +129,7 @@ function DashboardScreen({navigation}) {
         if (errorMsg) {
             text = errorMsg;
             await getLocation();
+            return;
         } else if (location) {
             text = JSON.parse(JSON.stringify(location));
         }
@@ -128,7 +142,7 @@ function DashboardScreen({navigation}) {
             setRefreshing(false);
             setReload(!reload);
         } else {
-            ToastAndroid.show(`Your location is ${text?.coords?.latitude} , ${text?.coords?.longitude} not at URIIC 🧑🏿‍💻`, ToastAndroid.LONG);
+            ToastAndroid.show(`Your location ${text?.coords?.latitude} , ${text?.coords?.longitude} is not at URIIC 🧑🏿‍💻`, ToastAndroid.LONG);
         }
     };
 
