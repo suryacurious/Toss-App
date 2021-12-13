@@ -147,10 +147,26 @@ function DashboardScreen({navigation}) {
     };
 
     const addPunchOut = async () => {
-        setRefreshing(true);
-        await usersApi.punchOut();
-        setRefreshing(false);
-        setReload(!reload);
+
+        let text = 'Waiting..';
+        if (errorMsg) {
+            text = errorMsg;
+            await getLocation();
+            return;
+        } else if (location) {
+            text = JSON.parse(JSON.stringify(location));
+        }
+        console.log(text);
+        let area = distance(text?.coords?.latitude, text?.coords?.longitude, "K");
+        console.log("area", area);
+        if (area > 0 && area <= 2) {
+            setRefreshing(true);
+            await usersApi.punchOut();
+            setRefreshing(false);
+            setReload(!reload);
+        } else {
+            ToastAndroid.show(`Your location ${text?.coords?.latitude} , ${text?.coords?.longitude} is not at URIIC 🧑🏿‍💻`, ToastAndroid.LONG);
+        }
     };
 
     const onRefresh = React.useCallback(async () => {
