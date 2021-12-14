@@ -2,18 +2,8 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="a739345f-f5e8-45d1-b43f-b96df9ab5a77" name="Default Changelist" comment="refactor ui of location">
-      <change afterPath="$PROJECT_DIR$/app/components/Email2Name.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/api/users.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/api/users.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/AddProjectProgressScreen.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/AddProjectProgressScreen.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/EquipmentsUsageScreen.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/EquipmentsUsageScreen.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/ManageUsersScreen.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/ManageUsersScreen.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/ProjectEquipmentsScreen.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/ProjectEquipmentsScreen.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/ReturnedEquipmentsScreen.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/ReturnedEquipmentsScreen.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/UserProfileScreen.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/UserProfileScreen.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/ViewEquipmentsScreen.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/ViewEquipmentsScreen.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/ViewProjectScreen.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/ViewProjectScreen.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/ViewPurchaseScreen.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/ViewPurchaseScreen.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app.json" beforeDir="false" afterPath="$PROJECT_DIR$/app.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
