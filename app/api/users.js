@@ -77,6 +77,19 @@ const setProjectStatus = async (projId, status) => {
     });
 };
 
+const email2Name = async (email) => {
+    console.log("got email 2", email);
+    return await handler({
+            method: "GET",
+            url: "/auth/email2name",
+            params: {
+                email
+            },
+        },
+        false,
+        true);
+};
+
 const changeProjectLead = async (projid, teamlead) => {
     return await handler({
         method: "PUT",
@@ -481,6 +494,7 @@ const delRoles = async (add, roleName) => {
 
 export default {
     myData,
+    email2Name,
     punchIn,
     getFunds,
     getParams,

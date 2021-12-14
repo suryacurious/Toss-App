@@ -226,7 +226,7 @@ function AddProjectProgressScreen({ navigation }) {
                     />
                   </View>
                 ) : (
-                  <Text>No tasks progress data !" </Text>
+                  <Text style={{paddingLeft:19}}>No tasks progress data !" </Text>
                 )}
               </Card>
             </React.Fragment>
@@ -279,7 +279,7 @@ const styles = StyleSheet.create({
     padding: 10,
     backgroundColor: colors.light,
   },
-  picker: { flex: 1, flexDirection: "row", minWidth: 180, maxWidth: 180 },
+  picker: { flex: 1, flexDirection: "row", minWidth:'41.5%', maxWidth: '41.5%', minHeight:35,maxHeight:35},
   projectContainer: {
     margin: 8,
     borderRadius: 15,
@@ -313,6 +313,7 @@ const styles = StyleSheet.create({
     marginRight: 10,
   },
   graphHead: {
+    paddingLeft: 6,
     fontWeight: "bold",
   },
 });

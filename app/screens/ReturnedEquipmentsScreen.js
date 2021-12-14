@@ -42,6 +42,7 @@ import client from "../api/client";
 import ActivityIndicator from "../components/ActivityIndicator";
 import users from "../api/users";
 import AppModel from "../components/Model";
+import Email2Name from "../components/Email2Name";
 
 function ReturnedEquipmentsScreen(props) {
   const [progress, setProgress, progressRef] = useState(100);
@@ -94,21 +95,30 @@ function ReturnedEquipmentsScreen(props) {
                         size={24}
                         color="black"
                       />
-                      <Text style={styles.puser}>
-                        {`${project?.quantity} ${project?.item}`}{" "}
-                        {project?.quantity > 1 ? "are " : "is "}
-                        {`returned from project ${project?.projectid} to ${
-                          project?.returnedTo
-                        } on ${dayjs(project?.recordTime).format(
-                          "MMM D, YYYY h:mm a"
-                        )}`}
-                      </Text>
+                      {/*<Text style={styles.puser}>*/}
+                      {/*  {`${project?.quantity} ${project?.item}`}{" "}*/}
+                      {/*  {project?.quantity > 1 ? "are " : "is "}*/}
+                      {/*  {`returned from project ${project?.projectid} to ${*/}
+                      {/*    project?.returnedTo*/}
+                      {/*  } on ${dayjs(project?.recordTime).format(*/}
+                      {/*    "MMM D, YYYY h:mm a"*/}
+                      {/*  )}`}*/}
+                      {/*</Text>*/}
+
+                      <Email2Name
+                          style={styles.puser}
+                          preText={
+                            `${project?.quantity} ${project?.item} ${project?.quantity > 1 ? "are " : "is "} returned from project ${project?.projectid} to`}
+                          email={project?.returnedTo}
+                          postText={`on ${dayjs(project?.recordTime).format("MMM D, YYYY h:mm a")}`}
+                      />
+
                     </View>
                   </Card>
                 );
               })
             ) : (
-              <Text style={styles.npu}>No equipments made ! </Text>
+              <Text style={styles.npu}>No equipments returned ! </Text>
             )
           ) : (
             <Text style={styles.npu}>Loading... </Text>

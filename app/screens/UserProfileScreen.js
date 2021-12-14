@@ -71,21 +71,21 @@ function UserProfileScreen({ navigation }) {
         })
       );
     }
-    if (key === "mfa") {
-      const x = await users.updateUser(
-        JSON.stringify({
-          email: selectUserRef.current?.email,
-          mfa: value,
-          active: selectUserRef.current?.active,
-        }),
-        (notify = !value)
-      );
-      if (x?.status === 200 && value) {
-        setShowQR(true);
-        setqrSecret(x?.data?.message);
-        setqrUrl(x?.data?.nextActions);
-      }
-    }
+    // if (key === "mfa") {
+    //   const x = await users.updateUser(
+    //     JSON.stringify({
+    //       email: selectUserRef.current?.email,
+    //       mfa: value,
+    //       active: selectUserRef.current?.active,
+    //     }),
+    //     (notify = !value)
+    //   );
+    //   if (x?.status === 200 && value) {
+    //     setShowQR(true);
+    //     setqrSecret(x?.data?.message);
+    //     setqrUrl(x?.data?.nextActions);
+    //   }
+    // }
     if (key === "password") {
       await users.updateUser(
         JSON.stringify({
@@ -334,60 +334,61 @@ function UserProfileScreen({ navigation }) {
               </Text>
             </View>
 
-            <View style={styles.projectItem} key={"MFA"}>
-              <Text style={styles.projectName}>Two Step Verification</Text>
-              <Switch
-                trackColor={{ false: "#767577", true: "#81b0ff" }}
-                thumbColor={selectUserRef.current?.mfa ? "#f5dd4b" : "#f4f3f4"}
-                ios_backgroundColor="#3e3e3e"
-                onValueChange={(value) => {
-                  console.log(value);
-                  handleUserDataChange("mfa", value);
-                }}
-                value={selectUserRef.current?.mfa}
-              />
-            </View>
+            {/*<View style={styles.projectItem} key={"MFA"}>*/}
+            {/*  <Text style={styles.projectName}>Two Step Verification</Text>*/}
+            {/*  <Switch*/}
+            {/*    trackColor={{ false: "#767577", true: "#81b0ff" }}*/}
+            {/*    thumbColor={selectUserRef.current?.mfa ? "#f5dd4b" : "#f4f3f4"}*/}
+            {/*    ios_backgroundColor="#3e3e3e"*/}
+            {/*    onValueChange={(value) => {*/}
+            {/*      console.log(value);*/}
+            {/*      handleUserDataChange("mfa", value);*/}
+            {/*    }}*/}
+            {/*    value={selectUserRef.current?.mfa}*/}
+            {/*  />*/}
+            {/*</View>*/}
 
-            {selectUserRef.current?.secret !== "no Secret" && (
-              <View style={styles.projectItem} key={"Secure Key"}>
-                <Text style={styles.projectName}>Secret Key</Text>
-                <TouchableOpacity
-                  style={styles.projectPer}
-                  onPress={() => {
-                    Linking.openURL(
-                      "otpauth://totp/TOSS:" +
-                        selectUserRef.current?.email +
-                        "?secret=" +
-                        selectUserRef.current?.secret
-                    );
-                  }}
-                >
-                  <MaterialCommunityIcons
-                    style={styles.projectPer}
-                    name="shield-link-variant"
-                    size={24}
-                    color="black"
-                  />
-                </TouchableOpacity>
-                <TouchableOpacity
-                  style={styles.projectPer}
-                  onPress={() => {
-                    Clipboard.setString(selectUserRef.current?.secret);
-                    ToastAndroid.show(
-                      "Copied" + selectUserRef.current?.secret,
-                      ToastAndroid.SHORT
-                    );
-                  }}
-                >
-                  <Entypo
-                    name="copy"
-                    size={24}
-                    color="black"
-                    style={styles.copyIcon}
-                  />
-                </TouchableOpacity>
-              </View>
-            )}
+            {/*{selectUserRef.current?.secret !== "no Secret" && (*/}
+            {/*  <View style={styles.projectItem} key={"Secure Key"}>*/}
+            {/*    <Text style={styles.projectName}>Secret Key</Text>*/}
+            {/*    <TouchableOpacity*/}
+            {/*      style={styles.projectPer}*/}
+            {/*      onPress={() => {*/}
+            {/*        Linking.openURL(*/}
+            {/*          "otpauth://totp/TOSS:" +*/}
+            {/*            selectUserRef.current?.email +*/}
+            {/*            "?secret=" +*/}
+            {/*            selectUserRef.current?.secret*/}
+            {/*        );*/}
+            {/*      }}*/}
+            {/*    >*/}
+            {/*      <MaterialCommunityIcons*/}
+            {/*        style={styles.projectPer}*/}
+            {/*        name="shield-link-variant"*/}
+            {/*        size={24}*/}
+            {/*        color="black"*/}
+            {/*      />*/}
+            {/*    </TouchableOpacity>*/}
+            {/*    <TouchableOpacity*/}
+            {/*      style={styles.projectPer}*/}
+            {/*      onPress={() => {*/}
+            {/*        Clipboard.setString(selectUserRef.current?.secret);*/}
+            {/*        ToastAndroid.show(*/}
+            {/*          "Copied" + selectUserRef.current?.secret,*/}
+            {/*          ToastAndroid.SHORT*/}
+            {/*        );*/}
+            {/*      }}*/}
+            {/*    >*/}
+            {/*      <Entypo*/}
+            {/*        name="copy"*/}
+            {/*        size={24}*/}
+            {/*        color="black"*/}
+            {/*        style={styles.copyIcon}*/}
+            {/*      />*/}
+            {/*    </TouchableOpacity>*/}
+            {/*  </View>*/}
+            {/*)}*/}
+
 
             <View style={styles.projectItem} key={`User Branch`}>
               <Text style={styles.projectName}>User Branch</Text>
@@ -420,7 +421,7 @@ const styles = StyleSheet.create({
     padding: 10,
     backgroundColor: colors.light,
   },
-  picker: { flex: 1, flexDirection: "row", minWidth: 180, maxWidth: 180 },
+  picker: { flex: 1, flexDirection: "row", minWidth: 150, maxWidth: 150 },
   projectContainer: {
     margin: 8,
     borderRadius: 15,
