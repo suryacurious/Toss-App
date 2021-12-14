@@ -11,6 +11,7 @@ import Screen from "../components/Screen";
 import colors from "../config/colors";
 import useNotifications from "../hooks/useNotifications";
 import * as Location from 'expo-location';
+import useState from "react-usestateref";
 
 function DashboardScreen({navigation}) {
     const [refreshing, setRefreshing] = React.useState(true);
@@ -21,6 +22,7 @@ function DashboardScreen({navigation}) {
     const [myProjects, setmyProjects] = React.useState([]);
 
     const [location, setLocation] = React.useState(null);
+    const [prompted, setPrompted, promptedRef] = useState(false);
     const [errorMsg, setErrorMsg] = React.useState(null);
 
 
@@ -58,41 +60,57 @@ function DashboardScreen({navigation}) {
     }
 
 
-    const promptLocationForce = () => {
+    const promptLocationForce = async (initial = false) => {
         Alert.alert(
-            "Permission Denied",
-            "You need to enable location access to Punch",
-            [
+            "Location Access Required",
+            "TOSS collects location data to enable Punch feature," +
+            " even when the app is closed or not in use.",
+            initial === false ? [
                 {
                     text: 'Open Settings', onPress: async () => {
                         await Linking.openSettings();
                     }
                 },
                 {text: "Deny", onPress: () => console.log('Denied Loc. Permission')}
+            ] : [
+                {
+                    text: 'OK', onPress: async () => {
+                        console.log('Prompted User');
+                        setPrompted(true);
+                        await getLocation();
+                    }
+                },
             ],
             {cancelable: false}
         );
     };
 
     const getLocation = async () => {
+        console.log("promptedRef.current", promptedRef.current);
         try {
-            let fst = await Location.requestForegroundPermissionsAsync();
-            console.log(fst);
-            let location = await Location.getCurrentPositionAsync({}).catch((e) => {
-                promptLocationForce();
-            });
+            if (promptedRef.current === true) {
+                let fst = await Location.requestForegroundPermissionsAsync();
+                console.log(fst);
+                let location = await Location.getCurrentPositionAsync({})
+                    .catch(async (e) => {
+                        await promptLocationForce();
+                    });
 
-            if (fst?.status !== 'granted') {
-                setErrorMsg('Permission to access location was denied');
-                promptLocationForce();
-                return;
+                if (fst?.status !== 'granted') {
+                    setErrorMsg('Permission to access location was denied');
+                    await promptLocationForce();
+                    return;
+                }
+
+                if (location?.coords?.latitude?.toString()?.length > 0 &&
+                    location?.coords?.longitude.toString()?.length > 0) {
+                    setLocation(location);
+                    setErrorMsg(null);
+                }
+            } else {
+                await promptLocationForce(true);
             }
 
-            if (location?.coords?.latitude?.toString()?.length > 0 &&
-                location?.coords?.longitude.toString()?.length > 0) {
-                setLocation(location);
-                setErrorMsg(null);
-            }
             console.log("location", location);
         } catch (e) {
             console.error(e);
@@ -182,7 +200,7 @@ function DashboardScreen({navigation}) {
         getMyProjects();
         userData();
         getLocation();
-    }, [reload]);
+    }, [reload, prompted]);
 
     useNotifications();
 
