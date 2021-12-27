@@ -38,6 +38,37 @@ export default useNotifications = (notificationListener) => {
         const result = await usersApi.myData();
         setcurrentUser(result.data);
     };
+    //
+    // const modifySubscription = (
+    //     pushToken: string,
+    //     isActive: boolean,
+    //     setIsSubscribed: (isSubscribed: boolean) => void
+    // ) =>
+    //     firebaseApp
+    //         .database()
+    //         .ref(`subscriptions/${getSubscriptionKey(pushToken)}`)
+    //         .set({active: isActive, token: pushToken})
+    //         .then(() => setIsSubscribed(isActive));
+    //
+    //
+    // const retrieveSubscription = (
+    //     pushToken: string,
+    //     setIsSubscribed: (isSubscribed: boolean) => void
+    // ) =>
+    //     firebaseApp
+    //         .database()
+    //         .ref(`subscriptions/${getSubscriptionKey(pushToken)}`)
+    //         .once('value')
+    //         .then((subscriptionSnapshot) => {
+    //             const subscription = subscriptionSnapshot.val();
+    //             setIsSubscribed(subscription && subscription.active);
+    //         });
+    //
+    //  const testSubscription = (pushToken: string) =>
+    //     fetch(`FIREBASE_FUNCTION_URL?token=${pushToken}`);
+    //
+    // const getSubscriptionKey = (expoPushToken) =>
+    //     expoPushToken.split('[')[1].replace(/\]/g, '');
 
     const addNotificationID = async (value) => {
         console.log("Expo token =>", value.toString(), "Existing token => ", (currentUserRef.current?.notificationId));
@@ -64,7 +95,7 @@ export default useNotifications = (notificationListener) => {
                 finalStatus = status;
             }
             if (finalStatus !== 'granted') {
-                alert('Failed to get push token for push notification!');
+                alert('Failed to register for push notification!');
                 return;
             }
             token = (await Notifications.getExpoPushTokenAsync()).data;

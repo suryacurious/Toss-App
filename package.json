@@ -5,7 +5,12 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "eject": "expo eject"
+    "eject": "expo eject",
+    "publish:prod": "expo publish --release-channel prod",
+    "publish:dev": "expo publish --release-channel dev",
+    "build:prod": "expo build:android --release-channel prod",
+    "build:dev": "expo build:android --release-channel dev",
+    "dev": "set APP_VARIANT=development && expo start"
   },
   "dependencies": {
     "@bugsnag/expo": "^7.13.2",
@@ -52,7 +57,9 @@
     "react-navigation": "^4.0.6",
     "react-navigation-stack": "^1.9.0",
     "react-usestateref": "^1.0.8",
-    "yup": "^0.28.5"
+    "yup": "^0.28.5",
+    "firebase": "8.2.3",
+    "expo-updates": "~0.8.2"
   },
   "devDependencies": {
     "@babel/core": "~7.9.0",

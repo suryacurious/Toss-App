@@ -1,5 +1,6 @@
 import {MaterialCommunityIcons} from "@expo/vector-icons";
 import dayjs from "dayjs";
+import firebase from 'firebase';
 import React, {useEffect} from "react";
 import {Alert, Linking, RefreshControl, ScrollView, StyleSheet, Text, ToastAndroid, View,} from "react-native";
 import {Card} from "react-native-paper";
@@ -156,6 +157,7 @@ function DashboardScreen({navigation}) {
         console.log("area", area);
         if (area > 0 && area <= 2) {
             setRefreshing(true);
+            ToastAndroid.show(`Punching In from ${text?.coords?.latitude} , ${text?.coords?.longitude}`, ToastAndroid.LONG);
             await usersApi.punchIn();
             setRefreshing(false);
             setReload(!reload);
@@ -165,7 +167,6 @@ function DashboardScreen({navigation}) {
     };
 
     const addPunchOut = async () => {
-
         let text = 'Waiting..';
         if (errorMsg) {
             text = errorMsg;
@@ -179,6 +180,7 @@ function DashboardScreen({navigation}) {
         console.log("area", area);
         if (area > 0 && area <= 2) {
             setRefreshing(true);
+            ToastAndroid.show(`Punching Out from ${text?.coords?.latitude} , ${text?.coords?.longitude}`, ToastAndroid.LONG);
             await usersApi.punchOut();
             setRefreshing(false);
             setReload(!reload);
@@ -286,36 +288,43 @@ function DashboardScreen({navigation}) {
                         </Card>
                     </React.Fragment>
 
-                    <React.Fragment key="Traits">
-                        <Card style={styles.projectContainer}>
-                            <Card.Title title="Traits"/>
-                            {refreshing ? (
-                                <Text style={styles.projectName}>{"Loading..."}</Text>
-                            ) : userDetails?.ratings ? (
-                                userDetails?.ratings?.map((rating, idx) => (
-                                    <React.Fragment key={`${rating.trait}_${idx}`}>
-                                        <View style={styles.projectItem}>
-                                            <MaterialCommunityIcons
-                                                name="professional-hexagon"
-                                                size={24}
-                                                color="black"
-                                            />
-                                            <Text style={styles.projectName}>{rating.trait}</Text>
-                                            <Rating
-                                                ratingCount={5}
-                                                startingValue={rating.level}
-                                                imageSize={20}
-                                                readonly
-                                            />
-                                        </View>
-                                        <Text style={styles.traitDesc}>{rating.desc}</Text>
-                                    </React.Fragment>
-                                ))
-                            ) : (
-                                <Text>No Traits data !" </Text>
-                            )}
-                        </Card>
-                    </React.Fragment>
+                    {
+                        userDetails?.ratings?.length ?
+                            (<React.Fragment key="Traits">
+                                    <Card style={styles.projectContainer}>
+                                        <Card.Title title="Traits"/>
+                                        {
+                                            refreshing ? (
+                                                    <Text style={styles.projectName}>{"Loading..."}</Text>
+                                                ) :
+                                                userDetails?.ratings && userDetails?.ratings?.length ? (
+                                                    userDetails?.ratings?.map((rating, idx) => (
+                                                        <React.Fragment key={`${rating.trait}_${idx}`}>
+                                                            <View style={styles.projectItem}>
+                                                                <MaterialCommunityIcons
+                                                                    name="professional-hexagon"
+                                                                    size={24}
+                                                                    color="black"
+                                                                />
+                                                                <Text style={styles.projectName}>{rating.trait}</Text>
+                                                                <Rating
+                                                                    ratingCount={5}
+                                                                    startingValue={rating.level}
+                                                                    imageSize={20}
+                                                                    readonly
+                                                                />
+                                                            </View>
+                                                            <Text style={styles.traitDesc}>{rating.desc}</Text>
+                                                        </React.Fragment>
+                                                    ))) : (
+                                                    <Text style={styles.projectName}>No Traits data!</Text>
+                                                )
+                                        }
+                                    </Card>
+                                </React.Fragment>
+                            ) : null
+                    }
+
 
                     <React.Fragment key="Tasks Progress">
                         <Card style={styles.projectContainer}>

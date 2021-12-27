@@ -11,12 +11,20 @@ import AuthNavigator from "./app/navigation/AuthNavigator";
 import {navigationRef} from "./app/navigation/rootNavigation";
 import navigationTheme from "./app/navigation/navigationTheme";
 import logger from "./app/utility/logger";
+import * as Updates from 'expo-updates';
 
 LogBox.ignoreAllLogs();
 if (!__DEV__) {
     logger.start();
+}
+
+// Prompting user about environment
+if (Updates.releaseChannel.startsWith('stag')) {
+    ToastAndroid.show("Welcome to Staging Mode", ToastAndroid.SHORT);
+} else if (Updates.releaseChannel.startsWith('prod')) {
+    ToastAndroid.show("Welcome to Production Mode", ToastAndroid.SHORT);
 } else {
-    ToastAndroid.show("Welcome to Dev Mode", ToastAndroid.SHORT);
+    ToastAndroid.show(`Welcome to Dev (${Updates.releaseChannel?.toUpperCase()}) Mode`, ToastAndroid.SHORT);
 }
 
 export default function App() {

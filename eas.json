@@ -1,0 +1,13 @@
+{
+  "build": {
+    "prod": {
+      "releaseChannel": "prod"
+    },
+    "dev": {
+      "releaseChannel": "dev",
+      "env": {
+        "APP_VARIANT": "development"
+      }
+    }
+  }
+}
