@@ -4,12 +4,15 @@ import * as Updates from 'expo-updates';
 const settings = {
     local: {
         apiUrl: "https://uriic-toss-api.herokuapp.com/api",
+        beta: true
     },
     dev: {
         apiUrl: "https://uriic-toss-api.herokuapp.com/api",
+        beta: true
     },
     prod: {
         apiUrl: "https://uriic-toss-api.herokuapp.com/api",
+        beta: false
     },
 };
 
