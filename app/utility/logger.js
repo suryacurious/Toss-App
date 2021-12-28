@@ -3,7 +3,7 @@ import Constants from "expo-constants";
 
 const log = (error) => Bugsnag.notify(error);
 
-const start = async () => Bugsnag.start(
+const start = () => Bugsnag.start(
     {
         releaseStage: Constants.manifest.releaseChannel?.toUpperCase() || 'Local-Env',
     });
