@@ -4,6 +4,9 @@
     <list default="true" id="a739345f-f5e8-45d1-b43f-b96df9ab5a77" name="Default Changelist" comment="refactor ui of location">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/app.config.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/config/settings.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/config/settings.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/navigation/AccountNavigator.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/navigation/AccountNavigator.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/app/screens/AccountScreen.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/AccountScreen.js" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -36,7 +39,7 @@
                 <list>
                   <RecentBranch>
                     <option name="branchName" value="master" />
-                    <option name="lastUsedInstant" value="1640703734" />
+                    <option name="lastUsedInstant" value="1640705085" />
                   </RecentBranch>
                   <RecentBranch>
                     <option name="branchName" value="prod" />

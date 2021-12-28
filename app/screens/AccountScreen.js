@@ -295,7 +295,7 @@ function AccountScreen({navigation}) {
                     left={(props) => <List.Icon {...props} icon={"alert"}/>}
                     onPress={() =>
                         Linking.openURL(
-                            "mailto:suryacurious@gmail.com?subject=Report on App"
+                            `mailto:suryacurious@gmail.com?subject=Report on App ${Constants.manifest.version} -- ${Constants.manifest.releaseChannel?.toUpperCase()}`
                         )
                     }
                 />

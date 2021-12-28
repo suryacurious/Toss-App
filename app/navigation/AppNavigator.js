@@ -4,8 +4,10 @@ import React from "react";
 import AccountNavigator from "./AccountNavigator";
 import FeedNavigator from "./FeedNavigator";
 import useNotifications from "../hooks/useNotifications";
+import settings from "../config/settings";
 
 const Tab = createBottomTabNavigator();
+const beta = settings.beta;
 
 const AppNavigator = () => {
     useNotifications();
@@ -40,7 +42,7 @@ const AppNavigator = () => {
                 component={AccountNavigator}
                 options={{
                     tabBarIcon: ({color, size}) => (
-                        <MaterialCommunityIcons name="account" color={color} size={size}/>
+                        <MaterialCommunityIcons name={beta ? "beta" : "account"} color={color} size={size}/>
                     ),
                 }}
             />
