@@ -6,10 +6,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "eject": "expo eject",
-    "publish:prod": "expo publish --release-channel prod",
-    "publish:dev": "expo publish --release-channel dev",
-    "build:prod": "expo build:android --release-channel prod",
-    "build:dev": "expo build:android --release-channel dev",
+    "publish": "expo publish --release-channel dev",
+    "build": "expo build:android --release-channel dev",
     "dev": "set APP_VARIANT=development && expo start"
   },
   "dependencies": {
