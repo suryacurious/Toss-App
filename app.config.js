@@ -1,5 +1,5 @@
 export default {
-    name: "TOSS",
+    name: "TOSS (Dev)",
     slug: "Toss",
     platforms: [
         "ios",
@@ -49,13 +49,13 @@ export default {
         "**/*"
     ],
     ios: {
-        bundleIdentifier: IS_DEV ? "com.surya.toss.dev" : "com.surya.toss",
+        bundleIdentifier: "com.surya.toss.dev",
         supportsTablet: true,
         buildNumber: "2.0.1",
         userInterfaceStyle: "automatic"
     },
     android: {
-        package: "com.surya.toss",
+        package: "com.surya.toss.dev",
         versionCode: 9,
         permissions: [
             "ACCESS_COARSE_LOCATION",
