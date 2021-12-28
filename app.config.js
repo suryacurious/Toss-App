@@ -1,8 +1,5 @@
-console.log("APP_ENV", process.env.APP_ENV);
-const IS_DEV = process.env.APP_ENV?.includes("dev");
-
 export default {
-    name: IS_DEV ? "TOSS (DEV)" : "TOSS",
+    name: "TOSS",
     slug: "Toss",
     platforms: [
         "ios",
@@ -58,7 +55,7 @@ export default {
         userInterfaceStyle: "automatic"
     },
     android: {
-        package: IS_DEV ? "com.surya.toss.dev" : "com.surya.toss",
+        package: "com.surya.toss",
         versionCode: 9,
         permissions: [
             "ACCESS_COARSE_LOCATION",
