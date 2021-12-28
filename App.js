@@ -28,6 +28,7 @@ if (Updates.releaseChannel.startsWith('prod')) {
 export default function App() {
     const [userId, setUserId] = useState();
     const [authCode, setAuthCode] = useState();
+    const [userEmail, setUserEmail] = useState();
     const [isReady, setIsReady] = useState(false);
 
     const restoreUser = async () => {
@@ -48,7 +49,7 @@ export default function App() {
     // console.log("Theme", scheme);
 
     return (
-        <AuthContext.Provider value={{userId, setUserId, authCode, setAuthCode}}>
+        <AuthContext.Provider value={{userId, setUserId, userEmail, setUserEmail, authCode, setAuthCode}}>
             <OfflineNotice/>
             <NavigationContainer ref={navigationRef} theme={navigationTheme}>
                 {userId && authCode ? <AppNavigator/> : <AuthNavigator/>}
