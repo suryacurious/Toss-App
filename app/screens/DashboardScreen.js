@@ -1,6 +1,5 @@
 import {MaterialCommunityIcons} from "@expo/vector-icons";
 import dayjs from "dayjs";
-import firebase from 'firebase';
 import React, {useEffect} from "react";
 import {Alert, Linking, RefreshControl, ScrollView, StyleSheet, Text, ToastAndroid, View,} from "react-native";
 import {Card} from "react-native-paper";

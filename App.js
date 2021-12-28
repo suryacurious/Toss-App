@@ -19,9 +19,7 @@ if (!__DEV__) {
 }
 
 // Prompting user about environment
-if (Updates.releaseChannel.startsWith('stag')) {
-    ToastAndroid.show("Welcome to Staging Mode", ToastAndroid.SHORT);
-} else if (Updates.releaseChannel.startsWith('prod')) {
+if (Updates.releaseChannel.startsWith('prod')) {
     ToastAndroid.show("Welcome to Production Mode", ToastAndroid.SHORT);
 } else {
     ToastAndroid.show(`Welcome to Dev (${Updates.releaseChannel?.toUpperCase()}) Mode`, ToastAndroid.SHORT);

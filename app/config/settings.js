@@ -2,10 +2,10 @@ import Constants from "expo-constants";
 import * as Updates from 'expo-updates';
 
 const settings = {
-    dev: {
+    local: {
         apiUrl: "https://uriic-toss-api.herokuapp.com/api",
     },
-    stg: {
+    dev: {
         apiUrl: "https://uriic-toss-api.herokuapp.com/api",
     },
     prod: {
@@ -21,9 +21,10 @@ const settings = {
 // https://docs.expo.dev/distribution/advanced-release-channels/
 
 const getCurrentSettings = () => {
-    if (__DEV__) return settings.dev;
-    if (Updates.releaseChannel.startsWith('stag')) return settings.stg;
+    if (__DEV__) return settings.local;
+    if (Updates.releaseChannel.startsWith('dev')) return settings.dev;
     if (Updates.releaseChannel.startsWith('prod')) return settings.prod;
+    return settings.dev;
 };
 
 export default getCurrentSettings();

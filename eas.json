@@ -1,13 +1,19 @@
 {
   "build": {
     "prod": {
-      "releaseChannel": "prod"
+      "releaseChannel": "prod",
+      "env": {
+        "APP_ENV": "production"
+      }
     },
     "dev": {
       "releaseChannel": "dev",
       "env": {
-        "APP_VARIANT": "development"
+        "APP_ENV": "development"
       }
     }
+  },
+  "cli": {
+    "version": ">= 0.42.4"
   }
 }
