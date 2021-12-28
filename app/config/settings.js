@@ -21,6 +21,7 @@ const settings = {
 // https://docs.expo.dev/distribution/advanced-release-channels/
 
 const getCurrentSettings = () => {
+    console.log("Current release channel", Updates.releaseChannel);
     if (__DEV__) return settings.local;
     if (Updates.releaseChannel.startsWith('dev')) return settings.dev;
     if (Updates.releaseChannel.startsWith('prod')) return settings.prod;

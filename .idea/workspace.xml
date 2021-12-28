@@ -2,17 +2,8 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="a739345f-f5e8-45d1-b43f-b96df9ab5a77" name="Default Changelist" comment="refactor ui of location">
-      <change afterPath="$PROJECT_DIR$/version.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/App.js" beforeDir="false" afterPath="$PROJECT_DIR$/App.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/app.config.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app.json" beforeDir="false" afterPath="$PROJECT_DIR$/aapp.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/config/settings.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/config/settings.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/AccountScreen.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/AccountScreen.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/screens/DashboardScreen.js" beforeDir="false" afterPath="$PROJECT_DIR$/app/screens/DashboardScreen.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/utility/firebase.js" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/eas.json" beforeDir="false" afterPath="$PROJECT_DIR$/eas.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/google-services.json" beforeDir="false" afterPath="$PROJECT_DIR$/google-services.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -29,6 +20,31 @@
       <filtered-out-file-type name="TAG" />
       <filtered-out-file-type name="COMMIT_BY_MESSAGE" />
     </file-type-list>
+  </component>
+  <component name="GitToolBoxStore">
+    <option name="recentBranches">
+      <RecentBranches>
+        <option name="branchesForRepo">
+          <list>
+            <RecentBranchesForRepo>
+              <option name="branches">
+                <list>
+                  <RecentBranch>
+                    <option name="branchName" value="dev" />
+                    <option name="lastUsedInstant" value="1640702163" />
+                  </RecentBranch>
+                  <RecentBranch>
+                    <option name="branchName" value="master" />
+                    <option name="lastUsedInstant" value="1640702162" />
+                  </RecentBranch>
+                </list>
+              </option>
+              <option name="repositoryRootUrl" value="file://$PROJECT_DIR$" />
+            </RecentBranchesForRepo>
+          </list>
+        </option>
+      </RecentBranches>
+    </option>
   </component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/app/screens/ViewProjectScreen.js" root0="FORCE_HIGHLIGHTING" />
@@ -85,7 +101,7 @@
       <workItem from="1639476812874" duration="13609000" />
       <workItem from="1639548839802" duration="592000" />
       <workItem from="1640580338953" duration="13105000" />
-      <workItem from="1640699388563" duration="2584000" />
+      <workItem from="1640699388563" duration="2977000" />
     </task>
     <task id="LOCAL-00001" summary="refactor ui of location">
       <created>1639468412863</created>
